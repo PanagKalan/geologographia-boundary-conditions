@@ -14,6 +14,10 @@ while ~exist(fullfile(p.results, 'cem_done.flag'), 'file')
             try
                 evalc('out = l9_run(S, cem_prm(C, th));'); h = single(out.h);
                 io = arrayfun(@(j) iouOf(out.h(:, yc(j)), S.obsH(:, jc(j)), A), 1:numel(jc)); J = mean(1 - io); ok = true;
+                if ~isempty(C.penalty)                          % prior on density and plume area
+                    simA = arrayfun(@(j) sum(A(out.h(:, yc(j)) > 0.5)), 1:numel(jc)); obsA = arrayfun(@(j) sum(A(S.obsH(:, jc(j)) > 0.5)), 1:numel(jc));
+                    J = J + C.penalty(th, simA, obsA);
+                end
             catch e
                 h = []; io = nan(1, numel(jc)); J = Inf; ok = false; fprintf('%s\n', e.message);
             end

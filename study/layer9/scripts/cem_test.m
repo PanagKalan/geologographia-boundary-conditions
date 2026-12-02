@@ -11,6 +11,7 @@ for k = 1:2
     R.([lab{k} '_seismic']) = arrayfun(@(j) iou(h(:, yi(sv(j).year)) > 0.5, sv(j).foot), 1:numel(sv));
     R.([lab{k} '_params']) = cell2struct(num2cell([e.th(1), exp(e.th(2)), e.th(3:end)]), [{'rho', 'kmult'}, C.names(3:end)], 2);
     R.([lab{k} '_J']) = e.J;
+    R.([lab{k} '_area_ratio_published']) = arrayfun(@(j) sum(A(h(:, yi(S.obsYears(j))) > 0.5)) / sum(A(S.obsH(:, j) > 0.5)), 1:4);
 end
 R.seismic_years = [sv.year]; R.best_J_by_generation = [H.hist.best]; R.n_evaluations = numel(H.allJ);
 disp(jsonencode(R, 'PrettyPrint', true));
