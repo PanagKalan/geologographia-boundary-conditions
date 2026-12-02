@@ -7,22 +7,25 @@ function out = l9_run(S, prm)
 % surface towards north/east), bumpA (m uplift of a Gaussian of width bumpS,
 % in m, centred at bumpX, bumpY); chanA (m uplift along a north-south strip of
 % Gaussian half-width chanW at easting chanX, between northings chanY0 and
-% chanY1, tapering off beyond its ends).
+% chanY1, tapering off beyond its ends); rbfA, rbfX, rbfY, rbfS (vectors: m uplift of
+% Gaussian modes of width rbfS centred at rbfX, rbfY).
 % Returns CO2 column height at mid-year of each year 1999-2010.
 Gt = S.Gt; rock2D = S.rock2D;
 zm = mean(Gt.cells.z);
 Gt.cells.z = zm + prm.relief * (Gt.cells.z - zm);
 Gt.faces.z = zm + prm.relief * (Gt.faces.z - zm);
 d = struct('tiltN', 0, 'tiltE', 0, 'bumpA', 0, 'bumpX', 0, 'bumpY', 0, 'bumpS', 1, ...
-           'chanA', 0, 'chanX', 0, 'chanY0', 0, 'chanY1', 0, 'chanW', 1);
+           'chanA', 0, 'chanX', 0, 'chanY0', 0, 'chanY1', 0, 'chanW', 1, ...
+           'rbfA', [], 'rbfX', [], 'rbfY', [], 'rbfS', 1);
 fn = fieldnames(d); for k = 1:numel(fn), if ~isfield(prm, fn{k}), prm.(fn{k}) = d.(fn{k}); end, end
 x0 = mean(Gt.cells.centroids(:, 1)); y0 = mean(Gt.cells.centroids(:, 2));
 dz = @(c) -prm.tiltN * (c(:, 2) - y0) / 1e3 - prm.tiltE * (c(:, 1) - x0) / 1e3 ...
           - prm.bumpA * exp(-((c(:, 1) - prm.bumpX).^2 + (c(:, 2) - prm.bumpY).^2) / (2 * prm.bumpS^2)) ...
           - prm.chanA * exp(-(c(:, 1) - prm.chanX).^2 / (2 * prm.chanW^2)) ...
             .* exp(-max(0, max(prm.chanY0 - c(:, 2), c(:, 2) - prm.chanY1)).^2 / (2 * prm.chanW^2));
-Gt.cells.z = Gt.cells.z + dz(Gt.cells.centroids);
-Gt.faces.z = Gt.faces.z + dz(Gt.faces.centroids);
+rbf = @(c) modes(c, prm);
+Gt.cells.z = Gt.cells.z + dz(Gt.cells.centroids) - rbf(Gt.cells.centroids);
+Gt.faces.z = Gt.faces.z + dz(Gt.faces.centroids) - rbf(Gt.faces.centroids);
 rock2D.perm = rock2D.perm * prm.kmult;
 rock2D.poro = rock2D.poro * prm.pmult;
 
@@ -54,4 +57,11 @@ mid = (0:ny - 1) * sub + 2;                          % end of the second quarter
 out.h = cell2mat(cellfun(@(s) s.h, states(mid), 'UniformOutput', false)');
 out.years = S.years;
 out.injectedMass = cumsum(S.massRate * prm.qmult * year) - S.massRate * prm.qmult * year / 2; % kg at mid-year
+end
+
+function u = modes(c, prm)
+u = zeros(size(c, 1), 1);
+for k = 1:numel(prm.rbfA)
+    u = u + prm.rbfA(k) * exp(-((c(:, 1) - prm.rbfX(k)).^2 + (c(:, 2) - prm.rbfY(k)).^2) / (2 * prm.rbfS^2));
+end
 end
