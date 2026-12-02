@@ -154,7 +154,7 @@ The calibration places the ridge where the seismic shows the path (figure 7), an
 
 The fit to the calibration years improves, but the forecast does not. The ten posterior samples re-run in the simulator score 0.56 / 0.51 / 0.43 on 2001 / 2004 / 2006 and 0.30 on the 2010 map, below the broad uplift (0.35). Here the surrogate overstates its own forecast (0.38 predicted against 0.30 simulated), because 161 runs are too few for an emulator to resolve a feature only one or two cells wide. The remaining error lies in the main body of the plume: the observed CO₂ spreads south and west of the entry point more than any run does, and the simulated plume extends west at 6,472–6,472.5 km where little CO₂ is seen.
 
-### 4.9 Direct calibration with the simulator
+### 4.8 Direct calibration with the simulator
 
 Because the surrogate cannot resolve narrow features, the last calibration used the simulator itself. The ridge of section 4.7 was kept at its posterior median, and the main body of the plume was given nine Gaussian modes of the top surface (300 m wide, on a 3 × 3 grid with 500 m spacing around the entry point, each between −12 and +12 m), together with CO₂ density and permeability. A cross-entropy search ran 16 generations of 12 simulations (194 runs in all, three in parallel, about 75 minutes); each generation kept the best four and moved the sampling distribution towards them. The objective was again the mean of (1 − IoU) on 2001, 2004 and 2006 only.
 
@@ -166,7 +166,7 @@ The objective fell from 0.50 to 0.44 and levelled off after about ten generation
 
 Figure 8 shows that the northern tongue and the eastern edge now follow the seismic, but the southern and south-western part of the plume is still missing.
 
-### 4.10 Out-of-sample test against the seismic footprints, including 2008
+### 4.9 Out-of-sample test against the seismic footprints, including 2008
 
 IoU with the footprints of section 4.5:
 
@@ -176,18 +176,18 @@ IoU with the footprints of section 4.5:
 | Global calibration (section 4.4), posterior median | 0.15 | 0.43 | 0.42 | 0.34 | **0.28** | 0.25 |
 | Broad uplift (section 4.6), posterior median | 0.13 | 0.49 | 0.51 | 0.46 | **0.40** | 0.37 |
 | Narrow ridge (section 4.7), posterior median | 0.13 | 0.54 | 0.54 | 0.47 | **0.38** | 0.31 |
-| Ridge and nine modes, direct calibration (section 4.9) | 0.25 | 0.57 | 0.63 | 0.54 | **0.44** | 0.41 |
+| Ridge and nine modes, direct calibration (section 4.8) | 0.25 | 0.57 | 0.63 | 0.54 | **0.44** | 0.41 |
 | 2006 seismic footprint carried forward | | | | | **0.69** | 0.48 |
 
-No model used 2008. Corrections of the top surface raise the 2008 score from 0.26 to 0.38–0.44; the direct calibration of section 4.9 scores best on 2008 and 2010 (0.44 and 0.41). The narrow ridge alone fits the calibration years better than the broad uplift but forecasts worse. Carrying the 2006 footprint forward unchanged still scores 0.69 for 2008 and 0.48 for 2010, so none of the simulations forecasts better than persistence.
+No model used 2008. Corrections of the top surface raise the 2008 score from 0.26 to 0.38–0.44; the direct calibration of section 4.8 scores best on 2008 and 2010 (0.44 and 0.41). The narrow ridge alone fits the calibration years better than the broad uplift but forecasts worse. Carrying the 2006 footprint forward unchanged still scores 0.69 for 2008 and 0.48 for 2010, so none of the simulations forecasts better than persistence.
 
 ## 5. Interpretation
 
 1. The surrogate does what it is built for when the inputs act smoothly: it emulates the simulator accurately and quickly (sections 4.2, 4.4, 4.6) and makes calibration cheap. For a feature one or two cells wide it overstates its own skill (section 4.7), so every calibrated result here was re-run in the simulator.
 2. It does not forecast beyond its training period better than simple scaling (section 4.3).
-3. The main error lies in the simulator's caprock surface, not in the surrogate or in the global parameters. Global parameters cannot move the plume across the saddle (section 4.1). A local uplift at the saddle, found from the 2001–2006 surveys alone, improves the 2008 and 2010 forecasts by about half (section 4.10). A narrow ridge where the seismic shows the path reproduces the northern tongue and gives a CO₂ density consistent with gravity data, but it does not forecast better (section 4.7): the remaining error lies in the main body of the plume. This agrees with Nilsen et al. (2017), who adjusted the topography itself to match Layer 9.
+3. The main error lies in the simulator's caprock surface, not in the surrogate or in the global parameters. Global parameters cannot move the plume across the saddle (section 4.1). A local uplift at the saddle, found from the 2001–2006 surveys alone, improves the 2008 and 2010 forecasts by about half (section 4.9). A narrow ridge where the seismic shows the path reproduces the northern tongue and gives a CO₂ density consistent with gravity data, but it does not forecast better (section 4.7): the remaining error lies in the main body of the plume. This agrees with Nilsen et al. (2017), who adjusted the topography itself to match Layer 9.
 4. The CO₂ enters Layer 9 only through the main chimney, so an extra feeder does not explain the mismatch.
-5. Better fit to the calibration years does not by itself mean a better forecast (sections 4.6–4.7). Correcting the main body as well, with the simulator in the loop, gives the best forecast of all (section 4.9): 2008 IoU 0.44 against 0.26 for the reference.
+5. Better fit to the calibration years does not by itself mean a better forecast (sections 4.6–4.7). Correcting the main body as well, with the simulator in the loop, gives the best forecast of all (section 4.8): 2008 IoU 0.44 against 0.26 for the reference.
 6. Against persistence, the fairest yardstick for a forecast two or four years ahead, every simulation tested here still has negative skill (best 0.44 and 0.41 against 0.69 and 0.48).
 
 ## 6. Next steps
