@@ -23,7 +23,7 @@ SOFTWARE.
 ---
 
 Scope: this licence covers the source code written for this project (in
-`source/` and the scripts and stylesheets in `docs/`). It does not cover the
-artwork, texts, drawings, images or sound design (see LICENSE-CONTENT.md), the
-Sleipner-derived data (Sleipner CO2 Reference Dataset Licence) or third-party
+`source/`, `study/layer9/scripts/` and the scripts and stylesheets in `docs/`).
+It does not cover the artwork, texts, drawings, images or sound design (see
+LICENSE-CONTENT.md), the Sleipner-derived data (Sleipner CO2 Reference Dataset Licence) or third-party
 components (see NOTICE.md).

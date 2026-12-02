@@ -37,7 +37,8 @@ The 3D plates need WebGL. Sound starts only after a visitor action.
 |---|---|
 | `docs/` | The published website, served by GitHub Pages |
 | `source/` | Source of the exhibition (`src/`, `scripts/`) and of the prologue (`source/prologue/`) |
-| `research/` | Methodology, the claim-by-claim fact-check ledger and the model record |
+| `research/` | Methodology, the claim-by-claim fact-check ledger, the model record and the Layer 9 study |
+| `study/layer9/` | MATLAB/MRST code, summary results and figures of the Layer 9 study |
 | `LICENSE` | MIT licence for the code |
 | `LICENSE-CONTENT.md` | CC BY-NC-ND 4.0 for the artwork, texts and images |
 | `NOTICE.md` | Credits, third-party licences and the Sleipner data terms |

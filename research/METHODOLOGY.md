@@ -71,12 +71,16 @@ The emulator improves on the zero field (96% lower weighted RMSE on test) but do
 - `ml_model_card.json`: the full evaluation, including per-case metrics and the validation search.
 - `frozen_replay_record.json`: confirms that the published values reproduce the frozen model exactly (maximum replay difference 0).
 
-## 5. Visitor composition
+## 5. Layer 9 study
+
+A separate study tests the simulator and the surrogate against the seismic observations of 2001–2010: 201 simulations of Layer 9, a comparison of emulation and forecasting methods, and a calibration on 2001–2006 scored against 2010. See [`LAYER9_STUDY.md`](LAYER9_STUDY.md).
+
+## 6. Visitor composition
 
 The visitor's chosen places, relation and question shape the composed map. They are recorded as curatorial choices and never alter model values. Downloads (PNG, SVG, text, JSON) carry the sources, times and limits of every element. No visitor data leaves the browser.
 
-## 6. Limits
+## 7. Limits
 
 - No field forecast, storage certificate or safety assessment.
-- The computed model is not matched to the interpreted outlines.
+- The one-day model shown in the exhibition is not matched to the interpreted outlines. The Layer 9 study compares a separate 1999–2010 model with them; its best fit to the 2010 footprint is IoU 0.31.
 - Physical-device, screen-reader and visitor-study evaluation have not yet been carried out.

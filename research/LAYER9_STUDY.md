@@ -1,0 +1,140 @@
+# Layer 9 study: simulation, emulation and calibration against seismic observations
+
+This study tests the computed side of the work against field observations. It asks whether a learned surrogate adds predictive value beyond simpler methods for the spreading of CO₂ in the uppermost Utsira sand at Sleipner (Layer 9), and where the simulator itself fails. It is separate from the one-day experiment shown in the exhibition (see `METHODOLOGY.md`, section 4).
+
+Code, results and figures: `study/layer9/`.
+
+## 1. Data
+
+| Input | Source |
+|---|---|
+| Grid, porosity, permeability; Layer 9 = layers k 11–31 of the 2019 grid (k 1–10 are caprock) | Equinor 2020, *Sleipner 2019 Benchmark Model*, doi:10.11582/2020.00004 |
+| Interpreted 2010 Layer 9 outline | same dataset (plume boundary polygons) |
+| CO₂ column-height maps, 2001, 2004, 2006 | Chadwick & Noy 2010, distributed with MRST co2lab |
+| CO₂ column-height map, 2010 | Furre & Eiken 2014, distributed with MRST co2lab |
+| Inflow into Layer 9, 1999–2010 | MRST co2lab Sleipner example (Statoil benchmark data); entry point as in Singh et al. 2010 |
+
+The observed 2010 map and the 2010 outline agree closely (IoU 0.81), which confirms that the two datasets are co-registered. The datasets are not redistributed here. `study/layer9/scripts/build_layer9_grid.m` builds the grid from the downloaded benchmark.
+
+## 2. Simulator
+
+MATLAB with MRST co2lab: a vertical-equilibrium, sharp-interface model (`CO2VEBlackOilTypeModel`) on the top surface of Layer 9 (7,552 columns of 50 m). The CO₂ mass injected each year is fixed; quarterly time steps run from 1999 to 2010; the boundaries are held at hydrostatic pressure. Dissolution, residual trapping, capillarity and heat transport are not modelled. One run takes about 40 s on a laptop.
+
+## 3. Ensemble
+
+201 runs. Run 1 is the reference (CO₂ density 695.9 kg/m³; all multipliers 1). Runs 2–151 are a Latin hypercube; runs 152–201 extend the permeability range so that it includes the published history match of Nilsen et al. (11–13 D).
+
+| Parameter | Range |
+|---|---|
+| CO₂ density | 400–800 kg/m³ |
+| Permeability multiplier (base about 2 D) | 0.5–8, log-uniform |
+| Porosity multiplier (base 0.36) | 0.6–1.1 |
+| Top-surface relief multiplier | 0.7–1.3 |
+| Inflow multiplier | 0.8–1.2 |
+
+Published density estimates for comparison: 760 kg/m³ (IEAGHG Layer 9 benchmark); about 530 ± 65 kg/m³ from seafloor gravity 2002–2005 (Nooner et al. 2007); about 720 kg/m³ from gravity 2002–2009 (Alnes et al. 2011; Zumberge 2011); about 475–478 kg/m³ with 11–13 D in a history match (Nilsen et al. 2017; arXiv:1712.08652).
+
+Footprints are compared with intersection over union (IoU) of the area where the CO₂ column exceeds 0.5 m.
+
+## 4. Results
+
+### 4.1 The simulator against observations
+
+| | 2001 | 2004 | 2006 | 2010 | 2010 outline |
+|---|---|---|---|---|---|
+| Observed area (km²) | 0.21 | 0.60 | 1.00 | 2.06 | |
+| Reference run, IoU | 0.42 | 0.37 | 0.29 | 0.21 | 0.22 |
+| Ensemble median, IoU | 0.36 | 0.32 | 0.26 | 0.23 | 0.24 |
+| Best run in the ensemble, IoU | 0.47 | 0.40 | 0.33 | 0.31 | 0.33 |
+
+The ensemble brackets the observed areas (2010: 1.22–3.08 km², 5–95%), so the plume's size is not the problem. Its shape is. Even the best of the 201 runs overlaps the observed 2010 footprint by less than a third, and the fit worsens every year (figure 2).
+
+Figures 1 and 4 show why. The observed plume moves north along a ridge in the caprock and reaches about 6,474 km northing by 2010. In the model it stays around the entry point and spreads east–west. On the 2019 grid's top surface, a saddle about 19 m deep separates the dome near the entry point (about 788 m along easting 438.9 km) from the northern ridge (about 775–785 m). The model's CO₂ must fill the dome below that saddle before it can move north; the observed CO₂ does so early. A southern lobe of the observed plume (around 6,470.5 km northing) is not reproduced by any run either.
+
+Rank correlation with the 2010 IoU is strongest for permeability (+0.85). CO₂ density mainly controls the plume's area (−0.68), not its shape.
+
+### 4.2 Emulating the simulator
+
+Predicting a run's 2010 map from its five parameters (10-fold cross-validation over runs, median):
+
+| Method | IoU | RMSE (m) | Area error |
+|---|---|---|---|
+| Analytical radial solution (Nordbotten & Celia 2006) | 0.27 | 3.14 | +187% |
+| Nearest run | 0.86 | 0.75 | 0% |
+| Five nearest runs | 0.88 | 0.60 | +5% |
+| PCA + Gaussian process | **0.95** | **0.20** | +3% |
+
+The surrogate reproduces the simulator well. The analytical solution ignores the caprock topography and fails.
+
+### 4.3 Forecasting the simulator's 2010 map from 1999–2006
+
+For runs not used in training (median over runs):
+
+| Method | IoU | RMSE (m) |
+|---|---|---|
+| Persistence (2006 map) | 0.36 | 3.65 |
+| 2006 map scaled by injected mass | **0.39** | 4.96 |
+| PCA + Gaussian process over time | 0.30 | 4.72 |
+
+Trained on years up to 2006, the surrogate forecasts 2010 worse than either simple baseline. It interpolates well and extrapolates poorly in time, the same finding as the exhibition's one-day experiment.
+
+### 4.4 Calibration on 2001–2006, forecast of 2010
+
+The 2010 observations were not used. Calibration combined a ranking of the ensemble with approximate Bayesian computation: the surrogate scored 20,000 prior samples and the best 1% were kept.
+
+| Forecast of 2010 | IoU with 2010 map | IoU with 2010 outline |
+|---|---|---|
+| Reference run | 0.21 | 0.22 |
+| Best-ranked ensemble run | 0.25 | 0.27 |
+| Mean of the ten best-ranked runs | 0.23 | 0.24 |
+| Posterior mean (surrogate) | 0.23 | 0.24 |
+| Best run chosen with hindsight (upper bound) | 0.31 | |
+
+Ten posterior samples re-run in the simulator gave a median 2010 IoU of 0.225, against 0.228 predicted by the surrogate. The surrogate is therefore faithful to the simulator, and the limit lies in the simulator.
+
+| Posterior (5% / median / 95%) | Value | Prior |
+|---|---|---|
+| CO₂ density (kg/m³) | 639 / 749 / 791 | 400–800 |
+| Permeability multiplier | 0.51 / 0.63 / 0.85 | 0.5–8 |
+| Porosity multiplier | 0.87 / 1.00 / 1.09 | 0.6–1.1 |
+| Relief multiplier | 0.72 / 0.85 / 1.03 | 0.7–1.3 |
+| Inflow multiplier | 0.82 / 0.94 / 1.08 | 0.8–1.2 |
+
+The early years favour a compact, slowly spreading plume (high density, low permeability, at the lower edge of the prior), whereas the 2010 footprint favours high permeability. No single set of the five global parameters fits both. Calibration on the early surveys therefore improves the 2010 forecast only slightly, from 0.21 to 0.23–0.25.
+
+## 5. Interpretation
+
+1. The surrogate does what it is built for: it emulates the simulator accurately and quickly (section 4.2), and it makes calibration cheap.
+2. It does not forecast beyond its training period better than simple physical scaling (section 4.3).
+3. The main error sits in the simulator, not in the surrogate. Global parameters cannot move the plume north across the saddle on the 2019 top surface (section 4.1, figure 4). This agrees with Nilsen et al. (2017), who had to adjust the topography itself, as well as permeability and density, to match Layer 9.
+4. Candidate causes, not tested here: (a) local error in the depth-converted top surface around the saddle; (b) additional CO₂ entry points into Layer 9 besides the main chimney; (c) model physics left out (capillarity, heat).
+
+## 6. Next steps
+
+- Calibrate a local topography perturbation (saddle depth, or a few spatial modes of the top surface) together with permeability and density.
+- Add the entry points (feeders) given in the 2019 benchmark.
+- Repeat the forecast test with the full calibrated model.
+
+## 7. Reproducing
+
+Requirements: MATLAB (tested with R2026b, no extra toolboxes) and MRST 2026a with co2lab. In `study/layer9/scripts/`:
+
+1. `build_layer9_grid` once, after placing the 2019 benchmark in `data/`.
+2. `make_design`, then `run_ensemble` (about 2.5 hours; it can be restarted and skips completed runs).
+3. `analyse_ensemble`, `calibrate_forecast`, `verify_posterior`, `make_figures`.
+
+`run_pipeline_after` runs steps 2 and 3 in sequence. Random seeds are fixed in the scripts.
+
+## References
+
+- Alnes, H., et al. 2011. Results from Sleipner gravity monitoring. *Energy Procedia* 4: 5504–5511. doi:10.1016/j.egypro.2011.02.536
+- Chadwick, R. A., and Noy, D. J. 2010. History-matching flow simulations and time-lapse seismic data from the Sleipner CO₂ plume. *Petroleum Geology Conference Series* 7: 1171–1182. doi:10.1144/0071171
+- Equinor. 2020. *Sleipner 2019 Benchmark Model.* doi:10.11582/2020.00004
+- Furre, A.-K., and Eiken, O. 2014. Dual sensor streamer technology used in Sleipner CO₂ injection monitoring. *Geophysical Prospecting* 62: 1075–1088. doi:10.1111/1365-2478.12120
+- Lie, K.-A. 2019. *An Introduction to Reservoir Simulation Using MATLAB/GNU Octave.* Cambridge University Press. doi:10.1017/9781108591416
+- Nilsen, H. M., et al. 2017. Using sensitivities and vertical-equilibrium models for parameter estimation of CO₂ injection models with application to Sleipner data. *Energy Procedia* 114: 3476–3495. doi:10.1016/j.egypro.2017.03.1478
+- Nooner, S. L., et al. 2007. Constraints on the in situ density of CO₂ within the Utsira formation from time-lapse seafloor gravity measurements. *International Journal of Greenhouse Gas Control* 1: 198–214. doi:10.1016/S1750-5836(07)00018-7
+- Nordbotten, J. M., and Celia, M. A. 2006. Similarity solutions for fluid injection into confined aquifers. *Journal of Fluid Mechanics* 561: 307–327. doi:10.1017/S0022112006000802
+- Rasmussen, C. E., and Williams, C. K. I. 2006. *Gaussian Processes for Machine Learning.* MIT Press.
+- Singh, V. P., et al. 2010. Reservoir modeling of CO₂ plume behavior calibrated against monitoring data from Sleipner, Norway. SPE 134891. doi:10.2118/134891-MS
+- Zumberge, M. A. 2011. *A Sea Floor Gravity Survey of the Sleipner Field to Monitor CO₂ Migration.* Final report, US DOE. OSTI 1038534.
