@@ -26,4 +26,5 @@ cb = colorbar; cb.Label.String = 'Uplift of the top surface (m)'; title('Calibra
 title(tl, 'Grey: seismic footprint; blue: reference run; red: direct calibration with the simulator (2001-2006 only)');
 xlabel(tl, 'Easting (km)'); ylabel(tl, 'Northing (km)');
 fn = 'fig8_direct_calibration.png'; if strcmp(C.version, 'aligned'), fn = 'fig9_aligned_calibration.png'; end
+if strcmp(C.version, 'path'), fn = 'fig12_path_calibration.png'; end
 exportgraphics(f, fullfile(p.figures, fn), 'Resolution', 200); close(f);

@@ -7,13 +7,18 @@ function C = cem_setup()
 % 4 x 4 grid of modes shifted south over the main body (450 m spacing,
 % +/-15 m), and one mode shaped like the 2006 seismic footprint (smoothed
 % over 150 m), i.e. aligned with what the last calibration survey shows.
-% Both keep the ridge of the channel study at its posterior median and use
+% L9_CEM = 'path' (results_cem_path/): the calibrated 'aligned' surface, with
+% density, permeability and the footprint mode free again, plus a permeability
+% multiplier along the ridge (1-30, Gaussian half-width 40-300 m) so that CO2
+% can move north faster, and one more mode east of the entry point (-15 to
+% +10 m) to limit the eastern spread.
+% All keep the ridge of the channel study at its posterior median and use
 % the mean of (1 - IoU) on 2001, 2004 and 2006 as the objective.
 v = getenv('L9_CEM'); if isempty(v), v = 'grid'; end
 C.version = v; C.cal = [2001 2004 2006]; C.alpha = 0.7;
 C.fixed = struct('pmult', 1, 'relief', 1, 'qmult', 1, 'tiltN', 10.5361, 'chanA', 25.9195, ...
     'chanX', 438895, 'chanY0', 6471500, 'chanY1', 6473170, 'chanW', 81.1096);
-C.extraF = [];
+C.extraF = []; C.base = [];
 switch v
     case 'grid'
         C.folder = 'results_cem';
@@ -36,8 +41,18 @@ switch v
         C.mu0 = [450 log(0.46) zeros(1, nm) 0]; C.sd0 = [100 0.4 6 * ones(1, nm) 6];
         C.lb = [250 log(0.1) -amp * ones(1, nm) -15]; C.ub = [800 log(4) amp * ones(1, nm) 15];
         C.lambda = 16; C.elite = 5; C.ngen = 18; C.useFoot = true;
+    case 'path'
+        C.folder = 'results_cem_path';
+        old = getenv('L9_CEM'); setenv('L9_CEM', 'aligned'); B = cem_setup(); setenv('L9_CEM', old);
+        p = l9_paths(); H = load(fullfile(p.base, B.folder, 'cem_history.mat'), 'mu');
+        C.base = B; C.baseTh = H.mu; C.eastX = 439200; C.eastY = 6471400; nm = 0;
+        C.rbfX = [B.rbfX C.eastX]; C.rbfY = [B.rbfY C.eastY]; C.rbfS = B.rbfS; C.extraF = B.extraF;
+        C.mu0 = [H.mu(1) H.mu(2) log(3) 100 0 H.mu(end)]; C.sd0 = [60 0.3 0.8 50 5 4];
+        C.lb = [250 log(0.1) 0 40 -15 -15]; C.ub = [800 log(4) log(30) 300 10 15];
+        C.lambda = 12; C.elite = 4; C.ngen = 12; C.useFoot = true;
 end
 C.nm = nm;
 C.names = [{'rho', 'logk'}, arrayfun(@(k) sprintf('a%d', k), 1:nm, 'UniformOutput', false)];
 if C.useFoot, C.names{end + 1} = 'aFoot'; end
+if strcmp(v, 'path'), C.names = {'rho', 'logk', 'logPathK', 'pathW', 'aEast', 'aFoot'}; end
 end

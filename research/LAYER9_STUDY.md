@@ -189,7 +189,8 @@ IoU with the footprints of section 4.5:
 | Broad uplift (section 4.6), posterior median | 0.13 | 0.49 | 0.51 | 0.46 | **0.40** | 0.37 |
 | Narrow ridge (section 4.7), posterior median | 0.13 | 0.54 | 0.54 | 0.47 | **0.38** | 0.31 |
 | Ridge and nine modes, direct calibration (section 4.8) | 0.25 | 0.57 | 0.63 | 0.54 | **0.44** | 0.41 |
-| Ridge and seismic-aligned modes, direct calibration (section 4.9) | 0.22 | 0.56 | 0.64 | 0.56 | **0.47** | 0.45 |
+| Ridge and seismic-aligned modes, direct calibration (section 4.9) | 0.22 | 0.56 | 0.64 | 0.56 | 0.47 | 0.45 |
+| The same with a permeable path (section 4.13) | 0.21 | 0.56 | 0.63 | 0.56 | **0.50** | 0.45 |
 | 2006 seismic footprint carried forward | | | | | **0.69** | 0.48 |
 
 No model used 2008. Corrections of the top surface raise the 2008 score from 0.26 to 0.38–0.47; the direct calibration with seismic-aligned modes (section 4.9) scores best on 2008 and 2010 (0.47 and 0.45). The narrow ridge alone fits the calibration years better than the broad uplift but forecasts worse. Carrying the 2006 footprint forward unchanged still scores 0.69 for 2008 and 0.48 for 2010, so none of the simulations forecasts better than persistence. On 2010 the gap has narrowed to 0.03; on 2008 it remains 0.22.
@@ -232,6 +233,22 @@ The 2008 errors of the best calibration (section 4.9) and of persistence were th
 
 Persistence makes almost no false alarms, because the plume only grows; its errors are the new ground covered since 2006. The calibration loses in two places. It spreads about 0.2 km² too far east of the entry point, and its northern tongue in 2008 is shorter than the observed tongue was already in 2006 (missing 0.18 km² north of 6,472.5 km against 0.14 for persistence). The simulated CO₂ moves north along the path too slowly and spreads sideways in the main body instead.
 
+### 4.13 Direct calibration with a permeable path
+
+A third direct calibration started from the surface of section 4.9 and added two terms aimed at the errors of section 4.12: a permeability multiplier along the ridge (1 to 30, over a Gaussian strip 40–300 m wide), so that CO₂ can move north faster, and a mode east of the entry point (−15 to +10 m) to limit the eastern spread. Density, the permeability multiplier and the footprint-shaped mode were free again; the sixteen grid modes stayed fixed. Calibration years and objective were unchanged (12 generations of 12 simulations, 144 runs, about 45 minutes).
+
+The objective fell from 0.43 to 0.42. The search used little of the new freedom: the path permeability settled at ×1.75 over a strip about 65 m wide, and the eastern mode near zero (+0.6 m). Most of the change came from the density, which fell to 278 kg/m³, close to the new lower bound of 250 and well below every published estimate (about 475–760 kg/m³, section 3). At that density the same injected mass fills a larger volume, and the plume grows: in 2010 the simulated footprint covers 2.59 km² against 1.70 km² observed (Figure 12).
+
+| IoU | 2001 | 2004 | 2006 | 2008 | 2010 |
+|---|---|---|---|---|---|
+| Seismic footprints, calibrated (278 kg/m³) | 0.56 | 0.63 | 0.56 | **0.50** | 0.45 |
+| Same, density set to 530 kg/m³ (gravity) | 0.52 | 0.63 | 0.53 | 0.49 | 0.45 |
+| Published maps, calibrated | 0.58 | 0.63 | 0.54 | | 0.48 |
+
+With the density set back to the gravity estimate of Nooner et al. (2007) and everything else unchanged, the calibration years fit worse (objective 0.48) but the forecasts hardly move (0.49 and 0.45). The small forecast gain over section 4.9 therefore comes from the path, not from the unrealistic density. Split by area, the calibrated run misses less of the northern tongue in 2008 (0.07 km² against 0.18) but adds false alarms there (0.13 km²) and still spreads east (0.23 km²); in 2010 the false alarms reach 1.27 km².
+
+The data from 2001–2006 do not pin down the density and the path permeability separately: a lighter CO₂ and a faster path both move the plume north. Persistence remains ahead in 2008 (0.69).
+
 ## 5. Interpretation
 
 1. The surrogate does what it is built for when the inputs act smoothly: it emulates the simulator accurately and quickly (sections 4.2, 4.4, 4.6) and makes calibration cheap. For a feature one or two cells wide it overstates its own skill (section 4.7), so every calibrated result here was re-run in the simulator.
@@ -241,13 +258,13 @@ Persistence makes almost no false alarms, because the plume only grows; its erro
 5. Better fit to the calibration years does not by itself mean a better forecast (sections 4.6–4.7). Correcting the main body as well, with the simulator in the loop, gives the best forecasts (sections 4.8–4.9): 2008 IoU 0.47 against 0.26 for the reference.
 6. Against persistence, the fairest yardstick for a forecast two or four years ahead, no simulation tested here has clear positive skill (best 0.47 and 0.45 against 0.69 and 0.48). In 2010 the best calibration is level with persistence within ±0.03 under three footprint definitions; in 2008 it is 0.16–0.23 behind under all of them (section 4.11).
 7. The south-western part of the seismic footprint, which no calibration reproduces, grows with window depth while the Layer 9 northern tongue fades, and lies over the Layer 8 plume; it is most likely signal from below Layer 9 rather than a missing feature of the simulator (sections 4.11–4.12). Amplitudes alone cannot remove Layer 8 where both layers hold CO₂.
-8. What separates the best calibration from persistence in 2008 is the speed of migration along the path: the simulated tongue lags and the main body spreads east instead (section 4.12).
+8. What separates the best calibration from persistence in 2008 is the speed of migration along the path: the simulated tongue lags and the main body spreads east instead (section 4.12). A more permeable path raises the 2008 score to 0.50, but the calibration also drives the CO₂ density to an unrealistic 278 kg/m³; the 2001–2006 data cannot separate density from path permeability (section 4.13).
 
 ## 6. Next steps
 
-- Let the calibration change the permeability along the path as well as the topography, so that CO₂ can move north faster, and restrict the eastern spread; keep 2008 and 2010 for testing only.
+- Constrain the CO₂ density with a prior from the gravity surveys (about 530 ± 65 kg/m³), so that the calibration cannot trade density against the path.
+- Add the plume area of each calibration year to the objective, so that a lighter, larger plume is penalised.
 - Separating Layer 8 needs more than amplitudes, for example time shifts (pushdown) below each layer or the published Layer 8 maps.
-- Tie the CO₂ density to the gravity estimates (about 530 ± 65 kg/m³) as a prior rather than leaving it free; the calibrations settle at 380–410 kg/m³, below that range.
 - Report forecast skill against persistence as the main score in any comparison of plume models.
 - Add capillary and thermal effects.
 
@@ -263,7 +280,7 @@ Requirements: MATLAB (tested with R2026b, no extra toolboxes) and MRST 2026a wit
 
 Topography studies: `topo_pipeline` (broad uplift; results in `results_topo/`) and `chan_pipeline` (narrow ridge; `results_chan/`), each with 161 runs and the calibration, then `topo_figures`.
 
-Direct calibration: `cem_pipeline` starts three `cem_worker` processes and the master `cem_calibrate` (settings in `cem_setup`; results in `results_cem/`), then `cem_test` and `cem_figure`. The environment variable `L9_CEM` chooses the configuration: `grid` (section 4.8, the default) or `aligned` (section 4.9, results in `results_cem_aligned/`).
+Direct calibration: `cem_pipeline` starts three `cem_worker` processes and the master `cem_calibrate` (settings in `cem_setup`; results in `results_cem/`), then `cem_test` and `cem_figure`. The environment variable `L9_CEM` chooses the configuration: `grid` (section 4.8, the default), `aligned` (section 4.9, results in `results_cem_aligned/`) or `path` (section 4.13, results in `results_cem_path/`; needs `aligned` first).
 
 Window and threshold tests (section 4.11): `l9_window_test`, then `l9_window_scores`, after the seismic footprints and both direct calibrations. Layer 8 footprints and the 2008 error analysis (section 4.12): `l9_layer8_test`.
 

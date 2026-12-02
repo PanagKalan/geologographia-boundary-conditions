@@ -9,7 +9,8 @@ function out = l9_run(S, prm)
 % Gaussian half-width chanW at easting chanX, between northings chanY0 and
 % chanY1, tapering off beyond its ends); rbfA, rbfX, rbfY, rbfS (vectors: m uplift of
 % Gaussian modes of width rbfS centred at rbfX, rbfY); extraA, extraF (m uplift times a
-% field given as an interpolant of easting and northing).
+% field given as an interpolant of easting and northing); pathK (permeability
+% multiplier along the ridge strip, with Gaussian half-width pathW in m).
 % Returns CO2 column height at mid-year of each year 1999-2010.
 Gt = S.Gt; rock2D = S.rock2D;
 zm = mean(Gt.cells.z);
@@ -17,7 +18,8 @@ Gt.cells.z = zm + prm.relief * (Gt.cells.z - zm);
 Gt.faces.z = zm + prm.relief * (Gt.faces.z - zm);
 d = struct('tiltN', 0, 'tiltE', 0, 'bumpA', 0, 'bumpX', 0, 'bumpY', 0, 'bumpS', 1, ...
            'chanA', 0, 'chanX', 0, 'chanY0', 0, 'chanY1', 0, 'chanW', 1, ...
-           'rbfA', [], 'rbfX', [], 'rbfY', [], 'rbfS', 1, 'extraA', 0, 'extraF', []);
+           'rbfA', [], 'rbfX', [], 'rbfY', [], 'rbfS', 1, 'extraA', 0, 'extraF', [], ...
+           'pathK', 1, 'pathW', 1);
 fn = fieldnames(d); for k = 1:numel(fn), if ~isfield(prm, fn{k}), prm.(fn{k}) = d.(fn{k}); end, end
 x0 = mean(Gt.cells.centroids(:, 1)); y0 = mean(Gt.cells.centroids(:, 2));
 dz = @(c) -prm.tiltN * (c(:, 2) - y0) / 1e3 - prm.tiltE * (c(:, 1) - x0) / 1e3 ...
@@ -27,6 +29,11 @@ dz = @(c) -prm.tiltN * (c(:, 2) - y0) / 1e3 - prm.tiltE * (c(:, 1) - x0) / 1e3 .
 rbf = @(c) modes(c, prm);
 Gt.cells.z = Gt.cells.z + dz(Gt.cells.centroids) - rbf(Gt.cells.centroids);
 Gt.faces.z = Gt.faces.z + dz(Gt.faces.centroids) - rbf(Gt.faces.centroids);
+if prm.pathK ~= 1                                       % higher permeability along the path
+    c = Gt.cells.centroids;
+    w = exp(-(c(:, 1) - prm.chanX).^2 / (2 * prm.pathW^2)) .* exp(-max(0, max(prm.chanY0 - c(:, 2), c(:, 2) - prm.chanY1)).^2 / (2 * prm.pathW^2));
+    rock2D.perm = rock2D.perm .* (1 + (prm.pathK - 1) * w);
+end
 rock2D.perm = rock2D.perm * prm.kmult;
 rock2D.poro = rock2D.poro * prm.pmult;
 
