@@ -1,0 +1,8 @@
+/* Pictograms for the first plates, and the clearer model panels. Layout only. */
+.scene-figure{margin:12px 0 14px;padding:0;max-width:440px}
+.scene-figure[data-plate=hidden]{max-width:320px}
+.scene-figure[hidden]{display:none!important}
+.scene-figure .plate-figure{display:block;width:100%;height:auto;overflow:visible}
+.stage[data-studio=true] .scene-copy .scene-figure{margin:10px 0 12px}
+@media (min-width:1000px) and (max-height:760px){.scene-figure{max-width:380px;margin:6px 0 8px}}
+@media (max-width:999px){.scene-figure{order:1;max-width:100%;margin:10px 0}.scene-figure:has(svg[viewBox^="0 0 300"]){max-width:340px}}

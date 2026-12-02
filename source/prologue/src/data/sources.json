@@ -1,0 +1,567 @@
+{
+  "_comment": "Source of truth for every citation and every empirical 'field note' shown by the instrument. verify: crossref = metadata checked against Crossref on 2026-10-29; publisher = checked on the publisher's/organisation's own page; secondary = figure taken from a named secondary report that cites the primary (primary not opened); thesis = taken from the uploaded thesis bibliography, not re-verified; standard = standard edition record, not re-fetched.",
+  "accessed": "2026-12-02",
+  "docs": {
+    "GG": {
+      "title": "GeoLogo-Graphia: Speculative Cartographies of Hidden Landscapes in the Post-Anthropocene — Practice-Based MA Thesis Research Proposal",
+      "author": "Panagiotis Kalantzis",
+      "context": "MARes Hybrid Arts, Ionian University",
+      "short": "GG proposal"
+    },
+    "NA": {
+      "title": "The Negative Atlas: GeoLogo-Graphia and Speculative Cartographies of Human Exclusion Zones in the Post-Anthropocene — Expanded MA Thesis Research Proposal",
+      "author": "Panagiotis Kalantzis",
+      "context": "MARes Hybrid Arts, Ionian University",
+      "short": "NA proposal"
+    },
+    "PG": {
+      "title": "Post Geographies — research text (chapters: Into the Woods; How the Hut Was Built; Ways of Inhabiting)",
+      "author": "Panagiotis Kalantzis",
+      "context": "earlier research text (Greek)",
+      "short": "Post Geographies"
+    }
+  },
+  "refs": {
+    "bennett2010": {
+      "cite": "Bennett, Jane. Vibrant Matter: A Political Ecology of Things. Durham: Duke University Press, 2010.",
+      "verify": "thesis"
+    },
+    "parikka2015": {
+      "cite": "Parikka, Jussi. A Geology of Media. Minneapolis: University of Minnesota Press, 2015.",
+      "verify": "thesis"
+    },
+    "star1999": {
+      "cite": "Star, Susan Leigh. \"The Ethnography of Infrastructure.\" American Behavioral Scientist 43, no. 3 (1999): 377–391.",
+      "doi": "10.1177/00027649921955326",
+      "verify": "crossref",
+      "origin": "added"
+    },
+    "easterling2014": {
+      "cite": "Easterling, Keller. Extrastatecraft: The Power of Infrastructure Space. London: Verso, 2014.",
+      "verify": "thesis"
+    },
+    "elden2013": {
+      "cite": "Elden, Stuart. \"Secure the Volume: Vertical Geopolitics and the Depth of Power.\" Political Geography 34 (2013): 35–51.",
+      "doi": "10.1016/j.polgeo.2012.12.009",
+      "verify": "crossref",
+      "origin": "added"
+    },
+    "brenner2020": {
+      "cite": "Brenner, Neil, and Nikos Katsikis. \"Operational Landscapes: Hinterlands of the Capitalocene.\" Architectural Design 90, no. 1 (2020): 22–31.",
+      "doi": "10.1002/ad.2521",
+      "verify": "crossref",
+      "origin": "added"
+    },
+    "arenes2018": {
+      "cite": "Arènes, Alexandra, Bruno Latour, and Jérôme Gaillardet. \"Giving Depth to the Surface: An Exercise in the Gaia-graphy of Critical Zones.\" The Anthropocene Review 5, no. 2 (2018): 120–135.",
+      "doi": "10.1177/2053019618782257",
+      "verify": "crossref",
+      "origin": "added"
+    },
+    "crutzen2000": {
+      "cite": "Crutzen, Paul J., and Eugene F. Stoermer. \"The 'Anthropocene'.\" IGBP Global Change Newsletter 41 (2000): 17–18.",
+      "verify": "standard",
+      "note": "Cited in Post Geographies note [14], ch. 1."
+    },
+    "ics2024": {
+      "cite": "International Commission on Stratigraphy, Subcommission on Quaternary Stratigraphy. Working Group on the 'Anthropocene' — statement approving the rejection of the Anthropocene Epoch proposal, 26 March 2024.",
+      "url": "https://quaternary.stratigraphy.org/working-groups/anthropocene",
+      "verify": "publisher"
+    },
+    "moore2015": {
+      "cite": "Moore, Jason W. Capitalism in the Web of Life: Ecology and the Accumulation of Capital. London: Verso, 2015.",
+      "verify": "standard",
+      "note": "Cited in Post Geographies §2.3.5."
+    },
+    "moore2016": {
+      "cite": "Moore, Jason W., ed. Anthropocene or Capitalocene? Nature, History, and the Crisis of Capitalism. Oakland: PM Press, 2016.",
+      "verify": "thesis"
+    },
+    "yusoff2018": {
+      "cite": "Yusoff, Kathryn. A Billion Black Anthropocenes or None. Minneapolis: University of Minnesota Press, 2018.",
+      "verify": "thesis"
+    },
+    "clark2017": {
+      "cite": "Clark, Nigel, and Kathryn Yusoff. \"Geosocial Formations and the Anthropocene.\" Theory, Culture & Society 34, no. 2–3 (2017): 3–23.",
+      "doi": "10.1177/0263276416688946",
+      "verify": "crossref"
+    },
+    "nixon2011": {
+      "cite": "Nixon, Rob. Slow Violence and the Environmentalism of the Poor. Cambridge, MA: Harvard University Press, 2011.",
+      "verify": "thesis"
+    },
+    "lerner2010": {
+      "cite": "Lerner, Steve. Sacrifice Zones: The Front Lines of Toxic Chemical Exposure in the United States. Cambridge, MA: MIT Press, 2010.",
+      "verify": "standard",
+      "origin": "added"
+    },
+    "proctor2008": {
+      "cite": "Proctor, Robert N., and Londa Schiebinger, eds. Agnotology: The Making and Unmaking of Ignorance. Stanford: Stanford University Press, 2008.",
+      "verify": "standard",
+      "origin": "added"
+    },
+    "bowker1999": {
+      "cite": "Bowker, Geoffrey C., and Susan Leigh Star. Sorting Things Out: Classification and Its Consequences. Cambridge, MA: MIT Press, 1999.",
+      "verify": "standard",
+      "origin": "added"
+    },
+    "debord1994": {
+      "cite": "Debord, Guy. The Society of the Spectacle [1967]. Translated by Donald Nicholson-Smith. New York: Zone Books, 1994.",
+      "verify": "thesis"
+    },
+    "morton2013": {
+      "cite": "Morton, Timothy. Hyperobjects: Philosophy and Ecology after the End of the World. Minneapolis: University of Minnesota Press, 2013.",
+      "verify": "thesis"
+    },
+    "bratton2019": {
+      "cite": "Bratton, Benjamin H. \"Further Trace Effects of the Post-Anthropocene.\" Architectural Design 89, no. 1 (2019): 14–21.",
+      "doi": "10.1002/ad.2382",
+      "verify": "crossref",
+      "note": "Crossref assigns pages 14–21 of AD 89(1) to Bratton; the thesis bibliography gives the same page range for Liam Young — see the citation note in docs/PROVENANCE_REGISTER.md."
+    },
+    "korzybski1933": {
+      "cite": "Korzybski, Alfred. Science and Sanity: An Introduction to Non-Aristotelian Systems and General Semantics. Lancaster, PA: International Non-Aristotelian Library, 1933.",
+      "verify": "standard",
+      "origin": "added"
+    },
+    "borges1946": {
+      "cite": "Borges, Jorge Luis. \"Del rigor en la ciencia\" [On Exactitude in Science]. Los Anales de Buenos Aires 1, no. 3 (1946).",
+      "verify": "standard",
+      "origin": "added"
+    },
+    "corner1999": {
+      "cite": "Corner, James. \"The Agency of Mapping: Speculation, Critique and Invention.\" In Mappings, edited by Denis Cosgrove, 213–252. London: Reaktion Books, 1999.",
+      "verify": "thesis"
+    },
+    "harley1989": {
+      "cite": "Harley, J. B. \"Deconstructing the Map.\" Cartographica 26, no. 2 (1989): 1–20.",
+      "doi": "10.3138/E635-7827-1757-9T53",
+      "verify": "crossref",
+      "origin": "added"
+    },
+    "monmonier2018": {
+      "cite": "Monmonier, Mark. How to Lie with Maps. 3rd ed. Chicago: University of Chicago Press, 2018 [1st ed. 1991]. Quotation from ch. 1, p. 1.",
+      "url": "https://www.press.uchicago.edu/dam/ucp/books/pdf/course_intro/978-0-226-43592-3_course_intro.pdf",
+      "verify": "publisher",
+      "origin": "added"
+    },
+    "peluso1995": {
+      "cite": "Peluso, Nancy Lee. \"Whose Woods Are These? Counter-Mapping Forest Territories in Kalimantan, Indonesia.\" Antipode 27, no. 4 (1995): 383–406.",
+      "doi": "10.1111/j.1467-8330.1995.tb00286.x",
+      "verify": "crossref",
+      "origin": "added"
+    },
+    "haraway1988": {
+      "cite": "Haraway, Donna. \"Situated Knowledges: The Science Question in Feminism and the Privilege of Partial Perspective.\" Feminist Studies 14, no. 3 (1988): 575–599.",
+      "doi": "10.2307/3178066",
+      "verify": "crossref",
+      "note": "Cited in Post Geographies §2.3.13."
+    },
+    "cosgrove1985": {
+      "cite": "Cosgrove, Denis. \"Prospect, Perspective and the Evolution of the Landscape Idea.\" Transactions of the Institute of British Geographers 10, no. 1 (1985): 45–62.",
+      "doi": "10.2307/622249",
+      "verify": "crossref",
+      "note": "Cited in Post Geographies §2.3.13."
+    },
+    "weizman2017": {
+      "cite": "Weizman, Eyal. Forensic Architecture: Violence at the Threshold of Detectability. New York: Zone Books, 2017.",
+      "verify": "thesis"
+    },
+    "paglen2010": {
+      "cite": "Paglen, Trevor. Invisible: Covert Operations and Classified Landscapes. New York: Aperture, 2010.",
+      "verify": "thesis"
+    },
+    "henner2011": {
+      "cite": "Henner, Mishka. Dutch Landscapes (series), 2011. e.g. Staphorst Ammunition Depot, Overijssel, inkjet print, The Metropolitan Museum of Art.",
+      "url": "https://www.metmuseum.org/art/collection/search/639221",
+      "verify": "publisher",
+      "origin": "added"
+    },
+    "ranciere2004": {
+      "cite": "Rancière, Jacques. The Politics of Aesthetics: The Distribution of the Sensible. Translated by Gabriel Rockhill. London: Continuum, 2004 [French 2000].",
+      "verify": "standard",
+      "origin": "added"
+    },
+    "kurgan2013": {
+      "cite": "Kurgan, Laura. Close Up at a Distance: Mapping, Technology, and Politics. New York: Zone Books, 2013.",
+      "verify": "thesis"
+    },
+    "thoreau1854": {
+      "cite": "Thoreau, Henry David. Walden; or, Life in the Woods. Boston: Ticknor and Fields, 1854.",
+      "verify": "thesis",
+      "note": "Post Geographies §1.1."
+    },
+    "heidegger1971": {
+      "cite": "Heidegger, Martin. \"Building Dwelling Thinking\" [lecture, Darmstadt, 5 August 1951]. In Poetry, Language, Thought, translated by Albert Hofstadter. New York: Harper & Row, 1971.",
+      "url": "https://cloud-cuckoo.net/openarchive/wolke/eng/Subjects/982/Harries/harries_t.html",
+      "verify": "thesis",
+      "note": "Lecture date checked against Harries, 'In Search of Home' (Wolkenkuckucksheim)."
+    },
+    "ingold1993": {
+      "cite": "Ingold, Tim. \"The Temporality of the Landscape.\" World Archaeology 25, no. 2 (1993): 152–174.",
+      "doi": "10.1080/00438243.1993.9980235",
+      "verify": "crossref",
+      "origin": "added"
+    },
+    "uexkull2010": {
+      "cite": "Uexküll, Jakob von. A Foray into the Worlds of Animals and Humans [1934]. Translated by Joseph D. O'Neil. Minneapolis: University of Minnesota Press, 2010.",
+      "verify": "standard",
+      "origin": "added"
+    },
+    "whatmore2002": {
+      "cite": "Whatmore, Sarah. Hybrid Geographies: Natures, Cultures, Spaces. London: SAGE, 2002.",
+      "verify": "thesis"
+    },
+    "whatmore2006": {
+      "cite": "Whatmore, Sarah. \"Materialist Returns: Practising Cultural Geography in and for a More-than-Human World.\" Cultural Geographies 13, no. 4 (2006): 600–609.",
+      "doi": "10.1191/1474474006cgj377oa",
+      "verify": "crossref",
+      "origin": "added"
+    },
+    "haraway2016": {
+      "cite": "Haraway, Donna J. Staying with the Trouble: Making Kin in the Chthulucene. Durham: Duke University Press, 2016.",
+      "verify": "thesis"
+    },
+    "tsing2015": {
+      "cite": "Tsing, Anna Lowenhaupt. The Mushroom at the End of the World: On the Possibility of Life in Capitalist Ruins. Princeton: Princeton University Press, 2015.",
+      "verify": "thesis"
+    },
+    "braidotti2013": {
+      "cite": "Braidotti, Rosi. The Posthuman. Cambridge: Polity Press, 2013.",
+      "verify": "thesis"
+    },
+    "young2019": {
+      "cite": "Young, Liam, guest ed. Machine Landscapes: Architectures of the Post-Anthropocene. Architectural Design 89, no. 1 (January/February 2019), Profile 257.",
+      "verify": "publisher",
+      "note": "Issue-level citation. Young's introduction page range should be checked in the printed issue (see citation note)."
+    },
+    "lecavalier2019": {
+      "cite": "LeCavalier, Jesse. \"Human Exclusion Zones: Logistics and New Machine Landscapes.\" Architectural Design 89, no. 1 (2019): 48–55.",
+      "doi": "10.1002/ad.2388",
+      "verify": "crossref",
+      "origin": "added"
+    },
+    "chakrabarty2009": {
+      "cite": "Chakrabarty, Dipesh. \"The Climate of History: Four Theses.\" Critical Inquiry 35, no. 2 (2009): 197–222.",
+      "verify": "thesis"
+    },
+    "geomonitor": {
+      "cite": "Geoengineering Monitor (ETC Group, Biofuelwatch, Heinrich Böll Foundation). Geoengineering Map.",
+      "url": "https://www.geoengineeringmonitor.org/about",
+      "verify": "publisher"
+    },
+    "iea2025ai": {
+      "cite": "International Energy Agency. Energy and AI. World Energy Outlook Special Report. Paris: IEA, April 2025. Figures as reported by Scientific American, 10 April 2025.",
+      "url": "https://scientificamerican.com/article/ai-will-drive-doubling-of-data-center-energy-demand-by-2030",
+      "verify": "secondary"
+    },
+    "lbnl2024": {
+      "cite": "Shehabi, Arman, et al. 2024 United States Data Center Energy Usage Report. LBNL-2001637. Berkeley: Lawrence Berkeley National Laboratory, December 2024. As cited in Congressional Research Service, R48646 (26 Aug 2025).",
+      "url": "https://www.everycrsreport.com/files/2025-08-26_R48646_58c77a3e81a7a1da98ac2fa060810b6f89634f08.html",
+      "verify": "secondary"
+    },
+    "crs2025": {
+      "cite": "Congressional Research Service. Data Centers and Their Energy Consumption: Frequently Asked Questions. R48646, 26 August 2025.",
+      "url": "https://www.everycrsreport.com/files/2025-08-26_R48646_58c77a3e81a7a1da98ac2fa060810b6f89634f08.html",
+      "verify": "publisher"
+    },
+    "isa2026contracts": {
+      "cite": "International Seabed Authority. Exploration Contracts (web page), accessed 29 October 2026.",
+      "url": "https://www.isa.org.jm/exploration-contracts/",
+      "verify": "publisher"
+    },
+    "enb2026": {
+      "cite": "Earth Negotiations Bulletin (IISD). Summary report, ISA Council, 31st session Part II, 13–31 July 2026.",
+      "url": "https://enb.iisd.org/international-seabed-authority-isa-council-31-2-summary",
+      "verify": "publisher"
+    },
+    "mongabay2026": {
+      "cite": "Mongabay. \"UN regulator delays deep-sea mining rules, but extends criticized exploration contract.\" 29 July 2026.",
+      "url": "https://news.mongabay.com/2026/07/un-regulator-delays-deep-sea-mining-rules-but-extends-criticized-exploration-contract/",
+      "verify": "publisher"
+    },
+    "noaa2026": {
+      "cite": "NOAA Office for Coastal Management / Ocean Service. Deep Seabed Hard Minerals Mining (web page, updated 16 October 2026).",
+      "url": "https://oceanservice.noaa.gov/deep-seabed-mineral-resources/deep-seabed-mining/",
+      "verify": "publisher"
+    },
+    "rabone2023": {
+      "cite": "Rabone, Muriel, et al. \"How Many Metazoan Species Live in the World's Largest Mineral Exploration Region?\" Current Biology 33, no. 12 (2023): 2383–2396.e5.",
+      "doi": "10.1016/j.cub.2023.04.052",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37236182/",
+      "verify": "publisher"
+    },
+    "geoocean_nodules": {
+      "cite": "Geo-Ocean (Ifremer / Université de Brest / CNRS). \"Nodules\" — Science for all classroom page, accessed 29 October 2026.",
+      "url": "https://geo-ocean.fr/en/Science-for-all/Our-classrooms/Non-energy-mineral-resources/Nodules",
+      "verify": "publisher"
+    },
+    "sweetman2024": {
+      "cite": "Sweetman, Andrew K., et al. \"Evidence of Dark Oxygen Production at the Abyssal Seafloor.\" Nature Geoscience 17 (2024): 737–739.",
+      "doi": "10.1038/s41561-024-01480-8",
+      "verify": "secondary",
+      "note": "Debate summarised from the Wikipedia article 'Dark oxygen production' (accessed 29 Oct 2026); critiques listed there include Downes et al., Frontiers in Marine Science 12 (2025): 1721853. Read primaries before quoting."
+    },
+    "cbd2010": {
+      "cite": "Convention on Biological Diversity. COP 10 Decision X/33, Biodiversity and climate change, paragraph 8(w). Nagoya, 2010.",
+      "url": "https://www.cbd.int/decision/cop/?id=12299",
+      "verify": "publisher"
+    },
+    "mittr2024": {
+      "cite": "MIT Technology Review. \"Harvard halts its long-planned atmospheric geoengineering experiment.\" 18 March 2024.",
+      "url": "https://www.technologyreview.com/2024/03/18/1089879/harvard-halts-its-long-planned-atmospheric-geoengineering-experiment",
+      "verify": "publisher"
+    },
+    "sodir_sleipner": {
+      "cite": "Norwegian Offshore Directorate (Sodir). \"Maturing a CO2 storage site in the North Sea Basin: a story about the Johansen Formation.\" (Sleipner background), accessed 29 October 2026.",
+      "url": "https://www.sodir.no/en/facts/co2-storage/articles-publications-and-posters/Maturing-a-CO2-storage-site-in-the-North-Sea-Basin-a-story-about-the-Johansen-Formation/",
+      "verify": "publisher"
+    },
+    "iea2025ccus": {
+      "cite": "International Energy Agency. \"CCUS projects around the world are reaching new milestones.\" Commentary, 30 April 2025.",
+      "url": "https://iea.org/commentaries/ccus-projects-around-the-world-are-reaching-new-milestones",
+      "verify": "publisher"
+    },
+    "gcb2025": {
+      "cite": "Global Carbon Project. Global Carbon Budget 2025 (projection for 2025), as reported by VLIZ, 12 November 2025.",
+      "url": "https://vliz.be/en/news/global-carbon-budget-2025",
+      "verify": "secondary"
+    },
+    "gem2024": {
+      "cite": "Baldé, C. P., et al. The Global E-waste Monitor 2024. Geneva/Bonn: ITU and UNITAR, 20 March 2024.",
+      "url": "https://unitar.org/about/news-stories/press/global-e-waste-monitor-2024-electronic-waste-rising-five-times-faster-documented-e-waste-recycling",
+      "verify": "publisher"
+    },
+    "iea2025minerals": {
+      "cite": "International Energy Agency. Global Critical Minerals Outlook 2025. Paris: IEA, May 2025 (extract).",
+      "url": "https://www.iea.org/reports/global-critical-minerals-outlook-2025/executive-summary",
+      "verify": "publisher"
+    },
+    "ipbes2019": {
+      "cite": "IPBES. Global Assessment Report on Biodiversity and Ecosystem Services — media release, 6 May 2019.",
+      "url": "https://www.ipbes.net/news/Media-Release-Global-Assessment",
+      "verify": "publisher"
+    },
+    "richardson2023": {
+      "cite": "Richardson, Katherine, et al. \"Earth beyond Six of Nine Planetary Boundaries.\" Science Advances 9, no. 37 (2023): eadh2458.",
+      "doi": "10.1126/sciadv.adh2458",
+      "verify": "crossref"
+    },
+    "phc2025": {
+      "cite": "Sakschewski, Boris, Levke Caesar, et al. Planetary Health Check 2025. Potsdam: Planetary Boundaries Science (PBScience), 2025.",
+      "url": "https://www.stockholmresilience.org/publications/publications/2025-11-25-planetary-health-check-2025-a-scientific-assessment-of-the-state-of-the-planet.html",
+      "verify": "publisher"
+    },
+    "crs2026": {
+      "cite": "Congressional Research Service. Data Centers and Their Energy Consumption: Frequently Asked Questions. R48646, updated 12 May 2026.",
+      "url": "https://www.everycrsreport.com/files/2026-05-12_R48646_5865edaf8feed5cd5dcee9248494feb8801ad579.pdf",
+      "verify": "publisher"
+    },
+    "isa2026status": {
+      "cite": "International Seabed Authority. Contribution to the report of the UN Secretary-General on oceans and the law of the sea (status of exploration contracts as at 31 March 2026).",
+      "url": "https://www.un.org/depts/los/general_assembly/contributions81/20ISA.pdf",
+      "verify": "publisher"
+    },
+    "chadwick2013": {
+      "cite": "Chadwick, R. A., and O. Eiken. \"Offshore CO2 Storage: Sleipner Natural Gas Field beneath the North Sea.\" In Geological Storage of Carbon Dioxide (CO2), edited by J. Gluyas and S. Mathias. Cambridge: Woodhead, 2013. https://doi.org/10.1533/9780857097279.3.227",
+      "url": "https://nora.nerc.ac.uk/id/eprint/508611/",
+      "verify": "publisher"
+    }
+  },
+  "facts": {
+    "F01": {
+      "refs": [
+        "iea2025ai"
+      ],
+      "status": "verified",
+      "scope": "global",
+      "en": "Data centres used about 415 TWh of electricity in 2024, roughly 1.5% of global electricity use. The IEA base case projects about 945 TWh by 2030.",
+      "el": "Τα κέντρα δεδομένων κατανάλωσαν περίπου 415 TWh ηλεκτρικής ενέργειας το 2024, περίπου το 1,5% της παγκόσμιας κατανάλωσης. Το βασικό σενάριο του IEA προβλέπει περίπου 945 TWh έως το 2030."
+    },
+    "F02": {
+      "refs": [
+        "lbnl2024"
+      ],
+      "status": "verified",
+      "scope": "national",
+      "en": "US data centres used about 176 TWh in 2023, about 4.4% of US electricity (Berkeley Lab, December 2024).",
+      "el": "Τα κέντρα δεδομένων των ΗΠΑ κατανάλωσαν περίπου 176 TWh το 2023, περίπου το 4,4% της ηλεκτρικής ενέργειας της χώρας (Berkeley Lab, Δεκέμβριος 2024)."
+    },
+    "F03": {
+      "refs": [
+        "crs2026"
+      ],
+      "status": "verified",
+      "scope": "illustrative estimate",
+      "en": "The IEA estimates, for illustration, that a 100 MW US data centre may directly consume roughly 2 million litres of water a day, averaged across cooling methods (as cited by the US Congressional Research Service, 2026).",
+      "el": "Ο IEA εκτιμά ότι ένα κέντρο δεδομένων 100 MW στις ΗΠΑ μπορεί να καταναλώνει άμεσα περίπου 2 εκατομμύρια λίτρα νερού την ημέρα, κατά μέσο όρο για τις διάφορες μεθόδους ψύξης (όπως αναφέρει η Υπηρεσία Έρευνας του Κογκρέσου των ΗΠΑ, 2026)."
+    },
+    "F04": {
+      "refs": [
+        "crs2025"
+      ],
+      "status": "verified",
+      "scope": "documented local case",
+      "en": "In The Dalles, Oregon, records reported in 2023 attributed nearly 30% of the city's water use to Google's data centres.",
+      "el": "Στο The Dalles του Όρεγκον, στοιχεία που δημοσιεύθηκαν το 2023 απέδιδαν σχεδόν το 30% της κατανάλωσης νερού της πόλης στα κέντρα δεδομένων της Google."
+    },
+    "F05": {
+      "refs": [
+        "isa2026status",
+        "isa2026contracts"
+      ],
+      "status": "verified",
+      "scope": "governance",
+      "en": "As of March 2026 the International Seabed Authority had 31 exploration contracts in force; 19 are for polymetallic nodules, 17 of them in the Clarion-Clipperton Zone.",
+      "el": "Τον Μάρτιο 2026 η Διεθνής Αρχή Θαλάσσιου Βυθού είχε 31 ενεργές συμβάσεις έρευνας· οι 19 αφορούν πολυμεταλλικά οζίδια, οι 17 από αυτές στη Ζώνη Clarion-Clipperton."
+    },
+    "F06": {
+      "refs": [
+        "enb2026",
+        "mongabay2026"
+      ],
+      "status": "verified",
+      "scope": "governance",
+      "en": "By July 2026 the ISA had still not adopted rules for commercial seabed mining; talks resume in March 2027. About 45 states call for a moratorium or precautionary pause.",
+      "el": "Έως τον Ιούλιο 2026 η ISA δεν είχε υιοθετήσει κανόνες για εμπορική εξόρυξη στον βυθό· οι διαπραγματεύσεις συνεχίζονται τον Μάρτιο 2027. Περίπου 45 κράτη ζητούν μορατόριουμ ή προληπτική παύση."
+    },
+    "F07": {
+      "refs": [
+        "noaa2026",
+        "mongabay2026"
+      ],
+      "status": "verified",
+      "scope": "governance",
+      "en": "A US company's applications under a 1980 US law are under NOAA review; NOAA listed no commercial recovery permit as issued (page updated 16 Oct 2026). The legality of such unilateral permits under international law is disputed.",
+      "el": "Αιτήσεις αμερικανικής εταιρείας βάσει νόμου των ΗΠΑ του 1980 εξετάζονται από τη NOAA· η NOAA δεν αναφέρει εκδοθείσα άδεια εμπορικής εξόρυξης (ενημέρωση 16/10/2026). Η νομιμότητα τέτοιων μονομερών αδειών κατά το διεθνές δίκαιο αμφισβητείται."
+    },
+    "F08": {
+      "refs": [
+        "rabone2023"
+      ],
+      "status": "verified",
+      "scope": "regional",
+      "en": "A 2023 synthesis listed 5,578 animal species recorded in the Clarion-Clipperton Zone and estimated that 88% of species sampled there are undescribed.",
+      "el": "Μια σύνθεση του 2023 κατέγραψε 5.578 είδη ζώων στη Ζώνη Clarion-Clipperton και εκτίμησε ότι το 88% των ειδών που έχουν δειγματοληφθεί εκεί δεν έχει περιγραφεί επιστημονικά."
+    },
+    "F09": {
+      "refs": [
+        "geoocean_nodules"
+      ],
+      "status": "verified",
+      "scope": "general process",
+      "en": "Polymetallic nodules grow only a few millimetres per million years.",
+      "el": "Τα πολυμεταλλικά οζίδια αναπτύσσονται μόνο λίγα χιλιοστά ανά εκατομμύριο χρόνια."
+    },
+    "F10": {
+      "refs": [
+        "sweetman2024"
+      ],
+      "status": "contested",
+      "scope": "single study",
+      "en": "A 2024 study reported 'dark oxygen' production at the abyssal seafloor. Later critiques, including a 2025 peer-reviewed paper, argue the signal may be an experimental artefact. The finding is contested.",
+      "el": "Μελέτη του 2024 ανέφερε παραγωγή «σκοτεινού οξυγόνου» στον αβυσσαλέο βυθό. Μεταγενέστερες κριτικές, μεταξύ αυτών και δημοσίευση του 2025 με κρίση από ομοτίμους, υποστηρίζουν ότι το σήμα μπορεί να είναι πειραματικό σφάλμα. Το εύρημα αμφισβητείται."
+    },
+    "F11": {
+      "refs": [
+        "cbd2010"
+      ],
+      "status": "verified",
+      "scope": "governance",
+      "en": "In 2010 the Convention on Biological Diversity (decision X/33, para. 8(w)) called for no climate-related geoengineering that may affect biodiversity until there is an adequate scientific basis, except small-scale research in controlled settings.",
+      "el": "Το 2010 η Σύμβαση για τη Βιοποικιλότητα (απόφαση X/33, παρ. 8(w)) ζήτησε να μη γίνονται κλιματικές γεωμηχανικές παρεμβάσεις που μπορεί να επηρεάσουν τη βιοποικιλότητα χωρίς επαρκή επιστημονική βάση, με εξαίρεση μικρής κλίμακας ελεγχόμενη έρευνα."
+    },
+    "F12": {
+      "refs": [
+        "mittr2024"
+      ],
+      "status": "verified",
+      "scope": "documented case",
+      "en": "Harvard halted its SCoPEx stratospheric balloon experiment in March 2024. A planned 2021 hardware test in Sweden had been cancelled after criticism, including from the Saami Council.",
+      "el": "Το Harvard σταμάτησε το πείραμα στρατοσφαιρικού μπαλονιού SCoPEx τον Μάρτιο 2024. Μια δοκιμή εξοπλισμού στη Σουηδία το 2021 είχε ακυρωθεί μετά από κριτική, μεταξύ άλλων του Συμβουλίου των Σάμι."
+    },
+    "F13": {
+      "refs": [
+        "chadwick2013",
+        "sodir_sleipner"
+      ],
+      "status": "verified",
+      "scope": "documented site",
+      "en": "At Sleipner in the Norwegian North Sea, CO₂ separated from natural gas has been injected since 1996 into the Utsira Formation, about 800–1,000 m below sea level. Its volumes are examined in the exhibition.",
+      "el": "Στο Sleipner της νορβηγικής Βόρειας Θάλασσας, CO₂ που διαχωρίζεται από φυσικό αέριο εγχέεται από το 1996 στον σχηματισμό Utsira, περίπου 800–1.000 m κάτω από την επιφάνεια της θάλασσας. Οι ποσότητες εξετάζονται στην έκθεση."
+    },
+    "F14": {
+      "refs": [
+        "iea2025ccus"
+      ],
+      "status": "verified",
+      "scope": "global",
+      "en": "Just over 50 million tonnes of CO₂ capture and storage capacity was in operation worldwide in early 2025 (IEA).",
+      "el": "Λίγο πάνω από 50 εκατομμύρια τόνοι δυναμικότητας δέσμευσης και αποθήκευσης CO₂ λειτουργούσαν παγκοσμίως στις αρχές του 2025 (IEA)."
+    },
+    "F15": {
+      "refs": [
+        "gem2024"
+      ],
+      "status": "verified",
+      "scope": "global",
+      "en": "62 million tonnes of e-waste were generated in 2022; 22.3% was documented as formally collected and recycled (ITU/UNITAR 2024).",
+      "el": "Το 2022 παράχθηκαν 62 εκατομμύρια τόνοι ηλεκτρονικών αποβλήτων· μόνο το 22,3% καταγράφηκε ότι συλλέχθηκε και ανακυκλώθηκε επίσημα (ITU/UNITAR 2024)."
+    },
+    "F16": {
+      "refs": [
+        "iea2025minerals"
+      ],
+      "status": "verified",
+      "scope": "global",
+      "en": "The average market share of the top three refining countries for key energy minerals rose from about 82% in 2020 to 86% in 2024; some 90% of supply growth came from the single top supplier: Indonesia for nickel, China for cobalt, graphite and rare earths (IEA 2025).",
+      "el": "Το μέσο μερίδιο των τριών μεγαλύτερων χωρών διύλισης βασικών ενεργειακών ορυκτών αυξήθηκε από περίπου 82% το 2020 σε 86% το 2024· περίπου το 90% της αύξησης της προσφοράς προήλθε από τον μεγαλύτερο προμηθευτή: την Ινδονησία για το νικέλιο, την Κίνα για το κοβάλτιο, τον γραφίτη και τις σπάνιες γαίες (IEA 2025)."
+    },
+    "F17": {
+      "refs": [
+        "ipbes2019"
+      ],
+      "status": "verified",
+      "scope": "global",
+      "en": "IPBES (2019): around 1 million animal and plant species are threatened with extinction; about 75% of the land surface and 66% of the marine environment have been significantly altered by human actions.",
+      "el": "IPBES (2019): περίπου 1 εκατομμύριο είδη ζώων και φυτών απειλούνται με εξαφάνιση· περίπου το 75% της χερσαίας επιφάνειας και το 66% του θαλάσσιου περιβάλλοντος έχουν αλλοιωθεί σημαντικά από ανθρώπινες δράσεις."
+    },
+    "F18": {
+      "refs": [
+        "phc2025",
+        "richardson2023"
+      ],
+      "status": "verified",
+      "scope": "planetary",
+      "en": "Planetary Health Check 2025: seven of nine planetary boundaries are transgressed (six of nine in the 2023 assessment).",
+      "el": "Planetary Health Check 2025: επτά από τα εννέα πλανητικά όρια έχουν ξεπεραστεί (έξι από τα εννέα στην αξιολόγηση του 2023)."
+    },
+    "F19": {
+      "refs": [
+        "ics2024"
+      ],
+      "status": "verified",
+      "scope": "science governance",
+      "en": "In March 2024 the stratigraphic commission rejected the proposal to make the Anthropocene a formal epoch of the geological time scale. The term remains widely used as a framing.",
+      "el": "Τον Μάρτιο 2024 η αρμόδια στρωματογραφική επιτροπή απέρριψε την πρόταση να γίνει το Ανθρωπόκαινο επίσημη εποχή της γεωλογικής χρονοκλίμακας. Ο όρος εξακολουθεί να χρησιμοποιείται ευρέως ως πλαίσιο."
+    },
+    "F20": {
+      "refs": [
+        "henner2011"
+      ],
+      "status": "verified",
+      "scope": "artwork",
+      "en": "Mishka Henner's Dutch Landscapes (2011) collects Google Earth images in which sites were masked with bright polygons at the Dutch government's request. The masks draw attention to what they hide.",
+      "el": "Το Dutch Landscapes (2011) του Mishka Henner συγκεντρώνει εικόνες του Google Earth όπου τοποθεσίες καλύφθηκαν με έντονα πολύγωνα κατ' απαίτηση της ολλανδικής κυβέρνησης. Οι μάσκες τραβούν την προσοχή σε όσα κρύβουν."
+    },
+    "F21": {
+      "refs": [
+        "gcb2025"
+      ],
+      "status": "verified",
+      "scope": "global",
+      "en": "The Global Carbon Project projected 38.1 billion tonnes of fossil CO₂ emissions in 2025.",
+      "el": "Το Global Carbon Project προέβλεψε 38,1 δισεκατομμύρια τόνους εκπομπών CO₂ από ορυκτά καύσιμα το 2025."
+    }
+  }
+}

@@ -1,0 +1,108 @@
+/* a live paper composition, with optional close readings of each source. */
+.cartography-dialog .map-composition-settings{min-width:0;border-block:1px solid #53675444;margin:12px 0;padding:0;background:none}
+.cartography-dialog .map-composition-settings summary{font:14px/1.5 var(--sans);min-height:44px;padding:10px 0;box-sizing:border-box;cursor:pointer}
+.cartography-dialog .map-composition-settings .map-art-direction{display:grid;grid-template-columns:1fr;gap:5px;margin:6px 0 12px;padding:0;flex:none}
+.cartography-dialog .map-composition-settings label{font:13px/1.5 var(--sans);margin:4px 0 0}
+.cartography-dialog .map-composition-settings select{min-height:44px;width:100%;font:14px/1.5 var(--sans);background:none;border:0;border-bottom:1px solid #53675466;color:#293f3c;padding:6px 0}
+.cartography-dialog .map-composition-settings .map-composition-choice{display:flex;flex-direction:column;align-items:stretch;width:100%;gap:3px;padding:0 0 14px;margin:0}
+.cartography-dialog .map-composition-settings .map-composition-choice label{display:block}
+.cartography-dialog .map-sections button[aria-pressed=true]{color:#293f3c;border-bottom:2px solid #51684e}
+.cartography-dialog .map-step-number{display:none}
+.cartography-dialog #map-focus-section{font:13px/1.5 var(--sans);min-height:44px;border-bottom:1px solid #53675466;padding:6px 0;background:none}
+.cartography-dialog #map-focus-section[aria-pressed=true]{color:#79412d}
+.cartography-dialog[data-live-composition=true] #map-continue,.cartography-dialog[data-live-composition=true] #map-back-edit{display:none}
+.cartography-dialog .map-controls{order:0}
+.cartography-dialog .map-composition-settings{order:1}
+.cartography-dialog .map-reading-details{order:2}
+.cartography-dialog .map-final-preview{order:3}
+.cartography-dialog .map-controls label{font:14px/1.5 var(--sans)}
+.cartography-dialog .map-controls input[type=range]{min-height:44px}
+.cartography-dialog .map-controls select{font:15px/1.5 var(--sans);min-height:44px}
+.cartography-dialog #map-draft-status{font:12px/1.5 var(--sans)}
+.cartography-dialog .map-header-actions .control-button[data-hint]:after{left:auto;right:0;top:calc(100% + 7px);bottom:auto;transform:none}
+
+@media(min-width:1000px){
+ dialog.cartography-dialog[open][data-live-composition=true]{grid-template-rows:56px 50px minmax(0,1fr) 50px;gap:0;padding:0;width:100vw;height:var(--visible-height,100dvh);background:#eeeadd;overflow:hidden}
+ dialog.cartography-dialog[open][data-live-composition=true]>.map-header{padding:7px 24px 0;border:0;box-sizing:border-box}
+ dialog.cartography-dialog[open][data-live-composition=true]>.map-header h2{font:28px/1.1 var(--serif)}
+ dialog.cartography-dialog[open][data-live-composition=true]>.map-header .map-header-actions{gap:18px}
+ dialog.cartography-dialog[open][data-live-composition=true] #map-edit-toggle{display:inline-flex;font:13px/1.5 var(--sans);min-height:44px;align-items:center;border:0}
+ dialog.cartography-dialog[open][data-live-composition=true] #map-focus-section{font-size:13px}
+ dialog.cartography-dialog[open][data-live-composition=true]>.map-navigation{display:flex;align-items:center;padding:0 24px;border:0;box-sizing:border-box}
+ dialog.cartography-dialog[open][data-live-composition=true] .map-sections{display:flex;gap:28px;align-items:center;flex:1 1 auto}
+ dialog.cartography-dialog[open][data-live-composition=true] .map-sections button{font:14px/1.5 var(--sans);min-height:44px;padding:6px 0}
+ dialog.cartography-dialog[open][data-live-composition=true]>.map-workspace{display:grid;position:relative;grid-template-columns:minmax(0,1fr) 270px;grid-template-rows:minmax(0,1fr);gap:20px;padding:0 24px;box-sizing:border-box;width:100%;height:100%;overflow:hidden}
+ dialog.cartography-dialog[open][data-live-composition=true] .map-sheet{position:relative;inset:auto;grid-column:1;grid-row:1;display:block;min-width:0;min-height:0;padding:0;border:0;background:none;overflow:hidden}
+ dialog.cartography-dialog[open][data-live-composition=true] .map-preview{position:absolute;inset:0;display:block;width:100%;height:100%;min-height:0;aspect-ratio:auto;background:none;border:0;overflow:hidden}
+ dialog.cartography-dialog[open][data-live-composition=true] #map-reading-canvas{position:absolute;inset:0;display:block;width:100%;height:100%;border:0;box-shadow:none;transform:none}
+ dialog.cartography-dialog[open][data-live-composition=true] .map-region-title,dialog.cartography-dialog[open][data-live-composition=true] .map-view-hint{display:none}
+ dialog.cartography-dialog[open][data-live-composition=true] .map-sidebar{display:flex;position:relative;grid-column:2;grid-row:1;gap:10px;border:0;padding:10px 0 12px;min-height:0;overflow:auto;scrollbar-width:thin;background:none}
+ dialog.cartography-dialog[open][data-live-composition=true] .map-edit-group>p{font:14px/1.6 var(--sans)}
+ dialog.cartography-dialog[open][data-live-composition=true] .map-atlas-places{max-height:none;font:14px/1.5 var(--sans);gap:8px;overflow:visible}
+ dialog.cartography-dialog[open][data-live-composition=true] #map-lens-origin{display:block;font:13px/1.6 var(--sans)}
+ dialog.cartography-dialog[open][data-live-composition=true] .map-place-actions button{min-height:44px;font-size:14px}
+ dialog.cartography-dialog[open][data-live-composition=true] #map-question,dialog.cartography-dialog[open][data-live-composition=true] #map-response{font:15px/1.6 var(--sans);padding:8px 0;border:0;border-bottom:1px solid #53675466;resize:vertical;background:none}
+ dialog.cartography-dialog[open][data-live-composition=true]>.map-downloads{padding:0 24px;border:0;gap:16px;box-sizing:border-box}
+ dialog.cartography-dialog[open][data-live-composition=true] .map-downloads button{font-size:13px;min-height:40px}
+ dialog.cartography-dialog[open][data-live-composition=true] .map-downloads>#map-back-edit{display:none}
+ dialog.cartography-dialog[open][data-live-composition=true] #map-view-tools{display:flex!important;visibility:visible;position:static;gap:4px;background:none}
+ dialog.cartography-dialog[open][data-live-composition=true] #map-view-tools button{min-height:40px;min-width:40px}
+ dialog.cartography-dialog[open][data-live-composition=true] #map-zoom-control{display:none}
+ dialog.cartography-dialog[open][data-live-composition=true][data-final=true]>.map-workspace{display:block;padding:0}
+ dialog.cartography-dialog[open][data-live-composition=true][data-final=true] .map-sheet{position:absolute;inset:0;padding:0}
+ dialog.cartography-dialog[open][data-live-composition=true][data-final=true] .map-sidebar{display:none}
+ dialog.cartography-dialog[open][data-live-composition=true][data-final=true] .map-sections{display:flex}
+ dialog.cartography-dialog[open][data-live-composition=true][data-final=true] #map-draft-status{font-size:12px}
+}
+@media(min-width:1000px) and (max-height:700px){
+ dialog.cartography-dialog[open][data-live-composition=true]{grid-template-rows:50px 44px minmax(0,1fr) 46px}
+ dialog.cartography-dialog[open][data-live-composition=true]>.map-workspace{grid-template-columns:minmax(0,1fr) 245px;gap:16px}
+ dialog.cartography-dialog[open][data-live-composition=true]>.map-header .map-header-actions{gap:10px}
+ dialog.cartography-dialog[open][data-live-composition=true] #map-focus-section{font-size:12px}
+ dialog.cartography-dialog[open][data-live-composition=true] #map-context{display:none}
+}
+@media(max-width:999px){
+ dialog.cartography-dialog[open][data-live-composition=true]{display:block;position:fixed;inset:0;margin:0;width:100vw;height:var(--visible-height,100dvh);max-height:none;max-width:none;padding:0 18px;box-sizing:border-box;background:#eeeadd;overflow:auto}
+ dialog.cartography-dialog[open][data-live-composition=true]>.map-header{display:flex;align-items:center;gap:8px;position:sticky;top:0;background:#eeeadd;z-index:9;padding:10px 0 4px;min-height:48px;border:0}
+ dialog.cartography-dialog[open][data-live-composition=true]>.map-header h2{font:26px/1.1 var(--serif)}
+ dialog.cartography-dialog[open][data-live-composition=true]>.map-header .folio{display:none}
+ dialog.cartography-dialog[open][data-live-composition=true] .map-header-actions{gap:8px}
+ dialog.cartography-dialog[open][data-live-composition=true] .map-header-actions #map-close{font:13px/1.4 var(--sans);min-width:48px;min-height:44px}
+ dialog.cartography-dialog[open][data-live-composition=true] #map-focus-section,dialog.cartography-dialog[open][data-live-composition=true] #map-edit-toggle{display:none}
+ dialog.cartography-dialog[open][data-live-composition=true] #map-inspect-open{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:6px;border:0}
+ dialog.cartography-dialog[open][data-live-composition=true] #map-inspect-open span{display:none}
+ dialog.cartography-dialog[open][data-live-composition=true]>.map-navigation{display:block;padding:2px 0 6px;border:0;position:sticky;top:62px;z-index:8;background:#eeeadd}
+ dialog.cartography-dialog[open][data-live-composition=true] .map-sections{display:flex;justify-content:space-between;gap:8px;flex-wrap:nowrap;padding:0;margin:0}
+ dialog.cartography-dialog[open][data-live-composition=true] .map-sections button{font:12px/1.4 var(--sans);min-height:44px;padding:4px 0;white-space:normal}
+ dialog.cartography-dialog[open][data-live-composition=true] .map-step-icon{display:none}
+ dialog.cartography-dialog[open][data-live-composition=true]>.map-workspace{display:flex;flex-direction:column;gap:12px;padding:0;overflow:visible;height:auto;min-height:0}
+ dialog.cartography-dialog[open][data-live-composition=true] .map-sidebar{order:0;display:flex;flex-direction:column;gap:8px;padding:8px 0 0;border:0;overflow:visible;max-height:none}
+ dialog.cartography-dialog[open][data-live-composition=true] .map-sheet{order:1;display:block;position:relative;padding:0;border:0;overflow:visible}
+ dialog.cartography-dialog[open][data-live-composition=true] .map-preview{display:block;position:relative;inset:auto;width:100%;height:1380px;min-height:1380px;aspect-ratio:auto;background:none;overflow:hidden;border:0}
+ dialog.cartography-dialog[open][data-live-composition=true] #map-reading-canvas{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;transform:none;border:0;box-shadow:none}
+ dialog.cartography-dialog[open][data-live-composition=true] .map-reading-details,dialog.cartography-dialog[open][data-live-composition=true] .map-region-title,dialog.cartography-dialog[open][data-live-composition=true] .map-view-hint{display:none}
+ dialog.cartography-dialog[open][data-live-composition=true] .map-view-tools{display:flex;justify-content:center;margin:12px 0;gap:14px}
+ dialog.cartography-dialog[open][data-live-composition=true] .map-view-tools button{min-height:44px;min-width:44px}
+ dialog.cartography-dialog[open][data-live-composition=true] .map-view-tools .map-zoom-control{display:none}
+ dialog.cartography-dialog[open][data-live-composition=true][data-final=true] .map-sidebar{display:none}
+ dialog.cartography-dialog[open][data-live-composition=true][data-final=true] .map-preview{min-height:1380px}
+ dialog.cartography-dialog[open][data-live-composition=true]>.map-downloads{display:flex;position:static;flex-wrap:wrap;padding:12px 0 24px;gap:10px;border:0}
+ dialog.cartography-dialog[open][data-live-composition=true] .map-downloads button{min-height:44px;font-size:14px}
+ dialog.cartography-dialog[open][data-live-composition=true] .map-downloads #map-back-edit{display:none}
+ dialog.cartography-dialog[open][data-live-composition=true] #map-draft-status{font-size:12px;max-width:none}
+ dialog.cartography-dialog[open][data-live-composition=true] .map-draft-actions{justify-content:flex-start}
+}
+
+.cartography-dialog .map-downloads .map-vector-save{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 16px;background:#35483d;color:#eeeadd;text-decoration:none;font:14px/1.5 var(--sans);border:0}
+.cartography-dialog .map-vector-save:focus-visible{outline:2px solid #35483d;outline-offset:4px}
+
+.map-drawing-choice{display:flex;align-items:center;gap:10px;flex:0 0 auto}.map-drawing-choice label{font:13px/1.4 var(--sans)}.map-drawing-choice select{font:14px/1.5 var(--sans);min-height:40px;max-width:200px;background:transparent;border:0;border-bottom:1px solid #53675466;padding:4px 20px 4px 4px;color:#293f3c}
+@media(max-width:999px){.cartography-dialog .map-drawing-choice{justify-content:space-between;min-height:44px;border-top:1px solid #53675433}.cartography-dialog .map-drawing-choice select{max-width:220px;font-size:15px}.cartography-dialog[data-live-composition=true] .map-navigation{padding-bottom:2px}}
+
+@media(max-width:999px){
+ dialog.cartography-dialog[open][data-live-composition=true]>.map-header{min-height:62px;box-sizing:border-box}
+ dialog.cartography-dialog[open][data-live-composition=true][data-plate=inscribed] .map-preview{height:1740px;min-height:1740px}
+ dialog.cartography-dialog[open][data-live-composition=true][data-final=true]>.map-downloads>#map-record{min-height:44px;font-size:14px;padding:8px 10px;max-width:none}
+}
+
+@media(max-width:360px){dialog.cartography-dialog[open][data-live-composition=true] .map-sections{gap:6px}}

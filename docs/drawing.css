@@ -1,0 +1,11 @@
+/* Drawn language. The Atlas key for the landscape below the surface,
+   and the VOID coda. Layout only; no value, scale or evidence changes here. */
+
+.atlas-instrument .atlas-below{display:grid!important;grid-template-columns:minmax(0,1fr);gap:6px;margin:12px 0 14px;max-width:34ch;width:100%}
+.atlas-below button{justify-self:start;white-space:nowrap;width:auto;font-size:14px;min-height:40px;padding:6px 0;border-bottom:1px solid var(--rule,#ffffff2b);color:inherit;background:none;display:inline-flex;align-items:center;gap:9px}
+.atlas-below button::before{content:"";width:22px;height:0;border-top:1.4px solid #e3b878;opacity:.9}
+.atlas-below button[aria-pressed=false]{opacity:.62}
+.atlas-below button[aria-pressed=false]::before{border-top-style:dotted;opacity:.5}
+.atlas-below-note{font-size:11.5px;line-height:1.5;margin:0;color:#b9c4b6}
+.atlas-below button[aria-pressed=false]+.atlas-below-note{display:none}
+@media(max-width:999px){.atlas-below{margin:8px 0;max-width:none}.atlas-below-note{font-size:12px}}

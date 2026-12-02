@@ -1,0 +1,24 @@
+/* Touch controls for the mobile edition. Desktop composition remains independent. */
+@media(max-width:999px){
+ .stage[data-route=opening] .engineering-keys{pointer-events:auto;z-index:5}
+ .stage[data-route=opening] .engineering-steps button{min-height:44px;touch-action:manipulation}
+ .stage[data-route=opening] .engineering-drawing{pointer-events:none}
+ .stage[data-route=opening] .engineering-steps button[aria-pressed=true]{background:#f0eee510}
+ .stage[data-route=passage] #work-art-slot[data-storage-interactive=true]{pointer-events:auto;touch-action:none;cursor:grab}
+ .stage[data-route=passage] #work-art-slot[data-storage-interactive=true]:active{cursor:grabbing}
+ .stage[data-route=passage] #work-art-slot[data-storage-mode=move]{cursor:move}
+ .stage[data-route=passage] #work-art-slot:focus-visible{outline-offset:-3px}
+ .stage[data-route=passage] .storage-view-tools{
+  position:absolute;top:8px;left:8px;display:flex;gap:3px;z-index:4;
+  pointer-events:auto;background:#08090add;border:1px solid var(--rule);padding:0 4px;
+ }
+ .stage[data-route=passage] .storage-view-tools button{font:11px var(--sans);min-height:44px;min-width:60px;padding:5px 8px;border-bottom:2px solid transparent}
+ .stage[data-route=passage] .storage-view-tools button[aria-pressed=true]{border-color:var(--paper);background:#f0eee50b}
+ .stage[data-route=passage] .storage-gesture-note{
+  position:absolute;left:8px;right:8px;bottom:5px;z-index:3;pointer-events:none;
+  margin:0;padding:4px 7px;font:10px/1.5 var(--sans);color:#e0e4dc;
+  background:#08090ac9;text-align:center;
+ }
+ .stage[data-route=passage] .camera-tools button{min-width:44px;min-height:44px}
+ .cartography-dialog .map-view-tools button{min-width:44px;min-height:44px}
+}

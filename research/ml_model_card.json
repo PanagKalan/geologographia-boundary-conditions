@@ -1,0 +1,901 @@
+{
+  "schema": "gg.sleipner.offline-ML-audit.v1",
+  "status": "COMPLETE_PRIVATE_MODEL_TRAINING_AND_HELD_OUT_EVALUATION_ONLY",
+  "ML_executed": true,
+  "scientific_scope": "FINITE_DISCRETE_SIMULATOR_TARGET_EMULATION_ONLY_NOT_FIELD_VALIDATION",
+  "model_class": "TRAIN_ONLY_NONNEGATIVE_MATRIX_FACTORIZATION_AND_GAUSSIAN_KERNEL_REGRESSION",
+  "actual_training_rows": 405,
+  "training_physical_families": 5,
+  "validation_physical_families": 2,
+  "test_physical_families": 2,
+  "test_rows": 194,
+  "withheld_training_family_time_rows": 80,
+  "target_kind": "PV_WEIGHTED_MODEL_AVERAGE_NOT_SEISMIC_OBSERVATION",
+  "fine_saturation_predicted": false,
+  "present_target_rows": 67968,
+  "source_missing_target_rows": 0,
+  "train_nonzero_support_rows": 1150,
+  "train_zero_only_target_rows": 66818,
+  "train_zero_only_rows_are_predicted_zero_not_absent_source": true,
+  "selected_rank": 8,
+  "selected_time_bandwidth": 0.02,
+  "selected_parameter_bandwidth": 1,
+  "validation_search": [
+    {
+      "rank": 2,
+      "time_bandwidth": 0.005,
+      "parameter_bandwidth": 0.3,
+      "validation_weighted_RMSE": 1.4465357179518393E-8,
+      "validation_abstained": 0
+    },
+    {
+      "rank": 2,
+      "time_bandwidth": 0.005,
+      "parameter_bandwidth": 1,
+      "validation_weighted_RMSE": 1.4045622749683536E-8,
+      "validation_abstained": 0
+    },
+    {
+      "rank": 2,
+      "time_bandwidth": 0.005,
+      "parameter_bandwidth": 3,
+      "validation_weighted_RMSE": 1.513817444068456E-8,
+      "validation_abstained": 0
+    },
+    {
+      "rank": 2,
+      "time_bandwidth": 0.02,
+      "parameter_bandwidth": 0.3,
+      "validation_weighted_RMSE": 1.4461225079882337E-8,
+      "validation_abstained": 0
+    },
+    {
+      "rank": 2,
+      "time_bandwidth": 0.02,
+      "parameter_bandwidth": 1,
+      "validation_weighted_RMSE": 1.404359665430763E-8,
+      "validation_abstained": 0
+    },
+    {
+      "rank": 2,
+      "time_bandwidth": 0.02,
+      "parameter_bandwidth": 3,
+      "validation_weighted_RMSE": 1.514453593430405E-8,
+      "validation_abstained": 0
+    },
+    {
+      "rank": 2,
+      "time_bandwidth": 0.08,
+      "parameter_bandwidth": 0.3,
+      "validation_weighted_RMSE": 1.6181118425828826E-8,
+      "validation_abstained": 0
+    },
+    {
+      "rank": 2,
+      "time_bandwidth": 0.08,
+      "parameter_bandwidth": 1,
+      "validation_weighted_RMSE": 1.5816515313699379E-8,
+      "validation_abstained": 0
+    },
+    {
+      "rank": 2,
+      "time_bandwidth": 0.08,
+      "parameter_bandwidth": 3,
+      "validation_weighted_RMSE": 1.69031625375504E-8,
+      "validation_abstained": 0
+    },
+    {
+      "rank": 4,
+      "time_bandwidth": 0.005,
+      "parameter_bandwidth": 0.3,
+      "validation_weighted_RMSE": 1.4442022866346369E-8,
+      "validation_abstained": 0
+    },
+    {
+      "rank": 4,
+      "time_bandwidth": 0.005,
+      "parameter_bandwidth": 1,
+      "validation_weighted_RMSE": 1.4027918734470193E-8,
+      "validation_abstained": 0
+    },
+    {
+      "rank": 4,
+      "time_bandwidth": 0.005,
+      "parameter_bandwidth": 3,
+      "validation_weighted_RMSE": 1.5118672379328892E-8,
+      "validation_abstained": 0
+    },
+    {
+      "rank": 4,
+      "time_bandwidth": 0.02,
+      "parameter_bandwidth": 0.3,
+      "validation_weighted_RMSE": 1.4430179506355302E-8,
+      "validation_abstained": 0
+    },
+    {
+      "rank": 4,
+      "time_bandwidth": 0.02,
+      "parameter_bandwidth": 1,
+      "validation_weighted_RMSE": 1.4021802218389624E-8,
+      "validation_abstained": 0
+    },
+    {
+      "rank": 4,
+      "time_bandwidth": 0.02,
+      "parameter_bandwidth": 3,
+      "validation_weighted_RMSE": 1.5124249739997341E-8,
+      "validation_abstained": 0
+    },
+    {
+      "rank": 4,
+      "time_bandwidth": 0.08,
+      "parameter_bandwidth": 0.3,
+      "validation_weighted_RMSE": 1.6147290624468815E-8,
+      "validation_abstained": 0
+    },
+    {
+      "rank": 4,
+      "time_bandwidth": 0.08,
+      "parameter_bandwidth": 1,
+      "validation_weighted_RMSE": 1.5795326922972252E-8,
+      "validation_abstained": 0
+    },
+    {
+      "rank": 4,
+      "time_bandwidth": 0.08,
+      "parameter_bandwidth": 3,
+      "validation_weighted_RMSE": 1.6887353481315078E-8,
+      "validation_abstained": 0
+    },
+    {
+      "rank": 8,
+      "time_bandwidth": 0.005,
+      "parameter_bandwidth": 0.3,
+      "validation_weighted_RMSE": 1.1756422213397876E-8,
+      "validation_abstained": 0
+    },
+    {
+      "rank": 8,
+      "time_bandwidth": 0.005,
+      "parameter_bandwidth": 1,
+      "validation_weighted_RMSE": 1.093590448874599E-8,
+      "validation_abstained": 0
+    },
+    {
+      "rank": 8,
+      "time_bandwidth": 0.005,
+      "parameter_bandwidth": 3,
+      "validation_weighted_RMSE": 1.2271043837219166E-8,
+      "validation_abstained": 0
+    },
+    {
+      "rank": 8,
+      "time_bandwidth": 0.02,
+      "parameter_bandwidth": 0.3,
+      "validation_weighted_RMSE": 1.1244710390957547E-8,
+      "validation_abstained": 0
+    },
+    {
+      "rank": 8,
+      "time_bandwidth": 0.02,
+      "parameter_bandwidth": 1,
+      "validation_weighted_RMSE": 1.0647197020298671E-8,
+      "validation_abstained": 0
+    },
+    {
+      "rank": 8,
+      "time_bandwidth": 0.02,
+      "parameter_bandwidth": 3,
+      "validation_weighted_RMSE": 1.2183771329944469E-8,
+      "validation_abstained": 0
+    },
+    {
+      "rank": 8,
+      "time_bandwidth": 0.08,
+      "parameter_bandwidth": 0.3,
+      "validation_weighted_RMSE": 1.3166299838202536E-8,
+      "validation_abstained": 0
+    },
+    {
+      "rank": 8,
+      "time_bandwidth": 0.08,
+      "parameter_bandwidth": 1,
+      "validation_weighted_RMSE": 1.2791082721865668E-8,
+      "validation_abstained": 0
+    },
+    {
+      "rank": 8,
+      "time_bandwidth": 0.08,
+      "parameter_bandwidth": 3,
+      "validation_weighted_RMSE": 1.4287931585279782E-8,
+      "validation_abstained": 0
+    }
+  ],
+  "preprocessing_and_basis_fit_on_train_only": true,
+  "test_used_for_selection": false,
+  "temporal_block_used_for_selection": false,
+  "temporal_test_kind": "BLOCKED_INTERPOLATION_NOT_FORWARD_FORECAST",
+  "statistical_confidence_interval": false,
+  "field_forecast_validated": false,
+  "public_prediction_released": false,
+  "third_party_data_rights_cleared_for_public_export": false,
+  "validation": {
+    "query_rows": 162,
+    "evaluated_rows": 162,
+    "abstained_rows": 0,
+    "source_present_targets": 67968,
+    "physical_uncertainty_or_confidence_interval": false,
+    "weighted_RMSE": 1.0647197020298671E-8,
+    "maximum_absolute_difference": 2.3796496449953494E-6,
+    "zero_baseline_weighted_RMSE": 1.077637692429279E-6,
+    "weighted_L1_relative": 0.018733089059114891,
+    "relative_missing_reason": "",
+    "zero_baseline_improvement_fraction": 0.99011987322353479,
+    "zero_baseline_improvement_missing_reason": "",
+    "maximum_target_volume_proxy_error_m3": 0.42887816154752478,
+    "volume_proxy_is_CO2_mass": false,
+    "active_metrics": [
+      {
+        "dimensionless_threshold": 1E-10,
+        "active_union_rows_times_targets": 3937,
+        "TP": 3385,
+        "FP": 532,
+        "FN": 20,
+        "F1": 0.92461076208686155,
+        "F1_missing_reason": "",
+        "active_weighted_L1_relative": 0.018732012583211454,
+        "relative_missing_reason": "",
+        "threshold_is_seismic_detectability": false
+      },
+      {
+        "dimensionless_threshold": 1E-8,
+        "active_union_rows_times_targets": 2189,
+        "TP": 1878,
+        "FP": 299,
+        "FN": 12,
+        "F1": 0.92353085812638314,
+        "F1_missing_reason": "",
+        "active_weighted_L1_relative": 0.018651851418153925,
+        "relative_missing_reason": "",
+        "threshold_is_seismic_detectability": false
+      }
+    ],
+    "active_metrics_missing_reason": "",
+    "missing_reason": ""
+  },
+  "test": {
+    "query_rows": 194,
+    "evaluated_rows": 194,
+    "abstained_rows": 0,
+    "source_present_targets": 67968,
+    "physical_uncertainty_or_confidence_interval": false,
+    "weighted_RMSE": 3.8180528852770071E-8,
+    "maximum_absolute_difference": 2.8130266628734245E-5,
+    "zero_baseline_weighted_RMSE": 9.4276378974117261E-7,
+    "weighted_L1_relative": 0.040110034206523447,
+    "relative_missing_reason": "",
+    "zero_baseline_improvement_fraction": 0.9595014899084614,
+    "zero_baseline_improvement_missing_reason": "",
+    "maximum_target_volume_proxy_error_m3": 2.884905381685785,
+    "volume_proxy_is_CO2_mass": false,
+    "active_metrics": [
+      {
+        "dimensionless_threshold": 1E-10,
+        "active_union_rows_times_targets": 4578,
+        "TP": 3902,
+        "FP": 669,
+        "FN": 7,
+        "F1": 0.92028301886792452,
+        "F1_missing_reason": "",
+        "active_weighted_L1_relative": 0.0401086761677711,
+        "relative_missing_reason": "",
+        "threshold_is_seismic_detectability": false
+      },
+      {
+        "dimensionless_threshold": 1E-8,
+        "active_union_rows_times_targets": 2456,
+        "TP": 2094,
+        "FP": 348,
+        "FN": 14,
+        "F1": 0.92043956043956043,
+        "F1_missing_reason": "",
+        "active_weighted_L1_relative": 0.040006837106890833,
+        "relative_missing_reason": "",
+        "threshold_is_seismic_detectability": false
+      }
+    ],
+    "active_metrics_missing_reason": "",
+    "missing_reason": ""
+  },
+  "blocked_temporal_interpolation": {
+    "query_rows": 80,
+    "evaluated_rows": 80,
+    "abstained_rows": 0,
+    "source_present_targets": 67968,
+    "physical_uncertainty_or_confidence_interval": false,
+    "weighted_RMSE": 6.8068118116843049E-8,
+    "maximum_absolute_difference": 2.8017512013883046E-5,
+    "zero_baseline_weighted_RMSE": 5.7092281026331984E-7,
+    "weighted_L1_relative": 0.12385932590972211,
+    "relative_missing_reason": "",
+    "zero_baseline_improvement_fraction": 0.88077526962804509,
+    "zero_baseline_improvement_missing_reason": "",
+    "maximum_target_volume_proxy_error_m3": 2.7484064236065819,
+    "volume_proxy_is_CO2_mass": false,
+    "active_metrics": [
+      {
+        "dimensionless_threshold": 1E-10,
+        "active_union_rows_times_targets": 1888,
+        "TP": 1526,
+        "FP": 362,
+        "FN": 0,
+        "F1": 0.89396602226127708,
+        "F1_missing_reason": "",
+        "active_weighted_L1_relative": 0.12385703946131427,
+        "relative_missing_reason": "",
+        "threshold_is_seismic_detectability": false
+      },
+      {
+        "dimensionless_threshold": 1E-8,
+        "active_union_rows_times_targets": 976,
+        "TP": 793,
+        "FP": 183,
+        "FN": 0,
+        "F1": 0.896551724137931,
+        "F1_missing_reason": "",
+        "active_weighted_L1_relative": 0.12366199606910366,
+        "relative_missing_reason": "",
+        "threshold_is_seismic_detectability": false
+      }
+    ],
+    "active_metrics_missing_reason": "",
+    "missing_reason": ""
+  },
+  "rate_scaled_primary_baseline_test": {
+    "query_rows": 194,
+    "evaluated_rows": 194,
+    "abstained_rows": 0,
+    "source_present_targets": 67968,
+    "physical_uncertainty_or_confidence_interval": false,
+    "weighted_RMSE": 1.5776363323195911E-8,
+    "maximum_absolute_difference": 4.6741945685277149E-6,
+    "zero_baseline_weighted_RMSE": 9.4276378974117261E-7,
+    "weighted_L1_relative": 0.018813500644609238,
+    "relative_missing_reason": "",
+    "zero_baseline_improvement_fraction": 0.98326583658083944,
+    "zero_baseline_improvement_missing_reason": "",
+    "maximum_target_volume_proxy_error_m3": 0.60080491589804552,
+    "volume_proxy_is_CO2_mass": false,
+    "active_metrics": [
+      {
+        "dimensionless_threshold": 1E-10,
+        "active_union_rows_times_targets": 3943,
+        "TP": 3900,
+        "FP": 34,
+        "FN": 9,
+        "F1": 0.994517404054571,
+        "F1_missing_reason": "",
+        "active_weighted_L1_relative": 0.01881335004506381,
+        "relative_missing_reason": "",
+        "threshold_is_seismic_detectability": false
+      },
+      {
+        "dimensionless_threshold": 1E-8,
+        "active_union_rows_times_targets": 2128,
+        "TP": 2104,
+        "FP": 20,
+        "FN": 4,
+        "F1": 0.994328922495274,
+        "F1_missing_reason": "",
+        "active_weighted_L1_relative": 0.018805198831299656,
+        "relative_missing_reason": "",
+        "threshold_is_seismic_detectability": false
+      }
+    ],
+    "active_metrics_missing_reason": "",
+    "missing_reason": ""
+  },
+  "rate_scaled_primary_baseline_temporal": {
+    "query_rows": 80,
+    "evaluated_rows": 80,
+    "abstained_rows": 0,
+    "source_present_targets": 67968,
+    "physical_uncertainty_or_confidence_interval": false,
+    "weighted_RMSE": 6.4828417078290056E-9,
+    "maximum_absolute_difference": 1.8001157363143206E-6,
+    "zero_baseline_weighted_RMSE": 5.7092281026331984E-7,
+    "weighted_L1_relative": 0.011717841731637885,
+    "relative_missing_reason": "",
+    "zero_baseline_improvement_fraction": 0.98864497688428488,
+    "zero_baseline_improvement_missing_reason": "",
+    "maximum_target_volume_proxy_error_m3": 0.087099657313300938,
+    "volume_proxy_is_CO2_mass": false,
+    "active_metrics": [
+      {
+        "dimensionless_threshold": 1E-10,
+        "active_union_rows_times_targets": 1554,
+        "TP": 1526,
+        "FP": 28,
+        "FN": 0,
+        "F1": 0.990909090909091,
+        "F1_missing_reason": "",
+        "active_weighted_L1_relative": 0.011717341394423658,
+        "relative_missing_reason": "",
+        "threshold_is_seismic_detectability": false
+      },
+      {
+        "dimensionless_threshold": 1E-8,
+        "active_union_rows_times_targets": 813,
+        "TP": 793,
+        "FP": 20,
+        "FN": 0,
+        "F1": 0.987546699875467,
+        "F1_missing_reason": "",
+        "active_weighted_L1_relative": 0.011690195702224179,
+        "relative_missing_reason": "",
+        "threshold_is_seismic_detectability": false
+      }
+    ],
+    "active_metrics_missing_reason": "",
+    "missing_reason": ""
+  },
+  "full_test_coverage": true,
+  "model_beats_rate_scaled_baseline_on_test": false,
+  "model_beats_zero_baseline_on_test": true,
+  "baseline_comparison_missing_reason": "",
+  "family_metrics": [
+    {
+      "query_rows": 97,
+      "evaluated_rows": 97,
+      "abstained_rows": 0,
+      "source_present_targets": 67968,
+      "physical_uncertainty_or_confidence_interval": false,
+      "weighted_RMSE": 1.227138218250707E-8,
+      "maximum_absolute_difference": 6.7940535798330511E-6,
+      "zero_baseline_weighted_RMSE": 3.2750775956458412E-7,
+      "weighted_L1_relative": 0.030171727800318668,
+      "relative_missing_reason": "",
+      "zero_baseline_improvement_fraction": 0.96253101850526634,
+      "zero_baseline_improvement_missing_reason": "",
+      "maximum_target_volume_proxy_error_m3": 0.68065004395498407,
+      "volume_proxy_is_CO2_mass": false,
+      "active_metrics": [
+        {
+          "dimensionless_threshold": 1E-10,
+          "active_union_rows_times_targets": 2122,
+          "TP": 1809,
+          "FP": 312,
+          "FN": 1,
+          "F1": 0.92037649453065373,
+          "F1_missing_reason": "",
+          "active_weighted_L1_relative": 0.030168550253164589,
+          "relative_missing_reason": "",
+          "threshold_is_seismic_detectability": false
+        },
+        {
+          "dimensionless_threshold": 1E-8,
+          "active_union_rows_times_targets": 1062,
+          "TP": 915,
+          "FP": 141,
+          "FN": 6,
+          "F1": 0.92564491654021241,
+          "F1_missing_reason": "",
+          "active_weighted_L1_relative": 0.029918386586626444,
+          "relative_missing_reason": "",
+          "threshold_is_seismic_detectability": false
+        }
+      ],
+      "active_metrics_missing_reason": "",
+      "missing_reason": "",
+      "id": "P1_R1",
+      "role": "TRAIN",
+      "prediction_missing_reason_count": 0,
+      "new_truth_signal_in_train_zero_only_rows": 0
+    },
+    {
+      "query_rows": 97,
+      "evaluated_rows": 97,
+      "abstained_rows": 0,
+      "source_present_targets": 67968,
+      "physical_uncertainty_or_confidence_interval": false,
+      "weighted_RMSE": 2.45188724933421E-8,
+      "maximum_absolute_difference": 1.3695254059950903E-5,
+      "zero_baseline_weighted_RMSE": 6.5605250769843069E-7,
+      "weighted_L1_relative": 0.029397890260226957,
+      "relative_missing_reason": "",
+      "zero_baseline_improvement_fraction": 0.96262666142477,
+      "zero_baseline_improvement_missing_reason": "",
+      "maximum_target_volume_proxy_error_m3": 1.3638320468059373,
+      "volume_proxy_is_CO2_mass": false,
+      "active_metrics": [
+        {
+          "dimensionless_threshold": 1E-10,
+          "active_union_rows_times_targets": 2285,
+          "TP": 1934,
+          "FP": 326,
+          "FN": 25,
+          "F1": 0.91680493007821762,
+          "F1_missing_reason": "",
+          "active_weighted_L1_relative": 0.02939632573394569,
+          "relative_missing_reason": "",
+          "threshold_is_seismic_detectability": false
+        },
+        {
+          "dimensionless_threshold": 1E-8,
+          "active_union_rows_times_targets": 1232,
+          "TP": 1058,
+          "FP": 167,
+          "FN": 7,
+          "F1": 0.92401746724890832,
+          "F1_missing_reason": "",
+          "active_weighted_L1_relative": 0.029267385771300919,
+          "relative_missing_reason": "",
+          "threshold_is_seismic_detectability": false
+        }
+      ],
+      "active_metrics_missing_reason": "",
+      "missing_reason": "",
+      "id": "P1_R2",
+      "role": "TRAIN",
+      "prediction_missing_reason_count": 0,
+      "new_truth_signal_in_train_zero_only_rows": 0
+    },
+    {
+      "query_rows": 97,
+      "evaluated_rows": 97,
+      "abstained_rows": 0,
+      "source_present_targets": 67968,
+      "physical_uncertainty_or_confidence_interval": false,
+      "weighted_RMSE": 5.0449395222534542E-8,
+      "maximum_absolute_difference": 2.7246204178075614E-5,
+      "zero_baseline_weighted_RMSE": 1.3144818663023335E-6,
+      "weighted_L1_relative": 0.034677165445186085,
+      "relative_missing_reason": "",
+      "zero_baseline_improvement_fraction": 0.96162031860930131,
+      "zero_baseline_improvement_missing_reason": "",
+      "maximum_target_volume_proxy_error_m3": 2.8125125702154055,
+      "volume_proxy_is_CO2_mass": false,
+      "active_metrics": [
+        {
+          "dimensionless_threshold": 1E-10,
+          "active_union_rows_times_targets": 2456,
+          "TP": 2111,
+          "FP": 336,
+          "FN": 9,
+          "F1": 0.92445806875410552,
+          "F1_missing_reason": "",
+          "active_weighted_L1_relative": 0.034676318476808077,
+          "relative_missing_reason": "",
+          "threshold_is_seismic_detectability": false
+        },
+        {
+          "dimensionless_threshold": 1E-8,
+          "active_union_rows_times_targets": 1385,
+          "TP": 1189,
+          "FP": 187,
+          "FN": 9,
+          "F1": 0.92385392385392384,
+          "F1_missing_reason": "",
+          "active_weighted_L1_relative": 0.034611690801863625,
+          "relative_missing_reason": "",
+          "threshold_is_seismic_detectability": false
+        }
+      ],
+      "active_metrics_missing_reason": "",
+      "missing_reason": "",
+      "id": "P1_R3",
+      "role": "VALIDATION",
+      "prediction_missing_reason_count": 0,
+      "new_truth_signal_in_train_zero_only_rows": 0
+    },
+    {
+      "query_rows": 97,
+      "evaluated_rows": 97,
+      "abstained_rows": 0,
+      "source_present_targets": 67968,
+      "physical_uncertainty_or_confidence_interval": false,
+      "weighted_RMSE": 1.2312744172855564E-8,
+      "maximum_absolute_difference": 6.9632017906599882E-6,
+      "zero_baseline_weighted_RMSE": 3.2933098261338517E-7,
+      "weighted_L1_relative": 0.03126713637556866,
+      "relative_missing_reason": "",
+      "zero_baseline_improvement_fraction": 0.96261285811875774,
+      "zero_baseline_improvement_missing_reason": "",
+      "maximum_target_volume_proxy_error_m3": 0.66842331978077585,
+      "volume_proxy_is_CO2_mass": false,
+      "active_metrics": [
+        {
+          "dimensionless_threshold": 1E-10,
+          "active_union_rows_times_targets": 2123,
+          "TP": 1815,
+          "FP": 307,
+          "FN": 1,
+          "F1": 0.92178770949720668,
+          "F1_missing_reason": "",
+          "active_weighted_L1_relative": 0.031263988569345334,
+          "relative_missing_reason": "",
+          "threshold_is_seismic_detectability": false
+        },
+        {
+          "dimensionless_threshold": 1E-8,
+          "active_union_rows_times_targets": 1064,
+          "TP": 919,
+          "FP": 137,
+          "FN": 8,
+          "F1": 0.92687846696923848,
+          "F1_missing_reason": "",
+          "active_weighted_L1_relative": 0.031017789622267762,
+          "relative_missing_reason": "",
+          "threshold_is_seismic_detectability": false
+        }
+      ],
+      "active_metrics_missing_reason": "",
+      "missing_reason": "",
+      "id": "P2_R1",
+      "role": "TEST",
+      "prediction_missing_reason_count": 0,
+      "new_truth_signal_in_train_zero_only_rows": 0
+    },
+    {
+      "query_rows": 97,
+      "evaluated_rows": 97,
+      "abstained_rows": 0,
+      "source_present_targets": 67968,
+      "physical_uncertainty_or_confidence_interval": false,
+      "weighted_RMSE": 2.4609262085638306E-8,
+      "maximum_absolute_difference": 1.4045153567982554E-5,
+      "zero_baseline_weighted_RMSE": 6.5970020111205536E-7,
+      "weighted_L1_relative": 0.031063807761457649,
+      "relative_missing_reason": "",
+      "zero_baseline_improvement_fraction": 0.96269629440137428,
+      "zero_baseline_improvement_missing_reason": "",
+      "maximum_target_volume_proxy_error_m3": 1.3402097931494259,
+      "volume_proxy_is_CO2_mass": false,
+      "active_metrics": [
+        {
+          "dimensionless_threshold": 1E-10,
+          "active_union_rows_times_targets": 2288,
+          "TP": 1941,
+          "FP": 320,
+          "FN": 27,
+          "F1": 0.9179475053204067,
+          "F1_missing_reason": "",
+          "active_weighted_L1_relative": 0.03106227381760979,
+          "relative_missing_reason": "",
+          "threshold_is_seismic_detectability": false
+        },
+        {
+          "dimensionless_threshold": 1E-8,
+          "active_union_rows_times_targets": 1235,
+          "TP": 1061,
+          "FP": 166,
+          "FN": 8,
+          "F1": 0.92421602787456447,
+          "F1_missing_reason": "",
+          "active_weighted_L1_relative": 0.030936018732199089,
+          "relative_missing_reason": "",
+          "threshold_is_seismic_detectability": false
+        }
+      ],
+      "active_metrics_missing_reason": "",
+      "missing_reason": "",
+      "id": "P2_R2",
+      "role": "TRAIN",
+      "prediction_missing_reason_count": 0,
+      "new_truth_signal_in_train_zero_only_rows": 0
+    },
+    {
+      "query_rows": 97,
+      "evaluated_rows": 97,
+      "abstained_rows": 0,
+      "source_present_targets": 67968,
+      "physical_uncertainty_or_confidence_interval": false,
+      "weighted_RMSE": 5.0171969699066761E-8,
+      "maximum_absolute_difference": 2.8017512013883046E-5,
+      "zero_baseline_weighted_RMSE": 1.3217554627001769E-6,
+      "weighted_L1_relative": 0.033608476210889235,
+      "relative_missing_reason": "",
+      "zero_baseline_improvement_fraction": 0.9620414130185837,
+      "zero_baseline_improvement_missing_reason": "",
+      "maximum_target_volume_proxy_error_m3": 2.7484064236065819,
+      "volume_proxy_is_CO2_mass": false,
+      "active_metrics": [
+        {
+          "dimensionless_threshold": 1E-10,
+          "active_union_rows_times_targets": 2456,
+          "TP": 2116,
+          "FP": 330,
+          "FN": 10,
+          "F1": 0.9256342957130359,
+          "F1_missing_reason": "",
+          "active_weighted_L1_relative": 0.033607633242037666,
+          "relative_missing_reason": "",
+          "threshold_is_seismic_detectability": false
+        },
+        {
+          "dimensionless_threshold": 1E-8,
+          "active_union_rows_times_targets": 1386,
+          "TP": 1193,
+          "FP": 183,
+          "FN": 10,
+          "F1": 0.925164792555254,
+          "F1_missing_reason": "",
+          "active_weighted_L1_relative": 0.03354377292297029,
+          "relative_missing_reason": "",
+          "threshold_is_seismic_detectability": false
+        }
+      ],
+      "active_metrics_missing_reason": "",
+      "missing_reason": "",
+      "id": "P2_R3",
+      "role": "TRAIN",
+      "prediction_missing_reason_count": 0,
+      "new_truth_signal_in_train_zero_only_rows": 0
+    },
+    {
+      "query_rows": 97,
+      "evaluated_rows": 97,
+      "abstained_rows": 0,
+      "source_present_targets": 67968,
+      "physical_uncertainty_or_confidence_interval": false,
+      "weighted_RMSE": 1.2131172356480144E-8,
+      "maximum_absolute_difference": 6.6860217855857967E-6,
+      "zero_baseline_weighted_RMSE": 3.21861489587325E-7,
+      "weighted_L1_relative": 0.031773837415346673,
+      "relative_missing_reason": "",
+      "zero_baseline_improvement_fraction": 0.96230933880274361,
+      "zero_baseline_improvement_missing_reason": "",
+      "maximum_target_volume_proxy_error_m3": 0.673460573071146,
+      "volume_proxy_is_CO2_mass": false,
+      "active_metrics": [
+        {
+          "dimensionless_threshold": 1E-10,
+          "active_union_rows_times_targets": 2109,
+          "TP": 1789,
+          "FP": 320,
+          "FN": 0,
+          "F1": 0.91790661877886093,
+          "F1_missing_reason": "",
+          "active_weighted_L1_relative": 0.031770327569976352,
+          "relative_missing_reason": "",
+          "threshold_is_seismic_detectability": false
+        },
+        {
+          "dimensionless_threshold": 1E-8,
+          "active_union_rows_times_targets": 1059,
+          "TP": 907,
+          "FP": 152,
+          "FN": 0,
+          "F1": 0.92268565615462872,
+          "F1_missing_reason": "",
+          "active_weighted_L1_relative": 0.031507973959157422,
+          "relative_missing_reason": "",
+          "threshold_is_seismic_detectability": false
+        }
+      ],
+      "active_metrics_missing_reason": "",
+      "missing_reason": "",
+      "id": "P3_R1",
+      "role": "TRAIN",
+      "prediction_missing_reason_count": 0,
+      "new_truth_signal_in_train_zero_only_rows": 0
+    },
+    {
+      "query_rows": 97,
+      "evaluated_rows": 97,
+      "abstained_rows": 0,
+      "source_present_targets": 67968,
+      "physical_uncertainty_or_confidence_interval": false,
+      "weighted_RMSE": 2.4285008459153441E-8,
+      "maximum_absolute_difference": 1.3391650446847866E-5,
+      "zero_baseline_weighted_RMSE": 6.4475645141211462E-7,
+      "weighted_L1_relative": 0.031304801289068318,
+      "relative_missing_reason": "",
+      "zero_baseline_improvement_fraction": 0.962334601839244,
+      "zero_baseline_improvement_missing_reason": "",
+      "maximum_target_volume_proxy_error_m3": 1.3561255853765397,
+      "volume_proxy_is_CO2_mass": false,
+      "active_metrics": [
+        {
+          "dimensionless_threshold": 1E-10,
+          "active_union_rows_times_targets": 2273,
+          "TP": 1918,
+          "FP": 344,
+          "FN": 11,
+          "F1": 0.91529467907420659,
+          "F1_missing_reason": "",
+          "active_weighted_L1_relative": 0.031303065852040804,
+          "relative_missing_reason": "",
+          "threshold_is_seismic_detectability": false
+        },
+        {
+          "dimensionless_threshold": 1E-8,
+          "active_union_rows_times_targets": 1228,
+          "TP": 1041,
+          "FP": 184,
+          "FN": 3,
+          "F1": 0.91758483913618338,
+          "F1_missing_reason": "",
+          "active_weighted_L1_relative": 0.031164752654792242,
+          "relative_missing_reason": "",
+          "threshold_is_seismic_detectability": false
+        }
+      ],
+      "active_metrics_missing_reason": "",
+      "missing_reason": "",
+      "id": "P3_R2",
+      "role": "VALIDATION",
+      "prediction_missing_reason_count": 0,
+      "new_truth_signal_in_train_zero_only_rows": 0
+    },
+    {
+      "query_rows": 97,
+      "evaluated_rows": 97,
+      "abstained_rows": 0,
+      "source_present_targets": 67968,
+      "physical_uncertainty_or_confidence_interval": false,
+      "weighted_RMSE": 5.2572824709047416E-8,
+      "maximum_absolute_difference": 2.8130266628734245E-5,
+      "zero_baseline_weighted_RMSE": 1.2919551967406528E-6,
+      "weighted_L1_relative": 0.042381874838768381,
+      "relative_missing_reason": "",
+      "zero_baseline_improvement_fraction": 0.95930754809324792,
+      "zero_baseline_improvement_missing_reason": "",
+      "maximum_target_volume_proxy_error_m3": 2.884905381685785,
+      "volume_proxy_is_CO2_mass": false,
+      "active_metrics": [
+        {
+          "dimensionless_threshold": 1E-10,
+          "active_union_rows_times_targets": 2455,
+          "TP": 2087,
+          "FP": 362,
+          "FN": 6,
+          "F1": 0.91897842360193749,
+          "F1_missing_reason": "",
+          "active_weighted_L1_relative": 0.0423809728636579,
+          "relative_missing_reason": "",
+          "threshold_is_seismic_detectability": false
+        },
+        {
+          "dimensionless_threshold": 1E-8,
+          "active_union_rows_times_targets": 1392,
+          "TP": 1175,
+          "FP": 211,
+          "FN": 6,
+          "F1": 0.91546552395792757,
+          "F1_missing_reason": "",
+          "active_weighted_L1_relative": 0.042315724204361069,
+          "relative_missing_reason": "",
+          "threshold_is_seismic_detectability": false
+        }
+      ],
+      "active_metrics_missing_reason": "",
+      "missing_reason": "",
+      "id": "P3_R3",
+      "role": "TEST",
+      "prediction_missing_reason_count": 0,
+      "new_truth_signal_in_train_zero_only_rows": 0
+    }
+  ],
+  "audited_zero_control_prediction_pass": true,
+  "forward_time_stress": {
+    "training_max_seconds": 43200,
+    "future_rows": 240,
+    "abstained_rows": 240,
+    "all_future_rows_outside_trained_time_abstain": true,
+    "forward_forecast_accuracy": null,
+    "accuracy_missing_reason": "NO_UNSUPPORTED_TIME_EXTRAPOLATION_FORECAST_RELEASED"
+  },
+  "private_artifact_pins": [
+    {
+      "relative_path": "PRIVATE_offline_ML_model.mat",
+      "bytes": 477959,
+      "sha256": "7ea3c210da99b3c47a2a3150c4f98300cd1897ae5160b727d5f1041d5943f884"
+    },
+    {
+      "relative_path": "PRIVATE_offline_prediction_cache.mat",
+      "bytes": 965137,
+      "sha256": "dc5b0c1c72f0251e6b32fdfe0da992e889f7ef46dfa9631f0e41640f5dff8f97"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+node_modules/
+source/dist/
+source/site/
+source/prologue/__pycache__/
+.DS_Store
+*.log

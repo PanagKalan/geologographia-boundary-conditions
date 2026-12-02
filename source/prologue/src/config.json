@@ -1,0 +1,20 @@
+{
+  "_comment": "Exhibition wiring. exhibit.url = where DESCEND leads (relative path or full URL). Empty = standalone mode (the threshold opens but shows a 'not connected' note). URL parameters override at runtime: ?next=URL, ?lang=el|en, ?kiosk=1 (idle reset). The instrument also emits window.postMessage({type:'geologographia:*'}) events for an embedding page; see docs/CCS_INTEGRATION.md.",
+  "version": "1.0.0",
+  "exhibit": {
+    "title": {
+      "en": "Boundary Conditions: Carbon Capture & Storage",
+      "el": "Οριακές Συνθήκες: Δέσμευση & Αποθήκευση Άνθρακα"
+    },
+    "subtitle": {
+      "en": "GEOLOGO–GRAPHIA · Carmentalia exhibition",
+      "el": "GEOLOGO–GRAPHIA · Έκθεση Carmentalia"
+    },
+    "url": "../index.html",
+    "target": "_self",
+    "autoNavigate": false
+  },
+  "defaultLang": "en",
+  "kioskIdleSeconds": 120,
+  "storageKey": "geologographia-carmentalia-intro-v13"
+}

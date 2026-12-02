@@ -1,0 +1,2948 @@
+{
+  "_comment": "Research model. 20 samples (original tokens, IDs unchanged) and 14 landscapes (the 12 original relations, IDs unchanged, plus 2 later additions marked status 'addition'). Everything drawn from this file is a conceptual typology: node labels are categories, not located objects; there are no coordinates, measurements or site data. 'facts' point to verified context notes in sources.json (global or sector-level unless the note says otherwise). 'doc' references point to sections/pages of the uploaded thesis documents (GG, NA, PG). PUBLIC: L07 and L14 removed from selectable landscape pairs because they contained no linked context facts. This does not invalidate the theoretical concepts of machine landscapes or machine vision. All remaining 12 drawings are still synthetic, not site observations.",
+  "status": {
+    "typology": {
+      "en": "THESIS CASE TYPOLOGY",
+      "el": "ΤΥΠΟΛΟΓΙΑ ΤΗΣ ΔΙΠΛΩΜΑΤΙΚΗΣ"
+    },
+    "interpretation": {
+      "en": "INTERPRETATION",
+      "el": "ΕΡΜΗΝΕΙΑ"
+    },
+    "proposal": {
+      "en": "PROPOSALS, NOT A DEPLOYED SITE",
+      "el": "ΠΡΟΤΑΣΕΙΣ, ΟΧΙ ΕΝΕΡΓΗ ΘΕΣΗ"
+    },
+    "theoretical": {
+      "en": "THEORETICAL READING",
+      "el": "ΘΕΩΡΗΤΙΚΗ ΑΝΑΓΝΩΣΗ"
+    },
+    "method": {
+      "en": "METHOD",
+      "el": "ΜΕΘΟΔΟΣ"
+    },
+    "addition": {
+      "en": "V8 ADDITION · INTERPRETATION",
+      "el": "ΠΡΟΣΘΗΚΗ V8 · ΕΡΜΗΝΕΙΑ"
+    }
+  },
+  "mechanisms": [
+    {
+      "id": "depth",
+      "code": "DPT",
+      "deliberate": false,
+      "en": "DEPTH",
+      "el": "ΒΑΘΟΣ",
+      "desc": {
+        "en": "Under water or under ground. It cannot be seen from the surface.",
+        "el": "Κάτω από νερό ή έδαφος. Δεν φαίνεται από την επιφάνεια."
+      }
+    },
+    {
+      "id": "distance",
+      "code": "DST",
+      "deliberate": false,
+      "en": "DISTANCE",
+      "el": "ΑΠΟΣΤΑΣΗ",
+      "desc": {
+        "en": "Far from the people who depend on it.",
+        "el": "Μακριά από τους ανθρώπους που εξαρτώνται από αυτό."
+      }
+    },
+    {
+      "id": "access",
+      "code": "ACC",
+      "deliberate": true,
+      "en": "ACCESS",
+      "el": "ΠΡΟΣΒΑΣΗ",
+      "desc": {
+        "en": "Fenced, private, militarised or legally restricted.",
+        "el": "Περιφραγμένο, ιδιωτικό, στρατιωτικό ή νομικά περιορισμένο."
+      }
+    },
+    {
+      "id": "interface",
+      "code": "INT",
+      "deliberate": false,
+      "en": "INTERFACE",
+      "el": "ΔΙΕΠΑΦΗ",
+      "desc": {
+        "en": "A name, icon or screen stands in for the system, as the word 'cloud' does.",
+        "el": "Ένα όνομα, εικονίδιο ή οθόνη παίρνει τη θέση του συστήματος, όπως η λέξη «cloud»."
+      }
+    },
+    {
+      "id": "complexity",
+      "code": "CPX",
+      "deliberate": false,
+      "en": "COMPLEXITY",
+      "el": "ΠΟΛΥΠΛΟΚΟΤΗΤΑ",
+      "desc": {
+        "en": "Technical or legal complexity limits who can read the site.",
+        "el": "Η τεχνική ή νομική πολυπλοκότητα περιορίζει ποιος μπορεί να διαβάσει τον τόπο."
+      }
+    },
+    {
+      "id": "scale",
+      "code": "SCL",
+      "deliberate": false,
+      "en": "SCALE · TIME",
+      "el": "ΚΛΙΜΑΚΑ · ΧΡΟΝΟΣ",
+      "desc": {
+        "en": "Too large, too slow or too dispersed to appear as one image or event.",
+        "el": "Πολύ μεγάλο, πολύ αργό ή πολύ διάχυτο για να εμφανιστεί ως μία εικόνα ή ένα γεγονός."
+      }
+    },
+    {
+      "id": "selection",
+      "code": "SEL",
+      "deliberate": false,
+      "en": "SELECTION",
+      "el": "ΕΠΙΛΟΓΗ",
+      "desc": {
+        "en": "The map's purpose, scale or categories leave it out.",
+        "el": "Ο σκοπός, η κλίμακα ή οι κατηγορίες του χάρτη το αφήνουν έξω."
+      }
+    },
+    {
+      "id": "image",
+      "code": "IMG",
+      "deliberate": true,
+      "en": "CLEAN IMAGE",
+      "el": "ΚΑΘΑΡΗ ΕΙΚΟΝΑ",
+      "desc": {
+        "en": "A clean image of technology or sustainability replaces the wider system.",
+        "el": "Μια καθαρή εικόνα τεχνολογίας ή βιωσιμότητας παίρνει τη θέση του ευρύτερου συστήματος."
+      }
+    },
+    {
+      "id": "datagap",
+      "code": "GAP",
+      "deliberate": false,
+      "en": "DATA GAP",
+      "el": "ΚΕΝΟ ΔΕΔΟΜΕΝΩΝ",
+      "desc": {
+        "en": "No one has measured it yet, or the data are not public.",
+        "el": "Κανείς δεν το έχει μετρήσει ακόμη ή τα δεδομένα δεν είναι δημόσια."
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "id": "power",
+      "code": "S01",
+      "en": "ELECTRICITY",
+      "el": "ΗΛΕΚΤΡΙΣΜΟΣ",
+      "desc": {
+        "en": "Energy supplied to infrastructures.",
+        "el": "Ενέργεια που τροφοδοτεί υποδομές."
+      }
+    },
+    {
+      "id": "servers",
+      "code": "S02",
+      "en": "SERVERS",
+      "el": "ΔΙΑΚΟΜΙΣΤΕΣ",
+      "desc": {
+        "en": "Computing hardware housed in physical buildings.",
+        "el": "Υπολογιστικός εξοπλισμός σε πραγματικά κτίρια."
+      }
+    },
+    {
+      "id": "water",
+      "code": "S03",
+      "en": "WATER",
+      "el": "ΝΕΡΟ",
+      "desc": {
+        "en": "Water flows and consumption.",
+        "el": "Ροές και κατανάλωση νερού."
+      }
+    },
+    {
+      "id": "cooling",
+      "code": "S04",
+      "en": "COOLING",
+      "el": "ΨΥΞΗ",
+      "desc": {
+        "en": "Systems removing heat from machines.",
+        "el": "Συστήματα που απομακρύνουν θερμότητα από μηχανές."
+      }
+    },
+    {
+      "id": "seabed",
+      "code": "S05",
+      "en": "SEABED",
+      "el": "ΒΥΘΟΣ",
+      "desc": {
+        "en": "Deep ocean floor, difficult to observe directly.",
+        "el": "Βαθύς θαλάσσιος πυθμένας, δύσκολος στην άμεση παρατήρηση."
+      }
+    },
+    {
+      "id": "minerals",
+      "code": "S06",
+      "en": "MINERALS",
+      "el": "ΟΡΥΚΤΑ",
+      "desc": {
+        "en": "Materials targeted by extraction and manufacturing.",
+        "el": "Υλικά που αποτελούν στόχο εξόρυξης και παραγωγής."
+      }
+    },
+    {
+      "id": "sediment",
+      "code": "S07",
+      "en": "SEDIMENT",
+      "el": "ΙΖΗΜΑ",
+      "desc": {
+        "en": "Loose material across the seabed.",
+        "el": "Χαλαρό υλικό που καλύπτει τον πυθμένα."
+      }
+    },
+    {
+      "id": "benthic",
+      "code": "S08",
+      "en": "BENTHIC LIFE",
+      "el": "ΒΕΝΘΙΚΗ ΖΩΗ",
+      "desc": {
+        "en": "Organisms living in or on the seafloor.",
+        "el": "Οργανισμοί που ζουν πάνω ή μέσα στον πυθμένα."
+      }
+    },
+    {
+      "id": "atmosphere",
+      "code": "S09",
+      "en": "ATMOSPHERE",
+      "el": "ΑΤΜΟΣΦΑΙΡΑ",
+      "desc": {
+        "en": "The air as a material environmental system.",
+        "el": "Ο αέρας ως υλικό περιβαλλοντικό σύστημα."
+      }
+    },
+    {
+      "id": "intervention",
+      "code": "S10",
+      "en": "INTERVENTION",
+      "el": "ΠΑΡΕΜΒΑΣΗ",
+      "desc": {
+        "en": "A proposed or deployed technical modification.",
+        "el": "Προτεινόμενη ή εφαρμοσμένη τεχνική μεταβολή."
+      }
+    },
+    {
+      "id": "geology",
+      "code": "S11",
+      "en": "GEOLOGY",
+      "el": "ΓΕΩΛΟΓΙΑ",
+      "desc": {
+        "en": "Subsurface formations and their properties.",
+        "el": "Υπόγειοι σχηματισμοί και οι ιδιότητές τους."
+      }
+    },
+    {
+      "id": "storage",
+      "code": "S12",
+      "en": "STORAGE",
+      "el": "ΑΠΟΘΗΚΕΥΣΗ",
+      "desc": {
+        "en": "Placing material somewhere and keeping it there over time.",
+        "el": "Τοποθέτηση υλικού κάπου και συγκράτησή του στον χρόνο."
+      }
+    },
+    {
+      "id": "automation",
+      "code": "S13",
+      "en": "AUTOMATION",
+      "el": "ΑΥΤΟΜΑΤΙΣΜΟΣ",
+      "desc": {
+        "en": "Systems that operate through programmed processes.",
+        "el": "Συστήματα που λειτουργούν μέσω προγραμματισμένων διεργασιών."
+      }
+    },
+    {
+      "id": "exclusion",
+      "code": "S14",
+      "en": "ACCESS LIMITS",
+      "el": "ΟΡΙΑ ΠΡΟΣΒΑΣΗΣ",
+      "desc": {
+        "en": "Restrictions on who can enter or examine a place.",
+        "el": "Περιορισμοί για το ποιος μπορεί να μπει ή να εξετάσει έναν τόπο."
+      }
+    },
+    {
+      "id": "dwelling",
+      "code": "S15",
+      "en": "DWELLING",
+      "el": "ΚΑΤΟΙΚΗΣΗ",
+      "desc": {
+        "en": "Living through activities and relationships with a place.",
+        "el": "Ζωή μέσα από δραστηριότητες και σχέσεις με έναν τόπο."
+      }
+    },
+    {
+      "id": "organisms",
+      "code": "S16",
+      "en": "OTHER SPECIES",
+      "el": "ΑΛΛΑ ΕΙΔΗ",
+      "desc": {
+        "en": "Nonhuman organisms that share and reshape environments.",
+        "el": "Μη ανθρώπινοι οργανισμοί που μοιράζονται και ξαναδιαμορφώνουν περιβάλλοντα."
+      }
+    },
+    {
+      "id": "classification",
+      "code": "S17",
+      "en": "CATEGORIES",
+      "el": "ΚΑΤΗΓΟΡΙΕΣ",
+      "desc": {
+        "en": "Labels used to organise and interpret information.",
+        "el": "Ονομασίες που οργανώνουν και ερμηνεύουν πληροφορίες."
+      }
+    },
+    {
+      "id": "omission",
+      "code": "S18",
+      "en": "OMISSIONS",
+      "el": "ΠΑΡΑΛΕΙΨΕΙΣ",
+      "desc": {
+        "en": "Information a particular representation does not include.",
+        "el": "Πληροφορίες που δεν περιλαμβάνει μια συγκεκριμένη αναπαράσταση."
+      }
+    },
+    {
+      "id": "devices",
+      "code": "S19",
+      "en": "DEVICES",
+      "el": "ΣΥΣΚΕΥΕΣ",
+      "desc": {
+        "en": "Material hardware behind digital products.",
+        "el": "Ο υλικός εξοπλισμός πίσω από τα ψηφιακά προϊόντα."
+      }
+    },
+    {
+      "id": "waste",
+      "code": "S20",
+      "en": "DISCARDED MATTER",
+      "el": "ΑΠΟΒΛΗΤΑ",
+      "desc": {
+        "en": "Materials left over from production and consumption.",
+        "el": "Υλικά που απομένουν από την παραγωγή και την κατανάλωση."
+      }
+    }
+  ],
+  "landscapes": [
+    {
+      "id": "cloud_body",
+      "code": "L01",
+      "requires": [
+        "power",
+        "servers"
+      ],
+      "status": "typology",
+      "grammar": "server",
+      "title": {
+        "en": "THE CLOUD HAS A BODY",
+        "el": "ΤΟ CLOUD ΕΧΕΙ ΣΩΜΑ"
+      },
+      "sub": {
+        "en": "Data-centre landscapes",
+        "el": "Τοπία κέντρων δεδομένων"
+      },
+      "copy": {
+        "en": "Digital services run on physical servers, electricity, cooling and cables. The word 'cloud' does not show these material dependencies.",
+        "el": "Οι ψηφιακές υπηρεσίες λειτουργούν σε πραγματικούς διακομιστές, με ηλεκτρισμό, ψύξη και καλώδια. Η λέξη «cloud» δεν δείχνει αυτές τις υλικές εξαρτήσεις."
+      },
+      "visible": {
+        "en": "A service appears as an app or a cloud icon.",
+        "el": "Η υπηρεσία εμφανίζεται ως εφαρμογή ή εικονίδιο «cloud»."
+      },
+      "omitted": {
+        "en": "Buildings, power supply, cooling, water, workers and the materials of the hardware.",
+        "el": "Κτίρια, ηλεκτρική τροφοδοσία, ψύξη, νερό, εργαζόμενοι και τα υλικά του εξοπλισμού."
+      },
+      "reason": {
+        "en": "The word 'cloud' describes access to a service, not the place and resources that make it possible.",
+        "el": "Η λέξη «cloud» περιγράφει την πρόσβαση σε μια υπηρεσία, όχι τον τόπο και τους πόρους που την κάνουν δυνατή."
+      },
+      "mechanisms": [
+        "interface",
+        "distance",
+        "access"
+      ],
+      "evidence": {
+        "en": "Facility locations and building permits; grid-connection and utility records; reported electricity and water use; satellite images of the site; company sustainability reports, read critically; labour information.",
+        "el": "Θέσεις εγκαταστάσεων και άδειες δόμησης· στοιχεία σύνδεσης με το δίκτυο και παρόχων· δηλωμένη κατανάλωση ενέργειας και νερού· δορυφορικές εικόνες· εκθέσεις βιωσιμότητας εταιρειών, με κριτική ανάγνωση· στοιχεία για την εργασία."
+      },
+      "views": {
+        "human": {
+          "en": "At home a film or a chat is an app on a screen. The building, the power line and the cooling plant that deliver it are somewhere else.",
+          "el": "Στο σπίτι μια ταινία ή μια συνομιλία είναι μια εφαρμογή σε μια οθόνη. Το κτίριο, η γραμμή ρεύματος και η μονάδα ψύξης που την παρέχουν βρίσκονται αλλού."
+        },
+        "nonhuman": {
+          "en": "Heat, water use, land occupation and noise may matter to living beings around a facility. Whether and how requires site-specific information.",
+          "el": "Θερμότητα, χρήση νερού, κατάληψη γης και θόρυβος μπορεί να έχουν σημασία για οργανισμούς γύρω από την εγκατάσταση. Χρειάζονται δεδομένα συγκεκριμένης θέσης."
+        },
+        "systems": {
+          "en": "A data centre works like a metabolism: electricity in, computation and heat out, with water and cooling in between.",
+          "el": "Ένα κέντρο δεδομένων λειτουργεί σαν μεταβολισμός: ηλεκτρισμός μέσα, υπολογισμός και θερμότητα έξω, με νερό και ψύξη ενδιάμεσα."
+        }
+      },
+      "lens": {
+        "built": {
+          "en": "DATA-CENTRE BUILDING",
+          "el": "ΚΤΙΡΙΟ DATA CENTER"
+        },
+        "life": {
+          "en": "WORKERS + LOCAL ECOLOGIES",
+          "el": "ΕΡΓΑΖΟΜΕΝΟΙ + ΤΟΠΙΚΑ ΟΙΚΟΣΥΣΤΗΜΑΤΑ"
+        },
+        "flows": {
+          "en": "ELECTRICITY / WATER / HEAT",
+          "el": "ΕΝΕΡΓΕΙΑ / ΝΕΡΟ / ΘΕΡΜΟΤΗΤΑ"
+        },
+        "unknown": {
+          "en": "NO SITE DATA HERE",
+          "el": "ΧΩΡΙΣ ΔΕΔΟΜΕΝΑ ΘΕΣΗΣ"
+        }
+      },
+      "nodes": [
+        {
+          "id": "svc",
+          "t": "v",
+          "en": "app / cloud icon",
+          "el": "εφαρμογή / εικονίδιο cloud"
+        },
+        {
+          "id": "hall",
+          "t": "b",
+          "en": "server hall",
+          "el": "αίθουσα διακομιστών"
+        },
+        {
+          "id": "grid",
+          "t": "b",
+          "en": "grid connection",
+          "el": "σύνδεση με το δίκτυο"
+        },
+        {
+          "id": "cool",
+          "t": "b",
+          "en": "cooling plant",
+          "el": "μονάδα ψύξης"
+        },
+        {
+          "id": "fibre",
+          "t": "b",
+          "en": "fibre route",
+          "el": "όδευση οπτικών ινών"
+        },
+        {
+          "id": "work",
+          "t": "l",
+          "en": "maintenance workers",
+          "el": "εργαζόμενοι συντήρησης"
+        },
+        {
+          "id": "eco",
+          "t": "l",
+          "en": "river & local ecology",
+          "el": "ποτάμι & τοπική οικολογία"
+        },
+        {
+          "id": "u1",
+          "t": "u",
+          "en": "site energy & water figures",
+          "el": "στοιχεία ενέργειας & νερού θέσης"
+        },
+        {
+          "id": "u2",
+          "t": "u",
+          "en": "origin of the hardware",
+          "el": "προέλευση του εξοπλισμού"
+        }
+      ],
+      "flows": [
+        [
+          "grid",
+          "hall",
+          {
+            "en": "electricity",
+            "el": "ηλεκτρισμός"
+          }
+        ],
+        [
+          "hall",
+          "cool",
+          {
+            "en": "heat",
+            "el": "θερμότητα"
+          }
+        ],
+        [
+          "eco",
+          "cool",
+          {
+            "en": "water",
+            "el": "νερό"
+          }
+        ],
+        [
+          "hall",
+          "fibre",
+          {
+            "en": "data",
+            "el": "δεδομένα"
+          }
+        ],
+        [
+          "fibre",
+          "svc",
+          {
+            "en": "data",
+            "el": "δεδομένα"
+          }
+        ],
+        [
+          "work",
+          "hall",
+          {
+            "en": "maintenance",
+            "el": "συντήρηση"
+          }
+        ],
+        [
+          "u2",
+          "hall",
+          {
+            "en": "hardware",
+            "el": "εξοπλισμός"
+          }
+        ]
+      ],
+      "concepts": [
+        "geology_of_media",
+        "infrastructure_invisibility",
+        "machine_landscapes",
+        "operational_landscapes"
+      ],
+      "facts": [
+        "F01",
+        "F02"
+      ],
+      "doc": [
+        "NA §3.5, p. 5",
+        "NA §5.5 Case A, p. 13",
+        "NA App. A, p. 22",
+        "GG §3, p. 2",
+        "PG §2.3.2–2.3.4, pp. 20–23"
+      ]
+    },
+    {
+      "id": "cooling_chain",
+      "code": "L02",
+      "requires": [
+        "water",
+        "cooling"
+      ],
+      "status": "interpretation",
+      "grammar": "thermal",
+      "title": {
+        "en": "THE COOLING LANDSCAPE",
+        "el": "ΤΟ ΤΟΠΙΟ ΤΗΣ ΨΥΞΗΣ"
+      },
+      "sub": {
+        "en": "Water and thermal infrastructure",
+        "el": "Υδάτινες και θερμικές υποδομές"
+      },
+      "copy": {
+        "en": "Cooling can tie a building to water supply, energy demand, heat release and local conditions. Actual effects differ by site and technology.",
+        "el": "Η ψύξη μπορεί να δένει ένα κτίριο με την παροχή νερού, την ενεργειακή ζήτηση, την αποβολή θερμότητας και τις τοπικές συνθήκες. Οι πραγματικές επιπτώσεις διαφέρουν ανά θέση και τεχνολογία."
+      },
+      "visible": {
+        "en": "A cooling unit appears as equipment inside a building.",
+        "el": "Η μονάδα ψύξης εμφανίζεται ως εξοπλισμός μέσα σε ένα κτίριο."
+      },
+      "omitted": {
+        "en": "Where the water comes from, where the heat goes, the energy it uses and the local conditions.",
+        "el": "Από πού έρχεται το νερό, πού πηγαίνει η θερμότητα, η ενέργεια που καταναλώνει και οι τοπικές συνθήκες."
+      },
+      "reason": {
+        "en": "A building drawing stops at the property line, even though water, energy and heat cross it.",
+        "el": "Ένα κτιριακό σχέδιο σταματά στο όριο του οικοπέδου, ενώ νερό, ενέργεια και θερμότητα το διασχίζουν."
+      },
+      "mechanisms": [
+        "selection",
+        "distance",
+        "datagap"
+      ],
+      "evidence": {
+        "en": "Water-withdrawal permits and utility records; local water-stress data; cooling technology used; discharge temperature or heat-rejection data; energy contracts.",
+        "el": "Άδειες άντλησης νερού και στοιχεία παρόχων· τοπικά δεδομένα υδατικής πίεσης· η τεχνολογία ψύξης που χρησιμοποιείται· θερμοκρασία απορροής ή στοιχεία αποβολής θερμότητας· ενεργειακές συμβάσεις."
+      },
+      "views": {
+        "human": {
+          "en": "Indoor comfort and fast computing depend on water and power networks far beyond the room.",
+          "el": "Η άνεση των εσωτερικών χώρων και ο γρήγορος υπολογισμός εξαρτώνται από δίκτυα νερού και ενέργειας πολύ πέρα από το δωμάτιο."
+        },
+        "nonhuman": {
+          "en": "Rivers and aquifers lose water or receive warmer water. For fish and plants, temperature and flow are the conditions of life.",
+          "el": "Ποτάμια και υδροφορείς χάνουν νερό ή δέχονται θερμότερο νερό. Για ψάρια και φυτά, η θερμοκρασία και η ροή είναι οι συνθήκες της ζωής τους."
+        },
+        "systems": {
+          "en": "Heat has to go somewhere. Cooling moves it from machines to water or air, using energy to do so.",
+          "el": "Η θερμότητα πρέπει να πάει κάπου. Η ψύξη τη μεταφέρει από τις μηχανές στο νερό ή στον αέρα, καταναλώνοντας ενέργεια."
+        }
+      },
+      "lens": {
+        "built": {
+          "en": "COOLING INFRASTRUCTURE",
+          "el": "ΥΠΟΔΟΜΕΣ ΨΥΞΗΣ"
+        },
+        "life": {
+          "en": "RIVERS, AQUIFERS, AQUATIC LIFE",
+          "el": "ΠΟΤΑΜΙΑ, ΥΔΡΟΦΟΡΕΙΣ, ΥΔΡΟΒΙΑ ΖΩΗ"
+        },
+        "flows": {
+          "en": "WATER / ENERGY / REJECTED HEAT",
+          "el": "ΝΕΡΟ / ΕΝΕΡΓΕΙΑ / ΑΠΟΡΡΙΠΤΟΜΕΝΗ ΘΕΡΜΟΤΗΤΑ"
+        },
+        "unknown": {
+          "en": "LOCAL CONDITIONS UNMEASURED",
+          "el": "ΑΜΕΤΡΗΤΕΣ ΤΟΠΙΚΕΣ ΣΥΝΘΗΚΕΣ"
+        }
+      },
+      "nodes": [
+        {
+          "id": "unit",
+          "t": "v",
+          "en": "cooling unit in a building",
+          "el": "μονάδα ψύξης σε κτίριο"
+        },
+        {
+          "id": "tow",
+          "t": "b",
+          "en": "cooling towers",
+          "el": "πύργοι ψύξης"
+        },
+        {
+          "id": "intake",
+          "t": "b",
+          "en": "water intake",
+          "el": "υδροληψία"
+        },
+        {
+          "id": "pwr",
+          "t": "b",
+          "en": "power supply",
+          "el": "ηλεκτροδότηση"
+        },
+        {
+          "id": "riv",
+          "t": "l",
+          "en": "river / aquifer",
+          "el": "ποτάμι / υδροφορέας"
+        },
+        {
+          "id": "aq",
+          "t": "l",
+          "en": "fish & aquatic plants",
+          "el": "ψάρια & υδρόβια φυτά"
+        },
+        {
+          "id": "u1",
+          "t": "u",
+          "en": "local water-stress data",
+          "el": "δεδομένα υδατικής πίεσης"
+        },
+        {
+          "id": "u2",
+          "t": "u",
+          "en": "discharge temperature",
+          "el": "θερμοκρασία απορροής"
+        }
+      ],
+      "flows": [
+        [
+          "riv",
+          "intake",
+          {
+            "en": "water",
+            "el": "νερό"
+          }
+        ],
+        [
+          "intake",
+          "tow",
+          {
+            "en": "water",
+            "el": "νερό"
+          }
+        ],
+        [
+          "unit",
+          "tow",
+          {
+            "en": "heat",
+            "el": "θερμότητα"
+          }
+        ],
+        [
+          "pwr",
+          "tow",
+          {
+            "en": "energy",
+            "el": "ενέργεια"
+          }
+        ],
+        [
+          "tow",
+          "riv",
+          {
+            "en": "warmer discharge",
+            "el": "θερμότερη απορροή"
+          }
+        ],
+        [
+          "tow",
+          "u2",
+          {
+            "en": "?",
+            "el": "?"
+          }
+        ]
+      ],
+      "concepts": [
+        "infrastructure_invisibility",
+        "vibrant_matter",
+        "hybrid_geographies",
+        "operational_landscapes"
+      ],
+      "facts": [
+        "F03",
+        "F04"
+      ],
+      "doc": [
+        "NA §3.2, p. 4",
+        "NA §5.2, p. 12",
+        "PG §2.3.2, pp. 20–21"
+      ]
+    },
+    {
+      "id": "benthic_extraction",
+      "code": "L03",
+      "requires": [
+        "seabed",
+        "minerals"
+      ],
+      "status": "typology",
+      "grammar": "benthic",
+      "title": {
+        "en": "EXTRACTIVE DEPTH",
+        "el": "ΕΞΟΡΥΚΤΙΚΟ ΒΑΘΟΣ"
+      },
+      "sub": {
+        "en": "Deep-sea mining frontier",
+        "el": "Το μέτωπο της εξόρυξης βαθέων υδάτων"
+      },
+      "copy": {
+        "en": "Mineral deposits on the deep seabed attract mining plans. Depth, distance and international law make the place hard for most people to see or follow.",
+        "el": "Τα ορυκτά κοιτάσματα του βαθέος βυθού προσελκύουν σχέδια εξόρυξης. Το βάθος, η απόσταση και το διεθνές δίκαιο κάνουν τον τόπο δύσκολο να τον δει ή να τον παρακολουθήσει κανείς."
+      },
+      "visible": {
+        "en": "A resource map marks deposit areas and licence blocks.",
+        "el": "Ένας χάρτης πόρων σημειώνει περιοχές κοιτασμάτων και οικόπεδα αδειών."
+      },
+      "omitted": {
+        "en": "Habitats, animals, sediment plumes, governance disputes and gaps in ecological knowledge.",
+        "el": "Ενδιαιτήματα, ζώα, νέφη ιζημάτων, διαφωνίες διακυβέρνησης και κενά οικολογικής γνώσης."
+      },
+      "reason": {
+        "en": "The site is kilometres deep and far offshore, and a resource category describes ore, not an ecosystem.",
+        "el": "Η θέση βρίσκεται χιλιόμετρα βαθιά και μακριά από ακτές, και η κατηγορία «πόρος» περιγράφει μετάλλευμα, όχι οικοσύστημα."
+      },
+      "mechanisms": [
+        "depth",
+        "distance",
+        "complexity",
+        "access"
+      ],
+      "evidence": {
+        "en": "Contract areas and their legal status; environmental baseline surveys; species inventories; plume and sediment models; test-mining monitoring; independent scientific review.",
+        "el": "Περιοχές συμβάσεων και νομικό καθεστώς· περιβαλλοντικές μελέτες αναφοράς· καταγραφές ειδών· μοντέλα νεφών και ιζημάτων· παρακολούθηση δοκιμαστικής εξόρυξης· ανεξάρτητη επιστημονική αξιολόγηση."
+      },
+      "views": {
+        "human": {
+          "en": "Batteries and electronics in daily use are linked to plans for a seabed most people will never see.",
+          "el": "Μπαταρίες και ηλεκτρονικά της καθημερινότητας συνδέονται με σχέδια για έναν βυθό που οι περισσότεροι δεν θα δουν ποτέ."
+        },
+        "nonhuman": {
+          "en": "For animals that live on nodules or in the sediment, the nodule field is the habitat. Removal takes away the surface they live on.",
+          "el": "Για τα ζώα που ζουν πάνω στα οζίδια ή μέσα στο ίζημα, το πεδίο των οζιδίων είναι το ενδιαίτημα. Η αφαίρεσή τους αφαιρεί την επιφάνεια όπου ζουν."
+        },
+        "systems": {
+          "en": "Collector, riser, ship and onshore plant form a chain; sediment and return water are released along it.",
+          "el": "Συλλέκτης, σωλήνας ανύψωσης, πλοίο και χερσαία μονάδα σχηματίζουν μια αλυσίδα· ίζημα και νερό επιστροφής απελευθερώνονται κατά μήκος της."
+        }
+      },
+      "lens": {
+        "built": {
+          "en": "COLLECTOR / SHIP / PLANT",
+          "el": "ΣΥΛΛΕΚΤΗΣ / ΠΛΟΙΟ / ΜΟΝΑΔΑ"
+        },
+        "life": {
+          "en": "BENTHIC ANIMALS",
+          "el": "ΒΕΝΘΙΚΑ ΖΩΑ"
+        },
+        "flows": {
+          "en": "SEDIMENT / ORE / PLUMES",
+          "el": "ΙΖΗΜΑ / ΜΕΤΑΛΛΕΥΜΑ / ΝΕΦΗ"
+        },
+        "unknown": {
+          "en": "EFFECTS UNCERTAIN",
+          "el": "ΑΒΕΒΑΙΕΣ ΕΠΙΠΤΩΣΕΙΣ"
+        }
+      },
+      "nodes": [
+        {
+          "id": "lic",
+          "t": "v",
+          "en": "licence block / deposit",
+          "el": "οικόπεδο άδειας / κοίτασμα"
+        },
+        {
+          "id": "col",
+          "t": "b",
+          "en": "seabed collector",
+          "el": "συλλέκτης βυθού"
+        },
+        {
+          "id": "ship",
+          "t": "b",
+          "en": "riser & surface ship",
+          "el": "σωλήνας ανύψωσης & πλοίο"
+        },
+        {
+          "id": "proc",
+          "t": "b",
+          "en": "onshore processing",
+          "el": "χερσαία επεξεργασία"
+        },
+        {
+          "id": "fauna",
+          "t": "l",
+          "en": "animals living on nodules",
+          "el": "ζώα πάνω στα οζίδια"
+        },
+        {
+          "id": "sed",
+          "t": "l",
+          "en": "sediment community",
+          "el": "κοινότητα ιζήματος"
+        },
+        {
+          "id": "wc",
+          "t": "l",
+          "en": "water-column life",
+          "el": "ζωή της στήλης νερού"
+        },
+        {
+          "id": "u1",
+          "t": "u",
+          "en": "plume extent",
+          "el": "έκταση νέφους"
+        },
+        {
+          "id": "u2",
+          "t": "u",
+          "en": "recovery time",
+          "el": "χρόνος ανάκαμψης"
+        }
+      ],
+      "flows": [
+        [
+          "col",
+          "ship",
+          {
+            "en": "nodules + sediment",
+            "el": "οζίδια + ίζημα"
+          }
+        ],
+        [
+          "ship",
+          "proc",
+          {
+            "en": "ore",
+            "el": "μετάλλευμα"
+          }
+        ],
+        [
+          "ship",
+          "wc",
+          {
+            "en": "return water",
+            "el": "νερό επιστροφής"
+          }
+        ],
+        [
+          "col",
+          "sed",
+          {
+            "en": "disturbance",
+            "el": "διατάραξη"
+          }
+        ],
+        [
+          "col",
+          "u1",
+          {
+            "en": "plume",
+            "el": "νέφος"
+          }
+        ]
+      ],
+      "concepts": [
+        "volume",
+        "slow_violence",
+        "capitalocene",
+        "geosocial",
+        "threshold_detectability"
+      ],
+      "facts": [
+        "F05",
+        "F06",
+        "F07"
+      ],
+      "doc": [
+        "NA §3.5, p. 5",
+        "NA §5.5 Case C, pp. 13–14",
+        "NA App. A, p. 23",
+        "GG §5, p. 5"
+      ]
+    },
+    {
+      "id": "seafloor_ecology",
+      "code": "L04",
+      "requires": [
+        "sediment",
+        "benthic"
+      ],
+      "status": "interpretation",
+      "grammar": "sediment",
+      "title": {
+        "en": "BENTHIC RELATIONS",
+        "el": "ΒΕΝΘΙΚΕΣ ΣΧΕΣΕΙΣ"
+      },
+      "sub": {
+        "en": "Seabed ecology and disturbance",
+        "el": "Οικολογία και διατάραξη του βυθού"
+      },
+      "copy": {
+        "en": "Sediment is habitat. A map that shows only minerals does not show the living relations that disturbance could affect, and many of them are still unknown.",
+        "el": "Το ίζημα είναι ενδιαίτημα. Ένας χάρτης που δείχνει μόνο ορυκτά δεν δείχνει τις ζωντανές σχέσεις που μπορεί να επηρεάσει μια διατάραξη, και πολλές από αυτές είναι ακόμη άγνωστες."
+      },
+      "visible": {
+        "en": "A geological section shows sediment as a layer of material.",
+        "el": "Μια γεωλογική τομή δείχνει το ίζημα ως στρώμα υλικού."
+      },
+      "omitted": {
+        "en": "The organisms living on and in the sediment, and how habitat and disturbance relate.",
+        "el": "Τους οργανισμούς που ζουν πάνω και μέσα στο ίζημα, και τη σχέση ενδιαιτήματος και διατάραξης."
+      },
+      "reason": {
+        "en": "Limited access, sampling coverage and incomplete taxonomic records can constrain how seabed organisms appear in available maps; do not assume they are universally unknown.",
+        "el": "Περιορισμένη πρόσβαση, δειγματοληψία και ελλιπής ταξινομική καταγραφή περιορίζουν την απεικόνιση οργανισμών· δεν σημαίνει ότι είναι άγνωστοι σε όλους."
+      },
+      "mechanisms": [
+        "depth",
+        "datagap",
+        "selection"
+      ],
+      "evidence": {
+        "en": "Repeated biological sampling; taxonomic description of species; long-term monitoring of disturbed and undisturbed plots; peer-reviewed process studies.",
+        "el": "Επαναλαμβανόμενη βιολογική δειγματοληψία· ταξινομική περιγραφή ειδών· μακροχρόνια παρακολούθηση διαταραγμένων και αδιατάρακτων περιοχών· μελέτες διεργασιών με κρίση από ομοτίμους."
+      },
+      "views": {
+        "human": {
+          "en": "Few people directly encounter this environment, but scientists, maritime workers and institutions engage with it. Its future can be affected by decisions made elsewhere.",
+          "el": "Λίγοι άνθρωποι συναντούν άμεσα αυτό το περιβάλλον, αλλά επιστήμονες, εργαζόμενοι στη θάλασσα και θεσμοί εμπλέκονται σε αυτό. Αποφάσεις αλλού μπορεί να επηρεάσουν το μέλλον του."
+        },
+        "nonhuman": {
+          "en": "In darkness, near freezing and under great pressure, worms, sponges and microbes build their world in centimetres of mud.",
+          "el": "Στο σκοτάδι, κοντά στο μηδέν και υπό τεράστια πίεση, σκουλήκια, σπόγγοι και μικρόβια φτιάχνουν τον κόσμο τους σε λίγα εκατοστά λάσπης."
+        },
+        "systems": {
+          "en": "Nutrients fall from the surface and are recycled in the sediment. Processes there run on very long timescales.",
+          "el": "Θρεπτικά πέφτουν από την επιφάνεια και ανακυκλώνονται στο ίζημα. Οι διεργασίες εκεί έχουν πολύ μεγάλες χρονικές κλίμακες."
+        }
+      },
+      "lens": {
+        "built": {
+          "en": "SURVEY EQUIPMENT",
+          "el": "ΕΞΟΠΛΙΣΜΟΣ ΕΡΕΥΝΑΣ"
+        },
+        "life": {
+          "en": "LIFE IN THE SEDIMENT",
+          "el": "ΖΩΗ ΣΤΟ ΙΖΗΜΑ"
+        },
+        "flows": {
+          "en": "NUTRIENTS / SEDIMENT",
+          "el": "ΘΡΕΠΤΙΚΑ / ΙΖΗΜΑ"
+        },
+        "unknown": {
+          "en": "INCOMPLETE RECORD",
+          "el": "ΕΛΛΙΠΗΣ ΚΑΤΑΓΡΑΦΗ"
+        }
+      },
+      "nodes": [
+        {
+          "id": "lay",
+          "t": "v",
+          "en": "sediment layer (section)",
+          "el": "στρώμα ιζήματος (τομή)"
+        },
+        {
+          "id": "rov",
+          "t": "b",
+          "en": "survey lander / ROV",
+          "el": "ερευνητικό όχημα / ROV"
+        },
+        {
+          "id": "inf",
+          "t": "l",
+          "en": "worms & infauna",
+          "el": "σκουλήκια & ενδοπανίδα"
+        },
+        {
+          "id": "nod",
+          "t": "l",
+          "en": "sponges & corals on nodules",
+          "el": "σπόγγοι & κοράλλια στα οζίδια"
+        },
+        {
+          "id": "mic",
+          "t": "l",
+          "en": "microbial communities",
+          "el": "μικροβιακές κοινότητες"
+        },
+        {
+          "id": "snow",
+          "t": "l",
+          "en": "marine snow from above",
+          "el": "θαλάσσιο «χιόνι» από πάνω"
+        },
+        {
+          "id": "u1",
+          "t": "u",
+          "en": "undescribed species",
+          "el": "είδη χωρίς περιγραφή"
+        },
+        {
+          "id": "u2",
+          "t": "u",
+          "en": "oxygen processes (contested)",
+          "el": "διεργασίες οξυγόνου (αμφισβητούνται)"
+        },
+        {
+          "id": "u3",
+          "t": "u",
+          "en": "recovery rates",
+          "el": "ρυθμοί ανάκαμψης"
+        }
+      ],
+      "flows": [
+        [
+          "snow",
+          "mic",
+          {
+            "en": "organic matter",
+            "el": "οργανική ύλη"
+          }
+        ],
+        [
+          "mic",
+          "inf",
+          {
+            "en": "nutrients",
+            "el": "θρεπτικά"
+          }
+        ],
+        [
+          "lay",
+          "inf",
+          {
+            "en": "habitat",
+            "el": "ενδιαίτημα"
+          }
+        ],
+        [
+          "rov",
+          "u1",
+          {
+            "en": "samples",
+            "el": "δείγματα"
+          }
+        ],
+        [
+          "nod",
+          "u2",
+          {
+            "en": "?",
+            "el": "?"
+          }
+        ]
+      ],
+      "concepts": [
+        "umwelt",
+        "critical_zone",
+        "capitalist_ruins",
+        "threshold_detectability",
+        "hybrid_geographies"
+      ],
+      "facts": [
+        "F08",
+        "F09",
+        "F10"
+      ],
+      "doc": [
+        "NA §3.5, p. 5",
+        "NA §4.2, pp. 7–8",
+        "NA §5.5 Case C, pp. 13–14"
+      ]
+    },
+    {
+      "id": "synthetic_sky",
+      "code": "L05",
+      "requires": [
+        "atmosphere",
+        "intervention"
+      ],
+      "status": "proposal",
+      "grammar": "atmos",
+      "title": {
+        "en": "ENGINEERED ATMOSPHERES",
+        "el": "ΣΧΕΔΙΑΣΜΕΝΕΣ ΑΤΜΟΣΦΑΙΡΕΣ"
+      },
+      "sub": {
+        "en": "Proposals for atmospheric intervention",
+        "el": "Προτάσεις ατμοσφαιρικής παρέμβασης"
+      },
+      "copy": {
+        "en": "Some climate proposals treat the atmosphere as something to modify on purpose. Their effects and their governance cannot be read from a diagram.",
+        "el": "Ορισμένες κλιματικές προτάσεις αντιμετωπίζουν την ατμόσφαιρα ως κάτι που μπορεί να τροποποιηθεί σκόπιμα. Οι επιπτώσεις και η διακυβέρνησή τους δεν διαβάζονται από ένα διάγραμμα."
+      },
+      "visible": {
+        "en": "A diagram shows an intervention as a neat technical proposal.",
+        "el": "Ένα διάγραμμα δείχνει την παρέμβαση ως τακτοποιημένη τεχνική πρόταση."
+      },
+      "omitted": {
+        "en": "Uneven regional effects, uncertainty, who decides, and the difference between a proposal and a deployment.",
+        "el": "Άνισες περιφερειακές επιπτώσεις, αβεβαιότητα, ποιος αποφασίζει, και τη διαφορά ανάμεσα σε πρόταση και εφαρμογή."
+      },
+      "reason": {
+        "en": "The atmosphere has no fence and no address, so the 'site' of an intervention is hard to draw at all.",
+        "el": "Η ατμόσφαιρα δεν έχει φράχτη ούτε διεύθυνση, οπότε ο «τόπος» μιας παρέμβασης είναι δύσκολο να σχεδιαστεί."
+      },
+      "mechanisms": [
+        "scale",
+        "complexity",
+        "image"
+      ],
+      "evidence": {
+        "en": "The status of each project (proposal, test, cancelled, deployed); peer-reviewed climate modelling; governance decisions; consultation records with affected communities.",
+        "el": "Το καθεστώς κάθε έργου (πρόταση, δοκιμή, ακύρωση, εφαρμογή)· κλιματικά μοντέλα με κρίση από ομοτίμους· αποφάσεις διακυβέρνησης· αρχεία διαβούλευσης με κοινότητες που επηρεάζονται."
+      },
+      "views": {
+        "human": {
+          "en": "Everyone breathes the same air, but rainfall and light change differently from region to region.",
+          "el": "Όλοι αναπνέουμε τον ίδιο αέρα, όμως η βροχόπτωση και το φως αλλάζουν διαφορετικά από περιοχή σε περιοχή."
+        },
+        "nonhuman": {
+          "en": "Plants grow by sunlight and rain. Small shifts in either change what can live where.",
+          "el": "Τα φυτά μεγαλώνουν με ήλιο και βροχή. Μικρές μεταβολές σε αυτά αλλάζουν τι μπορεί να ζήσει πού."
+        },
+        "systems": {
+          "en": "An intervention enters a coupled system of air, ocean, ice and land, so effects travel far from the point of release.",
+          "el": "Μια παρέμβαση μπαίνει σε ένα συζευγμένο σύστημα αέρα, ωκεανού, πάγου και ξηράς, οπότε οι επιπτώσεις ταξιδεύουν μακριά από το σημείο απελευθέρωσης."
+        }
+      },
+      "lens": {
+        "built": {
+          "en": "PROPOSED DELIVERY SYSTEMS",
+          "el": "ΠΡΟΤΕΙΝΟΜΕΝΑ ΣΥΣΤΗΜΑΤΑ"
+        },
+        "life": {
+          "en": "PEOPLE, CROPS, ECOSYSTEMS",
+          "el": "ΑΝΘΡΩΠΟΙ, ΚΑΛΛΙΕΡΓΕΙΕΣ, ΟΙΚΟΣΥΣΤΗΜΑΤΑ"
+        },
+        "flows": {
+          "en": "ATMOSPHERIC CIRCULATION",
+          "el": "ΑΤΜΟΣΦΑΙΡΙΚΗ ΚΥΚΛΟΦΟΡΙΑ"
+        },
+        "unknown": {
+          "en": "PROPOSAL, NOT A SITE",
+          "el": "ΠΡΟΤΑΣΗ, ΟΧΙ ΘΕΣΗ"
+        }
+      },
+      "nodes": [
+        {
+          "id": "diag",
+          "t": "v",
+          "en": "diagram of a proposal",
+          "el": "διάγραμμα πρότασης"
+        },
+        {
+          "id": "del",
+          "t": "b",
+          "en": "delivery system (proposed)",
+          "el": "σύστημα διασποράς (προτεινόμενο)"
+        },
+        {
+          "id": "mon",
+          "t": "b",
+          "en": "monitoring network",
+          "el": "δίκτυο παρακολούθησης"
+        },
+        {
+          "id": "ppl",
+          "t": "l",
+          "en": "people under the same sky",
+          "el": "άνθρωποι κάτω από τον ίδιο ουρανό"
+        },
+        {
+          "id": "eco",
+          "t": "l",
+          "en": "crops & ecosystems",
+          "el": "καλλιέργειες & οικοσυστήματα"
+        },
+        {
+          "id": "u1",
+          "t": "u",
+          "en": "regional effects",
+          "el": "περιφερειακές επιπτώσεις"
+        },
+        {
+          "id": "u2",
+          "t": "u",
+          "en": "who decides",
+          "el": "ποιος αποφασίζει"
+        },
+        {
+          "id": "u3",
+          "t": "u",
+          "en": "what if it stops",
+          "el": "τι γίνεται αν σταματήσει"
+        }
+      ],
+      "flows": [
+        [
+          "del",
+          "u1",
+          {
+            "en": "particles (modelled)",
+            "el": "σωματίδια (μοντέλο)"
+          }
+        ],
+        [
+          "u1",
+          "eco",
+          {
+            "en": "light / rain",
+            "el": "φως / βροχή"
+          }
+        ],
+        [
+          "u1",
+          "ppl",
+          {
+            "en": "climate",
+            "el": "κλίμα"
+          }
+        ],
+        [
+          "mon",
+          "u1",
+          {
+            "en": "observes",
+            "el": "παρατηρεί"
+          }
+        ]
+      ],
+      "concepts": [
+        "hyperobject",
+        "staying_with_trouble",
+        "post_anthropocene",
+        "distribution_sensible"
+      ],
+      "facts": [
+        "F11",
+        "F12"
+      ],
+      "doc": [
+        "GG §2, p. 2",
+        "NA §3.1, p. 3",
+        "GG §5 (Geoengineering Monitor data), p. 5"
+      ]
+    },
+    {
+      "id": "subsurface_storage",
+      "code": "L06",
+      "requires": [
+        "geology",
+        "storage"
+      ],
+      "status": "typology",
+      "grammar": "strata",
+      "threshold": true,
+      "title": {
+        "en": "SUBSURFACE STORAGE",
+        "el": "ΥΠΟΓΕΙΑ ΑΠΟΘΗΚΕΥΣΗ"
+      },
+      "sub": {
+        "en": "The Carbon Tomb · geological storage",
+        "el": "Ο Τάφος του Άνθρακα · γεωλογική αποθήκευση"
+      },
+      "copy": {
+        "en": "Geological storage cannot be seen from the surface. Understanding a site needs rock formations, wells, monitoring and responsibility over very long time. This drawing is not a model of a real site.",
+        "el": "Η γεωλογική αποθήκευση δεν φαίνεται από την επιφάνεια. Για να κατανοηθεί μια θέση χρειάζονται σχηματισμοί πετρωμάτων, γεωτρήσεις, παρακολούθηση και ευθύνη σε πολύ μεγάλο χρόνο. Το σχέδιο δεν είναι μοντέλο πραγματικής θέσης."
+      },
+      "visible": {
+        "en": "The surface map shows a plant and an injection point.",
+        "el": "Ο χάρτης της επιφάνειας δείχνει μια μονάδα και ένα σημείο έγχυσης."
+      },
+      "omitted": {
+        "en": "Rock formations, movement underground, monitoring, long-term liability and uncertainty.",
+        "el": "Σχηματισμούς πετρωμάτων, κίνηση στο υπέδαφος, παρακολούθηση, μακροχρόνια ευθύνη και αβεβαιότητα."
+      },
+      "reason": {
+        "en": "A surface plan cannot directly show a geological storage formation. Its interpretation depends on the depth and geometry of the particular site, geophysical surveys, monitoring, models and their limitations.",
+        "el": "Μια επιφανειακή κάτοψη δεν δείχνει άμεσα έναν γεωλογικό ταμιευτήρα. Η ερμηνεία εξαρτάται από το βάθος και τη γεωμετρία κάθε θέσης, γεωφυσικές έρευνες, παρακολούθηση, μοντέλα και τους περιορισμούς τους."
+      },
+      "mechanisms": [
+        "depth",
+        "complexity",
+        "image",
+        "scale"
+      ],
+      "evidence": {
+        "en": "Injection records by year; seismic monitoring surveys; reservoir and caprock characterisation; well integrity reports; storage permits and liability rules.",
+        "el": "Ετήσια στοιχεία έγχυσης· σεισμικές έρευνες παρακολούθησης· χαρακτηρισμός ταμιευτήρα και καλύμματος· εκθέσεις ακεραιότητας γεωτρήσεων· άδειες αποθήκευσης και κανόνες ευθύνης."
+      },
+      "views": {
+        "human": {
+          "en": "A storage proposal links industrial decisions and site-specific geological work to long-term monitoring, governance, labour and responsibility.",
+          "el": "Μια πρόταση αποθήκευσης συνδέει βιομηχανικές επιλογές και γεωλογική έρευνα με μακροχρόνια παρακολούθηση, διακυβέρνηση, εργασία και ευθύνη."
+        },
+        "nonhuman": {
+          "en": "Rock and fluids constrain storage processes; effects on ecosystems and water must be assessed for the particular location, not assumed from this diagram.",
+          "el": "Πετρώματα και ρευστά επηρεάζουν τη διεργασία· επιπτώσεις σε οικοσυστήματα και νερό αξιολογούνται για συγκεκριμένη θέση, όχι από αυτό το διάγραμμα."
+        },
+        "systems": {
+          "en": "Capture, compression, transport, injection and monitoring form a chain whose actual performance requires measured and independently assessable evidence.",
+          "el": "Δέσμευση, συμπίεση, μεταφορά, έγχυση και παρακολούθηση συνδέονται σε αλυσίδα που χρειάζεται μετρημένα και αξιολογήσιμα δεδομένα."
+        }
+      },
+      "lens": {
+        "built": {
+          "en": "WELL / PIPELINE / FORMATION",
+          "el": "ΓΕΩΤΡΗΣΗ / ΑΓΩΓΟΣ / ΣΧΗΜΑΤΙΣΜΟΣ"
+        },
+        "life": {
+          "en": "LIFE AND WATER ABOVE",
+          "el": "ΖΩΗ ΚΑΙ ΝΕΡΑ ΑΠΟ ΠΑΝΩ"
+        },
+        "flows": {
+          "en": "CO₂ / PRESSURE / BRINE",
+          "el": "CO₂ / ΠΙΕΣΗ / ΑΛΜΗ"
+        },
+        "unknown": {
+          "en": "NO RESERVOIR DATA HERE",
+          "el": "ΧΩΡΙΣ ΔΕΔΟΜΕΝΑ ΤΑΜΙΕΥΤΗΡΑ"
+        }
+      },
+      "nodes": [
+        {
+          "id": "plant",
+          "t": "v",
+          "en": "surface plant & injection point",
+          "el": "μονάδα επιφάνειας & σημείο έγχυσης"
+        },
+        {
+          "id": "pipe",
+          "t": "b",
+          "en": "pipeline",
+          "el": "αγωγός"
+        },
+        {
+          "id": "well",
+          "t": "b",
+          "en": "injection well",
+          "el": "γεώτρηση έγχυσης"
+        },
+        {
+          "id": "res",
+          "t": "b",
+          "en": "storage formation & caprock",
+          "el": "σχηματισμός αποθήκευσης & κάλυμμα"
+        },
+        {
+          "id": "mon",
+          "t": "b",
+          "en": "seismic monitoring",
+          "el": "σεισμική παρακολούθηση"
+        },
+        {
+          "id": "life",
+          "t": "l",
+          "en": "seabed & soil life above",
+          "el": "ζωή βυθού & εδάφους από πάνω"
+        },
+        {
+          "id": "gw",
+          "t": "l",
+          "en": "groundwater",
+          "el": "υπόγεια νερά"
+        },
+        {
+          "id": "u1",
+          "t": "u",
+          "en": "plume behaviour over centuries",
+          "el": "συμπεριφορά του πλουμίου σε αιώνες"
+        },
+        {
+          "id": "u2",
+          "t": "u",
+          "en": "who is liable in 500 years",
+          "el": "ποιος ευθύνεται σε 500 χρόνια"
+        }
+      ],
+      "flows": [
+        [
+          "plant",
+          "pipe",
+          {
+            "en": "CO₂",
+            "el": "CO₂"
+          }
+        ],
+        [
+          "pipe",
+          "well",
+          {
+            "en": "CO₂",
+            "el": "CO₂"
+          }
+        ],
+        [
+          "well",
+          "res",
+          {
+            "en": "injection",
+            "el": "έγχυση"
+          }
+        ],
+        [
+          "mon",
+          "res",
+          {
+            "en": "observes",
+            "el": "παρατηρεί"
+          }
+        ],
+        [
+          "res",
+          "u1",
+          {
+            "en": "migration?",
+            "el": "μετανάστευση;"
+          }
+        ]
+      ],
+      "concepts": [
+        "volume",
+        "critical_zone",
+        "spectacle",
+        "slow_violence",
+        "geosocial"
+      ],
+      "facts": [
+        "F13",
+        "F14",
+        "F21"
+      ],
+      "doc": [
+        "NA §3.5 Case 2, p. 5",
+        "NA §5.5 Case B, p. 13",
+        "NA App. A, p. 23",
+        "GG §5, p. 5"
+      ]
+    },
+    {
+      "id": "machine_landscape",
+      "code": "L07",
+      "requires": [
+        "automation",
+        "exclusion"
+      ],
+      "status": "interpretation",
+      "grammar": "machine",
+      "title": {
+        "en": "AUTOMATED INFRASTRUCTURES",
+        "el": "ΑΥΤΟΜΑΤΟΠΟΙΗΜΕΝΕΣ ΥΠΟΔΟΜΕΣ"
+      },
+      "sub": {
+        "en": "Built for machines, closed to people",
+        "el": "Χτισμένα για μηχανές, κλειστά για ανθρώπους"
+      },
+      "copy": {
+        "en": "Warehouses, ports and other infrastructures may organise spaces around automated operations while still involving workers, maintenance, governance and surrounding communities. Access conditions vary and must be established for each site.",
+        "el": "Αποθήκες, λιμάνια και άλλες υποδομές ενδέχεται να οργανώνονται γύρω από αυτοματισμούς, αλλά εξακολουθούν να εμπλέκουν εργαζομένους, συντήρηση, διακυβέρνηση και κοινότητες. Οι συνθήκες πρόσβασης πρέπει να τεκμηριώνονται για κάθε θέση."
+      },
+      "visible": {
+        "en": "A warehouse or terminal appears as a building footprint.",
+        "el": "Μια αποθήκη ή ένας τερματικός σταθμός εμφανίζεται ως περίγραμμα κτιρίου."
+      },
+      "omitted": {
+        "en": "Restricted access, the work of maintenance, the software that runs it, its energy demand and nearby ecologies.",
+        "el": "Την περιορισμένη πρόσβαση, την εργασία συντήρησης, το λογισμικό που τη διοικεί, την ενεργειακή ζήτηση και τις γειτονικές οικολογίες."
+      },
+      "reason": {
+        "en": "A footprint does not describe the organisation of labour, access, automated processes or the limits of available records. Restricted access does not prove that people are absent.",
+        "el": "Το αποτύπωμα ενός κτιρίου δεν περιγράφει εργασία, πρόσβαση, αυτοματισμούς ή τα όρια των διαθέσιμων στοιχείων. Ο περιορισμός πρόσβασης δεν αποδεικνύει ανθρώπινη απουσία."
+      },
+      "mechanisms": [
+        "access",
+        "interface",
+        "complexity"
+      ],
+      "evidence": {
+        "en": "Site plans and permits; labour and safety records; energy demand data; logistics and port authority statistics; reporting from inside, where ethical and legal.",
+        "el": "Σχέδια και άδειες εγκατάστασης· στοιχεία εργασίας και ασφάλειας· δεδομένα ενεργειακής ζήτησης· στατιστικά logistics και λιμενικών αρχών· ρεπορτάζ από μέσα, όπου είναι ηθικά και νόμιμα δυνατό."
+      },
+      "views": {
+        "human": {
+          "en": "An arriving parcel depends on workers, automated sorting, maintenance and supply chains. The balance cannot be inferred from the building alone.",
+          "el": "Ένα δέμα εξαρτάται από εργαζομένους, αυτοματοποιημένη διαλογή, συντήρηση και εφοδιαστικές αλυσίδες. Η σχέση δεν προκύπτει μόνο από το κτίριο."
+        },
+        "nonhuman": {
+          "en": "The site occupies land and interacts with water, heat, organisms and nearby habitats; the specific effects need local evidence.",
+          "el": "Η εγκατάσταση καταλαμβάνει γη και αλληλεπιδρά με νερό, θερμότητα, οργανισμούς και ενδιαιτήματα· οι επιπτώσεις χρειάζονται τοπικά δεδομένα."
+        },
+        "systems": {
+          "en": "People, machines, instructions, energy and goods interact; the actual configuration requires documentation of operations and labour.",
+          "el": "Άνθρωποι, μηχανές, εντολές, ενέργεια και αγαθά αλληλεπιδρούν· η πραγματική διάταξη χρειάζεται τεκμηρίωση."
+        }
+      },
+      "lens": {
+        "built": {
+          "en": "AUTOMATED FACILITY",
+          "el": "ΑΥΤΟΜΑΤΟΠΟΙΗΜΕΝΗ ΕΓΚΑΤΑΣΤΑΣΗ"
+        },
+        "life": {
+          "en": "WORKERS / NEARBY ECOLOGIES",
+          "el": "ΕΡΓΑΖΟΜΕΝΟΙ / ΓΕΙΤΟΝΙΚΕΣ ΟΙΚΟΛΟΓΙΕΣ"
+        },
+        "flows": {
+          "en": "ENERGY / INSTRUCTIONS / GOODS",
+          "el": "ΕΝΕΡΓΕΙΑ / ΕΝΤΟΛΕΣ / ΑΓΑΘΑ"
+        },
+        "unknown": {
+          "en": "PROPRIETARY DATA",
+          "el": "ΙΔΙΟΚΤΗΤΑ ΔΕΔΟΜΕΝΑ"
+        }
+      },
+      "nodes": [
+        {
+          "id": "foot",
+          "t": "v",
+          "en": "building footprint",
+          "el": "περίγραμμα κτιρίου"
+        },
+        {
+          "id": "bots",
+          "t": "b",
+          "en": "robots & cranes",
+          "el": "ρομπότ & γερανοί"
+        },
+        {
+          "id": "soft",
+          "t": "b",
+          "en": "control software",
+          "el": "λογισμικό ελέγχου"
+        },
+        {
+          "id": "link",
+          "t": "b",
+          "en": "power & logistics links",
+          "el": "ενεργειακές & logistics συνδέσεις"
+        },
+        {
+          "id": "work",
+          "t": "l",
+          "en": "maintenance workers",
+          "el": "εργαζόμενοι συντήρησης"
+        },
+        {
+          "id": "eco",
+          "t": "l",
+          "en": "nearby ecologies",
+          "el": "γειτονικές οικολογίες"
+        },
+        {
+          "id": "u1",
+          "t": "u",
+          "en": "operational data (proprietary)",
+          "el": "λειτουργικά δεδομένα (ιδιόκτητα)"
+        },
+        {
+          "id": "u2",
+          "t": "u",
+          "en": "working conditions",
+          "el": "συνθήκες εργασίας"
+        }
+      ],
+      "flows": [
+        [
+          "link",
+          "bots",
+          {
+            "en": "energy",
+            "el": "ενέργεια"
+          }
+        ],
+        [
+          "soft",
+          "bots",
+          {
+            "en": "instructions",
+            "el": "εντολές"
+          }
+        ],
+        [
+          "bots",
+          "foot",
+          {
+            "en": "goods",
+            "el": "αγαθά"
+          }
+        ],
+        [
+          "work",
+          "bots",
+          {
+            "en": "repair",
+            "el": "επισκευή"
+          }
+        ],
+        [
+          "soft",
+          "u1",
+          {
+            "en": "logs",
+            "el": "καταγραφές"
+          }
+        ]
+      ],
+      "concepts": [
+        "machine_landscapes",
+        "extrastatecraft",
+        "post_anthropocene",
+        "infrastructure_invisibility",
+        "building_dwelling_thinking"
+      ],
+      "facts": [],
+      "doc": [
+        "NA §4.4, p. 9",
+        "PG §2.3.1, p. 20",
+        "PG §2.3.7–2.3.10, pp. 27–30"
+      ]
+    },
+    {
+      "id": "more_than_human",
+      "code": "L08",
+      "requires": [
+        "dwelling",
+        "organisms"
+      ],
+      "status": "theoretical",
+      "grammar": "mesh",
+      "title": {
+        "en": "MORE-THAN-HUMAN DWELLING",
+        "el": "ΚΑΤΟΙΚΗΣΗ ΠΕΡΑ ΑΠΟ ΤΟ ΑΝΘΡΩΠΙΝΟ"
+      },
+      "sub": {
+        "en": "Expanded relations of dwelling",
+        "el": "Διευρυμένες σχέσεις κατοίκησης"
+      },
+      "copy": {
+        "en": "A place is made by its inhabitants, by other organisms, materials and environmental processes. Dwelling cannot be described only through buildings and property lines.",
+        "el": "Έναν τόπο τον φτιάχνουν οι κάτοικοί του, άλλοι οργανισμοί, υλικά και περιβαλλοντικές διεργασίες. Η κατοίκηση δεν περιγράφεται μόνο με κτίρια και όρια ιδιοκτησίας."
+      },
+      "visible": {
+        "en": "A plan shows buildings, roads and property lines.",
+        "el": "Ένα σχέδιο δείχνει κτίρια, δρόμους και όρια ιδιοκτησίας."
+      },
+      "omitted": {
+        "en": "Animals, plants, fungi, soil, water, and the ways living beings share a place.",
+        "el": "Ζώα, φυτά, μύκητες, έδαφος, νερό, και τους τρόπους με τους οποίους τα έμβια όντα μοιράζονται έναν τόπο."
+      },
+      "reason": {
+        "en": "Land-use categories are made for human purposes and have no class for most other inhabitants.",
+        "el": "Οι κατηγορίες χρήσεων γης φτιάχνονται για ανθρώπινους σκοπούς και δεν έχουν κατηγορία για τους περισσότερους άλλους κατοίκους."
+      },
+      "mechanisms": [
+        "selection",
+        "scale"
+      ],
+      "evidence": {
+        "en": "Biodiversity surveys; soil and water studies; local and indigenous knowledge, with consent; long-term ecological observation.",
+        "el": "Καταγραφές βιοποικιλότητας· μελέτες εδάφους και νερού· τοπική και αυτόχθονη γνώση, με συναίνεση· μακροχρόνια οικολογική παρατήρηση."
+      },
+      "views": {
+        "human": {
+          "en": "Thoreau built a hut by a pond; Heidegger wrote from a hut in the Black Forest. Even there, dwelling meant living among trees, water and animals.",
+          "el": "Ο Thoreau έχτισε μια καλύβα δίπλα σε μια λίμνη· ο Heidegger έγραφε από μια καλύβα στον Μέλανα Δρυμό. Ακόμη και εκεί, κατοικώ σήμαινε ζω ανάμεσα σε δέντρα, νερό και ζώα."
+        },
+        "nonhuman": {
+          "en": "A beetle responds to moisture, roots and other organisms, but this diagram does not claim access to the animal’s experience.",
+          "el": "Ένα σκαθάρι ανταποκρίνεται σε υγρασία, ρίζες και οργανισμούς, αλλά το διάγραμμα δεν ισχυρίζεται ότι γνωρίζει την εμπειρία του."
+        },
+        "systems": {
+          "en": "Water, nutrients and seeds move across property lines as if they were not there.",
+          "el": "Νερό, θρεπτικά και σπόροι κινούνται πάνω από τα όρια ιδιοκτησίας σαν να μην υπήρχαν."
+        }
+      },
+      "lens": {
+        "built": {
+          "en": "HOUSE / FENCES / DRAINS",
+          "el": "ΣΠΙΤΙ / ΦΡΑΧΤΕΣ / ΑΠΟΧΕΤΕΥΣΗ"
+        },
+        "life": {
+          "en": "ROOTS / ANIMALS / SOIL LIFE",
+          "el": "ΡΙΖΕΣ / ΖΩΑ / ΖΩΗ ΕΔΑΦΟΥΣ"
+        },
+        "flows": {
+          "en": "WATER / NUTRIENTS / SEEDS",
+          "el": "ΝΕΡΟ / ΘΡΕΠΤΙΚΑ / ΣΠΟΡΟΙ"
+        },
+        "unknown": {
+          "en": "UNRECORDED RELATIONS",
+          "el": "ΜΗ ΚΑΤΑΓΕΓΡΑΜΜΕΝΕΣ ΣΧΕΣΕΙΣ"
+        }
+      },
+      "nodes": [
+        {
+          "id": "plot",
+          "t": "v",
+          "en": "plot, road, property line",
+          "el": "οικόπεδο, δρόμος, όριο ιδιοκτησίας"
+        },
+        {
+          "id": "house",
+          "t": "b",
+          "en": "house",
+          "el": "σπίτι"
+        },
+        {
+          "id": "fence",
+          "t": "b",
+          "en": "fences & drains",
+          "el": "φράχτες & αποχετεύσεις"
+        },
+        {
+          "id": "soil",
+          "t": "l",
+          "en": "soil organisms",
+          "el": "οργανισμοί εδάφους"
+        },
+        {
+          "id": "fungi",
+          "t": "l",
+          "en": "roots & fungi",
+          "el": "ρίζες & μύκητες"
+        },
+        {
+          "id": "birds",
+          "t": "l",
+          "en": "birds & insects",
+          "el": "πουλιά & έντομα"
+        },
+        {
+          "id": "water",
+          "t": "l",
+          "en": "rain & groundwater",
+          "el": "βροχή & υπόγεια νερά"
+        },
+        {
+          "id": "u1",
+          "t": "u",
+          "en": "relations no one has recorded",
+          "el": "σχέσεις που κανείς δεν κατέγραψε"
+        }
+      ],
+      "flows": [
+        [
+          "water",
+          "soil",
+          {
+            "en": "moisture",
+            "el": "υγρασία"
+          }
+        ],
+        [
+          "fungi",
+          "soil",
+          {
+            "en": "nutrients",
+            "el": "θρεπτικά"
+          }
+        ],
+        [
+          "birds",
+          "plot",
+          {
+            "en": "seeds",
+            "el": "σπόροι"
+          }
+        ],
+        [
+          "fence",
+          "birds",
+          {
+            "en": "barrier",
+            "el": "εμπόδιο"
+          }
+        ],
+        [
+          "house",
+          "fence",
+          {
+            "en": "runoff",
+            "el": "απορροή"
+          }
+        ]
+      ],
+      "concepts": [
+        "umwelt",
+        "dwelling_perspective",
+        "hybrid_geographies",
+        "staying_with_trouble",
+        "walden",
+        "posthuman"
+      ],
+      "facts": [
+        "F17"
+      ],
+      "doc": [
+        "PG §1.1–1.2, pp. 1–5",
+        "PG §3.2.7, p. 41",
+        "NA §3.1, p. 3",
+        "NA §4.2, pp. 7–8"
+      ]
+    },
+    {
+      "id": "negative_atlas",
+      "code": "L09",
+      "requires": [
+        "classification",
+        "omission"
+      ],
+      "status": "method",
+      "grammar": "redact",
+      "title": {
+        "en": "THE SELECTIVE MAP",
+        "el": "Ο ΕΠΙΛΕΚΤΙΚΟΣ ΧΑΡΤΗΣ"
+      },
+      "sub": {
+        "en": "How a map is made by choosing",
+        "el": "Πώς φτιάχνεται ένας χάρτης μέσα από επιλογές"
+      },
+      "copy": {
+        "en": "Every map selects. A critical map asks what a particular representation is for, whether an omission affects that purpose, and when further exposure is justified or inappropriate. The negative inversion remains an optional technique, not a validated universal method.",
+        "el": "Κάθε χάρτης επιλέγει. Μια κριτική χαρτογράφηση ρωτά ποιος είναι ο σκοπός της αναπαράστασης, εάν μια παράλειψη έχει συνέπειες και πότε η αποκάλυψη δικαιολογείται ή όχι. Το αρνητικό παραμένει προαιρετική τεχνική, όχι καθολική μέθοδος."
+      },
+      "visible": {
+        "en": "A conventional map shows the features its maker chose.",
+        "el": "Ένας συμβατικός χάρτης δείχνει τα στοιχεία που διάλεξε ο δημιουργός του."
+      },
+      "omitted": {
+        "en": "Excluded categories, uncollected observations, uncertainty and the choices made while mapping.",
+        "el": "Κατηγορίες που αποκλείστηκαν, παρατηρήσεις που δεν συλλέχθηκαν, αβεβαιότητες και επιλογές της χαρτογράφησης."
+      },
+      "reason": {
+        "en": "Selection may follow task, scale or data limitations. Some records may be legitimately protected, while other omissions warrant closer investigation. No single motive can be presumed.",
+        "el": "Η επιλογή εξαρτάται από στόχο, κλίμακα ή όρια δεδομένων. Κάποια στοιχεία μπορεί να προστατεύονται θεμιτά, ενώ άλλες παραλείψεις χρειάζονται διερεύνηση. Δεν προεξοφλείται ένα μοναδικό κίνητρο."
+      },
+      "mechanisms": [
+        "selection",
+        "access",
+        "datagap"
+      ],
+      "evidence": {
+        "en": "The map's legend and stated purpose; metadata and data sources; what the maker could and could not access; comparison with maps made by others.",
+        "el": "Το υπόμνημα και ο δηλωμένος σκοπός του χάρτη· μεταδεδομένα και πηγές· τι μπορούσε και τι δεν μπορούσε να προσεγγίσει ο δημιουργός· σύγκριση με χάρτες άλλων."
+      },
+      "views": {
+        "human": {
+          "en": "A phone map filters places according to purpose, ranking rules, available records and user context. What is omitted matters only in relation to a specified question.",
+          "el": "Ο χάρτης ενός τηλεφώνου φιλτράρει τόπους ανάλογα με τον σκοπό, την κατάταξη και τα διαθέσιμα στοιχεία. Η παράλειψη κρίνεται σε σχέση με συγκεκριμένο ερώτημα."
+        },
+        "nonhuman": {
+          "en": "Most living beings have no category on most maps. They are present on the ground and absent from the legend.",
+          "el": "Τα περισσότερα έμβια όντα δεν έχουν κατηγορία στους περισσότερους χάρτες. Είναι παρόντα στο έδαφος και απόντα από το υπόμνημα."
+        },
+        "systems": {
+          "en": "Categories decide what is counted; what is counted decides what is managed.",
+          "el": "Οι κατηγορίες αποφασίζουν τι μετριέται· ό,τι μετριέται αποφασίζει τι διαχειρίζεται."
+        }
+      },
+      "lens": {
+        "built": {
+          "en": "THE LEGEND'S CATEGORIES",
+          "el": "ΟΙ ΚΑΤΗΓΟΡΙΕΣ ΤΟΥ ΥΠΟΜΝΗΜΑΤΟΣ"
+        },
+        "life": {
+          "en": "INHABITANTS WITHOUT A CATEGORY",
+          "el": "ΚΑΤΟΙΚΟΙ ΧΩΡΙΣ ΚΑΤΗΓΟΡΙΑ"
+        },
+        "flows": {
+          "en": "UNSHOWN DEPENDENCIES",
+          "el": "ΕΞΑΡΤΗΣΕΙΣ ΠΟΥ ΔΕΝ ΦΑΙΝΟΝΤΑΙ"
+        },
+        "unknown": {
+          "en": "UNOBSERVED / RESTRICTED",
+          "el": "ΜΗ ΠΑΡΑΤΗΡΗΜΕΝΑ / ΠΕΡΙΟΡΙΣΜΕΝΑ"
+        }
+      },
+      "nodes": [
+        {
+          "id": "sel",
+          "t": "v",
+          "en": "features the maker chose",
+          "el": "στοιχεία που διάλεξε ο δημιουργός"
+        },
+        {
+          "id": "leg",
+          "t": "b",
+          "en": "legend & categories",
+          "el": "υπόμνημα & κατηγορίες"
+        },
+        {
+          "id": "scale",
+          "t": "b",
+          "en": "scale & generalisation",
+          "el": "κλίμακα & γενίκευση"
+        },
+        {
+          "id": "inh",
+          "t": "l",
+          "en": "inhabitants without a category",
+          "el": "κάτοικοι χωρίς κατηγορία"
+        },
+        {
+          "id": "dep",
+          "t": "l",
+          "en": "dependencies off the sheet",
+          "el": "εξαρτήσεις εκτός φύλλου"
+        },
+        {
+          "id": "u1",
+          "t": "u",
+          "en": "what no one observed",
+          "el": "ό,τι κανείς δεν παρατήρησε"
+        },
+        {
+          "id": "u2",
+          "t": "u",
+          "en": "restricted areas",
+          "el": "περιορισμένες περιοχές"
+        }
+      ],
+      "flows": [
+        [
+          "leg",
+          "sel",
+          {
+            "en": "decides",
+            "el": "αποφασίζει"
+          }
+        ],
+        [
+          "scale",
+          "sel",
+          {
+            "en": "simplifies",
+            "el": "απλοποιεί"
+          }
+        ],
+        [
+          "sel",
+          "inh",
+          {
+            "en": "leaves out",
+            "el": "αφήνει έξω"
+          }
+        ],
+        [
+          "dep",
+          "sel",
+          {
+            "en": "supports",
+            "el": "στηρίζει"
+          }
+        ]
+      ],
+      "concepts": [
+        "classification",
+        "deconstructing_map",
+        "lie_with_maps",
+        "map_territory",
+        "counter_visibility",
+        "negative_atlas",
+        "classified_landscapes"
+      ],
+      "facts": [
+        "F20"
+      ],
+      "doc": [
+        "NA §3.4, pp. 4–5",
+        "NA §6.2, pp. 15–16",
+        "NA §7.2, p. 17",
+        "GG §3, pp. 2–3"
+      ]
+    },
+    {
+      "id": "waste_afterlife",
+      "code": "L10",
+      "requires": [
+        "devices",
+        "waste"
+      ],
+      "status": "typology",
+      "grammar": "chain",
+      "title": {
+        "en": "THE DEVICE AFTERLIFE",
+        "el": "Η ΜΕΤΑ-ΖΩΗ ΤΗΣ ΣΥΣΚΕΥΗΣ"
+      },
+      "sub": {
+        "en": "Electronic-waste landscapes",
+        "el": "Τοπία ηλεκτρονικών αποβλήτων"
+      },
+      "copy": {
+        "en": "A device stays material when it is thrown away. Repair, dismantling, recycling and exposure can happen far from the screen it was used on.",
+        "el": "Μια συσκευή μένει υλική όταν πεταχτεί. Επισκευή, αποσυναρμολόγηση, ανακύκλωση και έκθεση σε τοξικά μπορεί να συμβαίνουν μακριά από την οθόνη όπου χρησιμοποιήθηκε."
+      },
+      "visible": {
+        "en": "A product image shows a working device.",
+        "el": "Μια εικόνα προϊόντος δείχνει μια συσκευή που λειτουργεί."
+      },
+      "omitted": {
+        "en": "Repair, discarded parts, recycling systems, transport routes and exposure.",
+        "el": "Επισκευές, απορριμμένα εξαρτήματα, συστήματα ανακύκλωσης, διαδρομές μεταφοράς και έκθεση σε τοξικά."
+      },
+      "reason": {
+        "en": "Product images stop at the moment of use; what happens after is out of frame.",
+        "el": "Οι εικόνες προϊόντων σταματούν τη στιγμή της χρήσης· ό,τι ακολουθεί είναι εκτός κάδρου."
+      },
+      "mechanisms": [
+        "distance",
+        "image",
+        "datagap"
+      ],
+      "evidence": {
+        "en": "Collection and recycling statistics; trade and shipment records; site studies of dismantling areas; health and soil measurements, gathered with consent.",
+        "el": "Στατιστικά συλλογής και ανακύκλωσης· στοιχεία εμπορίου και μεταφορών· μελέτες χώρων αποσυναρμολόγησης· μετρήσεις υγείας και εδάφους, με συναίνεση."
+      },
+      "views": {
+        "human": {
+          "en": "An old phone in a drawer, a new one in the hand: the old one's next life happens elsewhere.",
+          "el": "Ένα παλιό κινητό στο συρτάρι, ένα καινούργιο στο χέρι: η επόμενη ζωή του παλιού συμβαίνει αλλού."
+        },
+        "nonhuman": {
+          "en": "Metals and plastics enter soil and water around dismantling sites; organisms there take them up.",
+          "el": "Μέταλλα και πλαστικά περνούν στο έδαφος και στο νερό γύρω από χώρους αποσυναρμολόγησης· οι οργανισμοί εκεί τα απορροφούν."
+        },
+        "systems": {
+          "en": "Use, collection, repair, recycling and disposal form several possible pathways; actual recovered quantities and tracking gaps depend on documented systems.",
+          "el": "Χρήση, συλλογή, επισκευή, ανακύκλωση και διάθεση αποτελούν διαφορετικές διαδρομές· οι ποσότητες και τα κενά καταγραφής χρειάζονται δεδομένα."
+        }
+      },
+      "lens": {
+        "built": {
+          "en": "COLLECTION / DISMANTLING / SMELTING",
+          "el": "ΣΥΛΛΟΓΗ / ΑΠΟΣΥΝΑΡΜΟΛΟΓΗΣΗ / ΤΗΞΗ"
+        },
+        "life": {
+          "en": "WORKERS / SOIL / WATER",
+          "el": "ΕΡΓΑΖΟΜΕΝΟΙ / ΕΔΑΦΟΣ / ΝΕΡΟ"
+        },
+        "flows": {
+          "en": "DEVICE / WASTE FLOWS",
+          "el": "ΡΟΕΣ ΣΥΣΚΕΥΩΝ / ΑΠΟΒΛΗΤΩΝ"
+        },
+        "unknown": {
+          "en": "UNDOCUMENTED FLOWS",
+          "el": "ΜΗ ΚΑΤΑΓΕΓΡΑΜΜΕΝΕΣ ΡΟΕΣ"
+        }
+      },
+      "nodes": [
+        {
+          "id": "dev",
+          "t": "v",
+          "en": "a working device",
+          "el": "μια συσκευή που λειτουργεί"
+        },
+        {
+          "id": "col",
+          "t": "b",
+          "en": "collection point",
+          "el": "σημείο συλλογής"
+        },
+        {
+          "id": "dis",
+          "t": "b",
+          "en": "repair & dismantling",
+          "el": "επισκευή & αποσυναρμολόγηση"
+        },
+        {
+          "id": "rec",
+          "t": "b",
+          "en": "recycling & smelting",
+          "el": "ανακύκλωση & τήξη"
+        },
+        {
+          "id": "work",
+          "t": "l",
+          "en": "informal workers",
+          "el": "άτυποι εργαζόμενοι"
+        },
+        {
+          "id": "env",
+          "t": "l",
+          "en": "soil & water near sites",
+          "el": "έδαφος & νερό γύρω από τους χώρους"
+        },
+        {
+          "id": "u1",
+          "t": "u",
+          "en": "undocumented flows",
+          "el": "μη καταγεγραμμένες ροές"
+        }
+      ],
+      "flows": [
+        [
+          "dev",
+          "col",
+          {
+            "en": "discarded",
+            "el": "απόρριψη"
+          }
+        ],
+        [
+          "col",
+          "dis",
+          {
+            "en": "transport",
+            "el": "μεταφορά"
+          }
+        ],
+        [
+          "dis",
+          "rec",
+          {
+            "en": "parts",
+            "el": "εξαρτήματα"
+          }
+        ],
+        [
+          "dis",
+          "env",
+          {
+            "en": "residues",
+            "el": "υπολείμματα"
+          }
+        ],
+        [
+          "dev",
+          "u1",
+          {
+            "en": "not documented",
+            "el": "χωρίς καταγραφή"
+          }
+        ],
+        [
+          "work",
+          "dis",
+          {
+            "en": "labour",
+            "el": "εργασία"
+          }
+        ]
+      ],
+      "concepts": [
+        "slow_violence",
+        "sacrifice_zone",
+        "capitalocene",
+        "geology_of_media"
+      ],
+      "facts": [
+        "F15"
+      ],
+      "doc": [
+        "NA §3.1, p. 3",
+        "NA §3.5 (supporting examples), p. 5",
+        "NA §5.5 Case A, p. 13"
+      ]
+    },
+    {
+      "id": "critical_minerals",
+      "code": "L11",
+      "requires": [
+        "minerals",
+        "devices"
+      ],
+      "status": "interpretation",
+      "grammar": "chain",
+      "title": {
+        "en": "EXTRACTION CHAIN",
+        "el": "ΑΛΥΣΙΔΑ ΕΞΟΡΥΞΗΣ"
+      },
+      "sub": {
+        "en": "Minerals behind digital devices",
+        "el": "Τα ορυκτά πίσω από τις ψηφιακές συσκευές"
+      },
+      "copy": {
+        "en": "Digital devices rely on mined minerals and long manufacturing chains. A product drawing rarely shows the territories its materials come from.",
+        "el": "Οι ψηφιακές συσκευές στηρίζονται σε ορυκτά από ορυχεία και σε μακριές αλυσίδες παραγωγής. Ένα σχέδιο προϊόντος σπάνια δείχνει τα εδάφη από όπου προέρχονται τα υλικά του."
+      },
+      "visible": {
+        "en": "A product diagram shows a finished phone or computer.",
+        "el": "Ένα διάγραμμα προϊόντος δείχνει ένα έτοιμο κινητό ή υπολογιστή."
+      },
+      "omitted": {
+        "en": "Mines, refineries, factories, shipping, labour and environmental costs.",
+        "el": "Ορυχεία, διυλιστήρια, εργοστάσια, μεταφορές, εργασία και περιβαλλοντικό κόστος."
+      },
+      "reason": {
+        "en": "The finished product presents materials as components, without their geographic histories.",
+        "el": "Το τελικό προϊόν παρουσιάζει τα υλικά ως εξαρτήματα, χωρίς τις γεωγραφικές τους ιστορίες."
+      },
+      "mechanisms": [
+        "distance",
+        "complexity",
+        "image"
+      ],
+      "evidence": {
+        "en": "Supply-chain disclosures; trade statistics; mine and refinery locations; independent audits and reporting; community testimony, with consent.",
+        "el": "Δημοσιοποιήσεις εφοδιαστικών αλυσίδων· στατιστικά εμπορίου· θέσεις ορυχείων και διυλιστηρίων· ανεξάρτητοι έλεγχοι και ρεπορτάζ· μαρτυρίες κοινοτήτων, με συναίνεση."
+      },
+      "views": {
+        "human": {
+          "en": "A phone in a pocket connects a household to mines and refineries on other continents.",
+          "el": "Ένα κινητό στην τσέπη συνδέει ένα νοικοκυριό με ορυχεία και διυλιστήρια σε άλλες ηπείρους."
+        },
+        "nonhuman": {
+          "en": "Rivers and soils around mines carry tailings; the mountain itself is the material being moved.",
+          "el": "Ποτάμια και εδάφη γύρω από τα ορυχεία μεταφέρουν απόβλητα εξόρυξης· το ίδιο το βουνό είναι το υλικό που μετακινείται."
+        },
+        "systems": {
+          "en": "Refining is concentrated in a few countries, so a long chain passes through narrow points.",
+          "el": "Η διύλιση είναι συγκεντρωμένη σε λίγες χώρες, οπότε μια μακριά αλυσίδα περνά από στενά σημεία."
+        }
+      },
+      "lens": {
+        "built": {
+          "en": "MINE / REFINERY / FACTORY",
+          "el": "ΟΡΥΧΕΙΟ / ΔΙΥΛΙΣΤΗΡΙΟ / ΕΡΓΟΣΤΑΣΙΟ"
+        },
+        "life": {
+          "en": "WORKERS / AFFECTED ENVIRONMENTS",
+          "el": "ΕΡΓΑΖΟΜΕΝΟΙ / ΕΠΗΡΕΑΖΟΜΕΝΑ ΠΕΡΙΒΑΛΛΟΝΤΑ"
+        },
+        "flows": {
+          "en": "ORE / METALS / GOODS",
+          "el": "ΜΕΤΑΛΛΕΥΜΑ / ΜΕΤΑΛΛΑ / ΑΓΑΘΑ"
+        },
+        "unknown": {
+          "en": "UNTRACED STEPS",
+          "el": "ΜΗ ΙΧΝΗΛΑΤΗΜΕΝΑ ΒΗΜΑΤΑ"
+        }
+      },
+      "nodes": [
+        {
+          "id": "dev",
+          "t": "v",
+          "en": "finished device",
+          "el": "έτοιμη συσκευή"
+        },
+        {
+          "id": "mine",
+          "t": "b",
+          "en": "mine",
+          "el": "ορυχείο"
+        },
+        {
+          "id": "ref",
+          "t": "b",
+          "en": "refinery",
+          "el": "διυλιστήριο"
+        },
+        {
+          "id": "fac",
+          "t": "b",
+          "en": "factory",
+          "el": "εργοστάσιο"
+        },
+        {
+          "id": "ship",
+          "t": "b",
+          "en": "shipping",
+          "el": "ναυτιλία"
+        },
+        {
+          "id": "comm",
+          "t": "l",
+          "en": "miners & communities",
+          "el": "μεταλλωρύχοι & κοινότητες"
+        },
+        {
+          "id": "env",
+          "t": "l",
+          "en": "rivers & soils near mines",
+          "el": "ποτάμια & εδάφη γύρω από ορυχεία"
+        },
+        {
+          "id": "u1",
+          "t": "u",
+          "en": "untraced steps",
+          "el": "μη ιχνηλατημένα βήματα"
+        }
+      ],
+      "flows": [
+        [
+          "mine",
+          "ref",
+          {
+            "en": "ore",
+            "el": "μετάλλευμα"
+          }
+        ],
+        [
+          "ref",
+          "fac",
+          {
+            "en": "metals",
+            "el": "μέταλλα"
+          }
+        ],
+        [
+          "fac",
+          "ship",
+          {
+            "en": "components",
+            "el": "εξαρτήματα"
+          }
+        ],
+        [
+          "ship",
+          "dev",
+          {
+            "en": "product",
+            "el": "προϊόν"
+          }
+        ],
+        [
+          "mine",
+          "env",
+          {
+            "en": "tailings",
+            "el": "απόβλητα"
+          }
+        ],
+        [
+          "comm",
+          "mine",
+          {
+            "en": "labour",
+            "el": "εργασία"
+          }
+        ]
+      ],
+      "concepts": [
+        "geology_of_media",
+        "capitalocene",
+        "geosocial",
+        "operational_landscapes",
+        "sacrifice_zone"
+      ],
+      "facts": [
+        "F16"
+      ],
+      "doc": [
+        "NA §4.4, pp. 8–9",
+        "NA §5.5 Case A, p. 13",
+        "GG §4, p. 4"
+      ]
+    },
+    {
+      "id": "infrastructural_dwelling",
+      "code": "L12",
+      "requires": [
+        "dwelling",
+        "automation"
+      ],
+      "status": "theoretical",
+      "grammar": "grid",
+      "title": {
+        "en": "LIVING WITH SYSTEMS",
+        "el": "ΚΑΤΟΙΚΩΝΤΑΣ ΜΕ ΣΥΣΤΗΜΑΤΑ"
+      },
+      "sub": {
+        "en": "Dwelling held up by infrastructure",
+        "el": "Κατοίκηση που στηρίζεται σε υποδομές"
+      },
+      "copy": {
+        "en": "Daily life depends on systems that may be run remotely or be inaccessible. Dwelling includes the systems that keep living conditions going, not only the space inside a home.",
+        "el": "Η καθημερινή ζωή εξαρτάται από συστήματα που μπορεί να ελέγχονται εξ αποστάσεως ή να είναι απρόσιτα. Η κατοίκηση περιλαμβάνει τα συστήματα που διατηρούν τις συνθήκες ζωής, όχι μόνο τον χώρο μέσα σε ένα σπίτι."
+      },
+      "visible": {
+        "en": "A housing map shows homes and street access.",
+        "el": "Ένας χάρτης κατοικίας δείχνει σπίτια και πρόσβαση από τον δρόμο."
+      },
+      "omitted": {
+        "en": "The remote systems that supply electricity, water and data, and remove waste.",
+        "el": "Τα απομακρυσμένα συστήματα που παρέχουν ρεύμα, νερό και δεδομένα, και απομακρύνουν τα απόβλητα."
+      },
+      "reason": {
+        "en": "Property lines and housing statistics stop at the front door.",
+        "el": "Τα όρια ιδιοκτησίας και οι στατιστικές κατοικίας σταματούν στην εξώπορτα."
+      },
+      "mechanisms": [
+        "interface",
+        "distance",
+        "selection"
+      ],
+      "evidence": {
+        "en": "Utility network maps; service area and supply data; maintenance records; outage histories (breakdowns reveal dependencies).",
+        "el": "Χάρτες δικτύων κοινής ωφέλειας· στοιχεία περιοχών εξυπηρέτησης και παροχής· αρχεία συντήρησης· ιστορικά διακοπών (οι βλάβες αποκαλύπτουν εξαρτήσεις)."
+      },
+      "views": {
+        "human": {
+          "en": "A tap, a switch, a wifi signal: each one is the end of a network that starts far from the home.",
+          "el": "Μια βρύση, ένας διακόπτης, ένα σήμα wifi: το καθένα είναι το τέλος ενός δικτύου που ξεκινά μακριά από το σπίτι."
+        },
+        "nonhuman": {
+          "en": "Rivers are dammed for water, valleys crossed by lines; the home is also inhabited by the creatures of these systems.",
+          "el": "Ποτάμια φράζονται για νερό, κοιλάδες διασχίζονται από γραμμές· το σπίτι κατοικείται και από τα πλάσματα αυτών των συστημάτων."
+        },
+        "systems": {
+          "en": "The home is a node: water, power and data flow in, waste and heat flow out.",
+          "el": "Το σπίτι είναι ένας κόμβος: νερό, ρεύμα και δεδομένα ρέουν μέσα, απόβλητα και θερμότητα ρέουν έξω."
+        }
+      },
+      "lens": {
+        "built": {
+          "en": "NETWORKS & PLANTS",
+          "el": "ΔΙΚΤΥΑ & ΜΟΝΑΔΕΣ"
+        },
+        "life": {
+          "en": "RIVERS / PEOPLE WHO MAINTAIN",
+          "el": "ΠΟΤΑΜΙΑ / ΑΝΘΡΩΠΟΙ ΣΥΝΤΗΡΗΣΗΣ"
+        },
+        "flows": {
+          "en": "WATER / POWER / DATA / WASTE",
+          "el": "ΝΕΡΟ / ΡΕΥΜΑ / ΔΕΔΟΜΕΝΑ / ΑΠΟΒΛΗΤΑ"
+        },
+        "unknown": {
+          "en": "REMOTE EFFECTS OFF THE MAP",
+          "el": "ΑΠΟΜΑΚΡΥΣΜΕΝΕΣ ΕΠΙΠΤΩΣΕΙΣ"
+        }
+      },
+      "nodes": [
+        {
+          "id": "apt",
+          "t": "v",
+          "en": "a flat on a housing map",
+          "el": "ένα διαμέρισμα σε χάρτη κατοικίας"
+        },
+        {
+          "id": "wn",
+          "t": "b",
+          "en": "water network",
+          "el": "δίκτυο νερού"
+        },
+        {
+          "id": "grid",
+          "t": "b",
+          "en": "power grid",
+          "el": "ηλεκτρικό δίκτυο"
+        },
+        {
+          "id": "net",
+          "t": "b",
+          "en": "data network",
+          "el": "δίκτυο δεδομένων"
+        },
+        {
+          "id": "sew",
+          "t": "b",
+          "en": "waste & sewage",
+          "el": "απόβλητα & λύματα"
+        },
+        {
+          "id": "riv",
+          "t": "l",
+          "en": "rivers & reservoirs",
+          "el": "ποτάμια & ταμιευτήρες"
+        },
+        {
+          "id": "work",
+          "t": "l",
+          "en": "people who maintain systems",
+          "el": "άνθρωποι που συντηρούν τα συστήματα"
+        },
+        {
+          "id": "u1",
+          "t": "u",
+          "en": "effects far away",
+          "el": "επιπτώσεις μακριά"
+        }
+      ],
+      "flows": [
+        [
+          "riv",
+          "wn",
+          {
+            "en": "water",
+            "el": "νερό"
+          }
+        ],
+        [
+          "wn",
+          "apt",
+          {
+            "en": "water",
+            "el": "νερό"
+          }
+        ],
+        [
+          "grid",
+          "apt",
+          {
+            "en": "power",
+            "el": "ρεύμα"
+          }
+        ],
+        [
+          "net",
+          "apt",
+          {
+            "en": "data",
+            "el": "δεδομένα"
+          }
+        ],
+        [
+          "apt",
+          "sew",
+          {
+            "en": "waste",
+            "el": "απόβλητα"
+          }
+        ],
+        [
+          "work",
+          "grid",
+          {
+            "en": "repair",
+            "el": "επισκευή"
+          }
+        ]
+      ],
+      "concepts": [
+        "building_dwelling_thinking",
+        "infrastructure_invisibility",
+        "operational_landscapes",
+        "posthuman",
+        "walden"
+      ],
+      "facts": [
+        "F18"
+      ],
+      "doc": [
+        "PG §1.2, pp. 3–4",
+        "PG §2.3.10, pp. 29–30",
+        "PG §3.2.7, p. 41",
+        "NA §3.1, p. 3"
+      ]
+    },
+    {
+      "id": "carbon_tomb",
+      "code": "L13",
+      "requires": [
+        "atmosphere",
+        "storage"
+      ],
+      "status": "addition",
+      "grammar": "capture",
+      "threshold": true,
+      "title": {
+        "en": "CARBON STORAGE AS A QUESTION",
+        "el": "Η ΑΠΟΘΗΚΕΥΣΗ ΑΝΘΡΑΚΑ ΩΣ ΕΡΩΤΗΜΑ"
+      },
+      "sub": {
+        "en": "From industrial CO₂ to geological formations · interpretive scenario",
+        "el": "Από το βιομηχανικό CO₂ στους γεωλογικούς σχηματισμούς · ερμηνευτικό σενάριο"
+      },
+      "copy": {
+        "en": "Some carbon capture and storage configurations collect, compress, transport and inject CO₂ into suitable geological formations. The map asks what can be evidenced at each stage, what remains model-dependent and who carries responsibility. It establishes no environmental verdict.",
+        "el": "Ορισμένες διατάξεις CCS συλλέγουν, συμπιέζουν, μεταφέρουν και εγχέουν CO₂ σε κατάλληλους γεωλογικούς σχηματισμούς. Ο χάρτης ρωτά τι τεκμηριώνεται σε κάθε στάδιο, τι εξαρτάται από μοντέλα και ποιος αναλαμβάνει ευθύνη. Δεν προεξοφλεί περιβαλλοντικό συμπέρασμα."
+      },
+      "visible": {
+        "en": "A photo shows a clean capture plant in an empty landscape.",
+        "el": "Μια φωτογραφία δείχνει μια καθαρή μονάδα δέσμευσης σε ένα άδειο τοπίο."
+      },
+      "omitted": {
+        "en": "The energy the chain uses, the pipelines, the storage below, the communities nearby, and what the carbon is used for.",
+        "el": "Την ενέργεια που καταναλώνει η αλυσίδα, τους αγωγούς, την αποθήκευση από κάτω, τις κοντινές κοινότητες, και σε τι χρησιμοποιείται ο άνθρακας."
+      },
+      "reason": {
+        "en": "A simplified technical image can hide upstream energy requirements, siting decisions and the difference between modelled movement and observed evidence. Whether this matters depends on the purpose of the map.",
+        "el": "Μια απλουστευμένη τεχνική εικόνα μπορεί να αποκρύπτει ενεργειακές απαιτήσεις, χωροθετικές επιλογές και τη διάκριση μοντέλου και παρατήρησης. Το αν αυτό είναι κρίσιμο εξαρτάται από τον σκοπό του χάρτη."
+      },
+      "mechanisms": [
+        "image",
+        "depth",
+        "complexity",
+        "scale"
+      ],
+      "evidence": {
+        "en": "Measured capture and injection volumes; energy use of each step; what the CO₂ was used for; monitoring and permit records; independent audits.",
+        "el": "Μετρημένες ποσότητες δέσμευσης και έγχυσης· ενέργεια κάθε βήματος· σε τι χρησιμοποιήθηκε το CO₂· στοιχεία παρακολούθησης και αδειών· ανεξάρτητοι έλεγχοι."
+      },
+      "views": {
+        "human": {
+          "en": "Questions of siting, labour, consent, monitoring and liability belong alongside the engineering chain; outcomes depend on context.",
+          "el": "Ζητήματα χωροθέτησης, εργασίας, συναίνεσης, παρακολούθησης και ευθύνης συνοδεύουν την τεχνική αλυσίδα."
+        },
+        "nonhuman": {
+          "en": "Geological processes constrain possible storage; the conditions for organisms and water above or nearby require their own evidence.",
+          "el": "Γεωλογικές διεργασίες περιορίζουν την αποθήκευση· οι συνθήκες για οργανισμούς και νερό χρειάζονται ξεχωριστή τεκμηρίωση."
+        },
+        "systems": {
+          "en": "Capture, compression, transport, injection and monitoring require an explicit system boundary and comparable measurements to assess outcomes.",
+          "el": "Δέσμευση, συμπίεση, μεταφορά, έγχυση και παρακολούθηση χρειάζονται σαφή όρια συστήματος και συγκρίσιμες μετρήσεις."
+        }
+      },
+      "lens": {
+        "built": {
+          "en": "CAPTURE / COMPRESSION / PIPELINE / WELL",
+          "el": "ΔΕΣΜΕΥΣΗ / ΣΥΜΠΙΕΣΗ / ΑΓΩΓΟΣ / ΓΕΩΤΡΗΣΗ"
+        },
+        "life": {
+          "en": "COMMUNITIES ALONG THE CHAIN",
+          "el": "ΚΟΙΝΟΤΗΤΕΣ ΚΑΤΑ ΜΗΚΟΣ"
+        },
+        "flows": {
+          "en": "CO₂ / ENERGY / OIL",
+          "el": "CO₂ / ΕΝΕΡΓΕΙΑ / ΠΕΤΡΕΛΑΙΟ"
+        },
+        "unknown": {
+          "en": "NET BALANCE · PERMANENCE",
+          "el": "ΚΑΘΑΡΟ ΙΣΟΖΥΓΙΟ · ΜΟΝΙΜΟΤΗΤΑ"
+        }
+      },
+      "nodes": [
+        {
+          "id": "img",
+          "t": "v",
+          "en": "photo of a clean plant",
+          "el": "φωτογραφία καθαρής μονάδας"
+        },
+        {
+          "id": "cap",
+          "t": "b",
+          "en": "capture unit",
+          "el": "μονάδα δέσμευσης"
+        },
+        {
+          "id": "comp",
+          "t": "b",
+          "en": "compressor",
+          "el": "συμπιεστής"
+        },
+        {
+          "id": "pipe",
+          "t": "b",
+          "en": "pipeline / ship",
+          "el": "αγωγός / πλοίο"
+        },
+        {
+          "id": "well",
+          "t": "b",
+          "en": "injection well",
+          "el": "γεώτρηση έγχυσης"
+        },
+        {
+          "id": "eor",
+          "t": "b",
+          "en": "oil field (in some projects)",
+          "el": "κοίτασμα πετρελαίου (σε ορισμένα έργα)"
+        },
+        {
+          "id": "comm",
+          "t": "l",
+          "en": "communities near plant & route",
+          "el": "κοινότητες κοντά σε μονάδα & όδευση"
+        },
+        {
+          "id": "u1",
+          "t": "u",
+          "en": "net balance of the full chain",
+          "el": "καθαρό ισοζύγιο όλης της αλυσίδας"
+        },
+        {
+          "id": "u2",
+          "t": "u",
+          "en": "permanence over centuries",
+          "el": "μονιμότητα σε αιώνες"
+        }
+      ],
+      "flows": [
+        [
+          "cap",
+          "comp",
+          {
+            "en": "CO₂",
+            "el": "CO₂"
+          }
+        ],
+        [
+          "comp",
+          "pipe",
+          {
+            "en": "dense CO₂",
+            "el": "πυκνό CO₂"
+          }
+        ],
+        [
+          "pipe",
+          "well",
+          {
+            "en": "CO₂",
+            "el": "CO₂"
+          }
+        ],
+        [
+          "pipe",
+          "eor",
+          {
+            "en": "CO₂ for oil recovery",
+            "el": "CO₂ για άντληση πετρελαίου"
+          }
+        ],
+        [
+          "comp",
+          "u1",
+          {
+            "en": "energy use",
+            "el": "κατανάλωση ενέργειας"
+          }
+        ],
+        [
+          "well",
+          "u2",
+          {
+            "en": "storage",
+            "el": "αποθήκευση"
+          }
+        ]
+      ],
+      "concepts": [
+        "spectacle",
+        "hyperobject",
+        "capitalocene",
+        "volume"
+      ],
+      "facts": [
+        "F14",
+        "F21"
+      ],
+      "doc": [
+        "NA §5.5 Case B, p. 13 (\"collected, compressed, transported, injected, and stored underground\")",
+        "NA §5.3, p. 12",
+        "NA App. A, p. 23"
+      ]
+    },
+    {
+      "id": "machine_vision",
+      "code": "L14",
+      "requires": [
+        "classification",
+        "automation"
+      ],
+      "status": "addition",
+      "grammar": "scan",
+      "title": {
+        "en": "THE MAP THAT READS US",
+        "el": "Ο ΧΑΡΤΗΣ ΠΟΥ ΜΑΣ ΔΙΑΒΑΖΕΙ"
+      },
+      "sub": {
+        "en": "Machine vision and automated classification",
+        "el": "Μηχανική όραση και αυτόματη ταξινόμηση"
+      },
+      "copy": {
+        "en": "Sensors, satellites and models now classify places, people and animals. The images are not only looked at; they look back and sort.",
+        "el": "Αισθητήρες, δορυφόροι και μοντέλα ταξινομούν πλέον τόπους, ανθρώπους και ζώα. Οι εικόνες δεν κοιτάζονται μόνο· κοιτάζουν πίσω και ταξινομούν."
+      },
+      "visible": {
+        "en": "A photo or satellite image looks like a neutral picture.",
+        "el": "Μια φωτογραφία ή δορυφορική εικόνα μοιάζει με ουδέτερη εικόνα."
+      },
+      "omitted": {
+        "en": "The model that labels it, its training data, its error rates, the computing behind it, and the categories it lacks.",
+        "el": "Το μοντέλο που την επισημαίνει, τα δεδομένα εκπαίδευσής του, τα ποσοστά λάθους, τον υπολογισμό πίσω του, και τις κατηγορίες που του λείπουν."
+      },
+      "reason": {
+        "en": "The classification happens inside software; what reaches the screen is only the label.",
+        "el": "Η ταξινόμηση γίνεται μέσα στο λογισμικό· στην οθόνη φτάνει μόνο η ετικέτα."
+      },
+      "mechanisms": [
+        "interface",
+        "complexity",
+        "access"
+      ],
+      "evidence": {
+        "en": "Model documentation and training-data descriptions; published error rates by group; procurement records; independent audits.",
+        "el": "Τεκμηρίωση μοντέλων και περιγραφές δεδομένων εκπαίδευσης· δημοσιευμένα ποσοστά λάθους ανά ομάδα· στοιχεία προμηθειών· ανεξάρτητοι έλεγχοι."
+      },
+      "views": {
+        "human": {
+          "en": "Cameras in a street, a phone's photo library: we are sorted into categories we never see.",
+          "el": "Κάμερες στον δρόμο, η βιβλιοθήκη φωτογραφιών του κινητού: ταξινομούμαστε σε κατηγορίες που δεν βλέπουμε ποτέ."
+        },
+        "nonhuman": {
+          "en": "Animals are counted by camera traps and satellites; to the model, a forest is pixels and classes.",
+          "el": "Τα ζώα μετρώνται από κάμερες-παγίδες και δορυφόρους· για το μοντέλο, ένα δάσος είναι εικονοστοιχεία και κλάσεις."
+        },
+        "systems": {
+          "en": "Sensors feed models; models feed decisions; decisions change what the sensors will see next.",
+          "el": "Οι αισθητήρες τροφοδοτούν μοντέλα· τα μοντέλα τροφοδοτούν αποφάσεις· οι αποφάσεις αλλάζουν τι θα δουν στη συνέχεια οι αισθητήρες."
+        }
+      },
+      "lens": {
+        "built": {
+          "en": "SENSORS / MODELS / COMPUTE",
+          "el": "ΑΙΣΘΗΤΗΡΕΣ / ΜΟΝΤΕΛΑ / ΥΠΟΛΟΓΙΣΜΟΣ"
+        },
+        "life": {
+          "en": "PEOPLE & ANIMALS AS LABELS",
+          "el": "ΑΝΘΡΩΠΟΙ & ΖΩΑ ΩΣ ΕΤΙΚΕΤΕΣ"
+        },
+        "flows": {
+          "en": "PIXELS → LABELS → DECISIONS",
+          "el": "ΕΙΚΟΝΟΣΤΟΙΧΕΙΑ → ΕΤΙΚΕΤΕΣ → ΑΠΟΦΑΣΕΙΣ"
+        },
+        "unknown": {
+          "en": "TRAINING DATA · ERRORS",
+          "el": "ΔΕΔΟΜΕΝΑ ΕΚΠΑΙΔΕΥΣΗΣ · ΛΑΘΗ"
+        }
+      },
+      "nodes": [
+        {
+          "id": "img",
+          "t": "v",
+          "en": "a photo or satellite image",
+          "el": "μια φωτογραφία ή δορυφορική εικόνα"
+        },
+        {
+          "id": "sens",
+          "t": "b",
+          "en": "sensors & satellites",
+          "el": "αισθητήρες & δορυφόροι"
+        },
+        {
+          "id": "model",
+          "t": "b",
+          "en": "classifier model",
+          "el": "μοντέλο ταξινόμησης"
+        },
+        {
+          "id": "dc",
+          "t": "b",
+          "en": "data centre",
+          "el": "κέντρο δεδομένων"
+        },
+        {
+          "id": "obj",
+          "t": "l",
+          "en": "people & animals as labels",
+          "el": "άνθρωποι & ζώα ως ετικέτες"
+        },
+        {
+          "id": "u1",
+          "t": "u",
+          "en": "training data & error rates",
+          "el": "δεδομένα εκπαίδευσης & λάθη"
+        },
+        {
+          "id": "u2",
+          "t": "u",
+          "en": "categories the model lacks",
+          "el": "κατηγορίες που λείπουν από το μοντέλο"
+        }
+      ],
+      "flows": [
+        [
+          "sens",
+          "model",
+          {
+            "en": "pixels",
+            "el": "εικονοστοιχεία"
+          }
+        ],
+        [
+          "model",
+          "obj",
+          {
+            "en": "labels",
+            "el": "ετικέτες"
+          }
+        ],
+        [
+          "model",
+          "dc",
+          {
+            "en": "compute",
+            "el": "υπολογισμός"
+          }
+        ],
+        [
+          "obj",
+          "sens",
+          {
+            "en": "observed",
+            "el": "παρατηρείται"
+          }
+        ],
+        [
+          "u1",
+          "model",
+          {
+            "en": "trains",
+            "el": "εκπαιδεύει"
+          }
+        ]
+      ],
+      "concepts": [
+        "classification",
+        "machine_landscapes",
+        "situated_knowledges",
+        "threshold_detectability",
+        "post_anthropocene"
+      ],
+      "facts": [],
+      "doc": [
+        "NA §4.4, p. 9 (Hayles: how machines see)",
+        "PG §2.3.11, pp. 30–32"
+      ]
+    }
+  ]
+}

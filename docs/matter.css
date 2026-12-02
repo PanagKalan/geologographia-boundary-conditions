@@ -1,0 +1,36 @@
+/* Matter and closure. The pore view's molecule symbols, the closure
+   sequence, the scale comparison and the epilogue. Layout only. */
+.pore-feature-tools .molecule-icon{flex:none;display:block}
+.pore-legend i{border-radius:2px}
+.pore-legend span:first-child i{clip-path:polygon(30% 0,85% 8%,100% 55%,70% 100%,20% 92%,0 45%);border-radius:0;background:#b9b49f}
+.pore-legend .water-key{background:#3f97a8!important;border-radius:50%}
+.pore-legend .co2-key{background:#f0d39c!important;border-radius:50%}
+/* The climate plate: how much is stored, on one day of world emissions. */
+.evaluation .climate-scale{margin:16px 0 6px;padding:14px 0 0;border-top:1px solid #edf0dc1f;max-width:72ch}
+.evaluation .climate-scale h4{margin:0 0 8px;font:500 12px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#aab4a7}
+.evaluation .climate-scale .scale-dial{display:block;max-width:100%;height:auto;margin:2px 0 8px}
+.evaluation .climate-scale p{margin:0 0 6px;font:14.5px/1.55 var(--sans);color:#d9ddd2}
+.evaluation .climate-scale small{display:block;font:12px/1.5 var(--sans);color:#8f9b8f}
+.evaluation .climate-scale a{color:inherit;text-underline-offset:3px}
+/* The four moments of the closure. */
+.closure-stages{display:flex;flex-wrap:wrap;gap:4px 14px}
+.closure-stages button span{font:11px/1 var(--mono);opacity:.6;margin-right:5px}
+/* The epilogue: a text plate that closes the visit. */
+.epilogue{display:block;grid-column:1/-1;width:100%;max-width:1240px;margin:0 auto;padding:clamp(24px,5vh,56px) clamp(20px,4vw,40px) 40px;overflow:auto;max-height:100%;box-sizing:border-box}
+.epilogue[hidden]{display:none!important}
+.epilogue .folio{margin:0 0 14px;font:12px/1.4 var(--sans);letter-spacing:.14em;color:#aab4a7}
+.epilogue h2{margin:0 0 18px;font:400 clamp(34px,4.6vw,58px)/1.02 var(--serif);color:var(--paper)}
+.epilogue-lead{margin:0 0 14px;font:17px/1.6 var(--sans);color:#d9ddd2;max-width:62ch}
+.epilogue-drawing{display:block;max-width:100%;height:auto;margin:6px 0 16px}
+.epilogue-kept{display:grid;grid-template-columns:minmax(150px,auto) minmax(0,1fr);gap:8px 22px;margin:0 0 18px;padding:14px 0;border-top:1px solid #edf0dc1f;border-bottom:1px solid #edf0dc1f}
+.epilogue-kept dt{font:12px/1.5 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#8f9b8f}
+.epilogue-kept dd{margin:0;font:15px/1.5 var(--sans);color:#e8eadf}
+.epilogue-close{margin:0 0 18px;font:italic 20px/1.45 var(--serif);color:#dfe3d6;max-width:56ch}
+.epilogue-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin:0 0 22px}
+.epilogue-actions button,.epilogue-actions a{min-height:44px;padding:8px 0;font:15px var(--sans);color:var(--paper);background:none;border:0;border-bottom:1px solid #edf0dc40;text-decoration:none;cursor:pointer}
+.epilogue-actions .primary{padding:10px 18px;border:1px solid #edf0dc8c;border-radius:999px}
+.epilogue-credit{margin:0;font:12px/1.6 var(--sans);color:#8f9b8f;max-width:72ch}
+@media(max-width:999px){.epilogue{padding:18px 20px 30px}.epilogue-kept{grid-template-columns:minmax(0,1fr)}.epilogue-lead{font-size:16px}}
+.epilogue-reading{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);column-gap:clamp(32px,5vw,80px);align-items:start}
+.epilogue-right{padding-top:clamp(0px,3vh,34px)}
+@media(max-width:999px){.epilogue-reading{grid-template-columns:minmax(0,1fr)}.epilogue-right{padding-top:0}}

@@ -1,0 +1,21 @@
+/* A continuous reading gesture, in reach beside the image on a desktop and
+   below the image on a phone. The scale stops do not open another window. */
+.stage[data-route=passage] #passage-instrument>label{display:flex!important;justify-content:space-between;gap:12px;font:14px/1.5 var(--sans);color:#d5dece;margin:4px 0 0}
+.stage[data-route=passage] #passage-instrument .passage-track{display:grid!important;grid-template-columns:38px minmax(0,1fr) 38px;align-items:center;gap:8px;margin:2px 0}
+.stage[data-route=passage] #passage-instrument .passage-track button{min-width:38px;min-height:44px;padding:0;font:24px/1 var(--sans)}
+.stage[data-route=passage] #passage-instrument .passage-track input{display:block;width:100%;min-height:44px;margin:0;accent-color:#e3c58d;cursor:ew-resize}
+.stage[data-route=passage] .descent-stops{margin-bottom:6px}
+.stage[data-route=passage] #descent-value{font-variant-numeric:tabular-nums;color:#e8d4ae}
+@media(min-width:1000px) and (max-height:760px){
+ .stage[data-route=passage] .descent-stops{display:none}
+ .stage[data-route=passage] #passage-instrument>label{font-size:13px}
+ .stage[data-spatial=true][data-route=passage] #pore-open{margin:4px 0;padding:7px 0;min-height:46px}
+ .stage[data-spatial=true][data-route=passage] #pore-open small{display:none}
+ .stage[data-spatial=true][data-route=passage] #pore-open .pore-entry-copy strong{font:23px/1.08 var(--serif)}
+}
+@media(max-width:999px){
+ .stage[data-route=passage] .control-button[data-hint]::after{display:none}
+ .stage[data-route=passage] #passage-instrument{width:100%;margin:0;padding:0;background:none;order:1}
+ .stage[data-route=passage] #passage-instrument>label{font-size:15px}
+ .stage[data-route=passage] #passage-instrument .passage-track{grid-template-columns:44px minmax(0,1fr) 44px}
+}

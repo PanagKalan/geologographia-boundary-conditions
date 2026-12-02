@@ -1,0 +1,1 @@
+export const artworkAccounts=account=>account==='computed'?[['computed','COMPUTED']]:account==='learned'?[['learned','ML']]:account==='reference'?[['reference','SIMPLER ESTIMATE']]:account==='error'?[['error','ML − COMPUTED']]:[['computed','COMPUTED'],['learned','ML'],['reference','SIMPLER']];

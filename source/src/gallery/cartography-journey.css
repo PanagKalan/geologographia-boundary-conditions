@@ -1,0 +1,41 @@
+.map-step-number{font:10px/1 var(--mono);opacity:.55;margin-right:4px}
+.map-sections button[data-kept=true] .map-step-number{opacity:1;color:#506b44}
+.map-sections button[data-kept=true] .map-step-number:after{content:" ·"}
+.map-draft-actions{display:flex;align-items:center;gap:14px;margin-right:auto;min-width:0}
+#map-draft-status{font:11px/1.5 var(--sans);color:#5b6853;max-width:250px}
+#map-continue{background:#28392e;color:#eeeadd;min-height:38px;padding:7px 18px;font:14px/1.5 var(--sans)}
+#map-back-edit{border-bottom:1px solid #38493366;font:13px/1.5 var(--sans);min-height:36px}
+.cartography-dialog:not([data-final=true]) .map-downloads>#map-png,.cartography-dialog:not([data-final=true]) .map-downloads>#map-svg,.cartography-dialog:not([data-final=true]) .map-downloads>#map-record{display:none}
+@media(min-width:1000px){
+ .cartography-dialog .map-step-icon{display:none}
+ .cartography-dialog .map-sections{gap:28px}
+ .cartography-dialog .map-sections button{gap:5px}
+ .cartography-dialog .map-sidebar{border:0;padding-left:12px}
+ .cartography-dialog .map-final-preview{border:0}
+ .cartography-dialog:not([data-final=true]) .map-downloads>#map-png,.cartography-dialog:not([data-final=true]) .map-downloads>#map-svg,.cartography-dialog:not([data-final=true]) .map-downloads>#map-record{display:none}
+ dialog.cartography-dialog[open][data-final=true]{padding:0;gap:0;grid-template-rows:46px 42px minmax(0,1fr) 42px;background:#eeeadd}
+ dialog.cartography-dialog[open][data-final=true]>.map-header{padding:6px 22px 0;border:0}
+ dialog.cartography-dialog[open][data-final=true]>.map-header h2{font-size:25px}
+ dialog.cartography-dialog[open][data-final=true] .map-header button{min-height:34px;padding:3px 10px;border:0;font-size:12px}
+ dialog.cartography-dialog[open][data-final=true]>.map-navigation{padding-inline:22px;border:0}
+ dialog.cartography-dialog[open][data-final=true] .map-sections button{font-size:12px;min-height:34px}
+ dialog.cartography-dialog[open][data-final=true] .map-composition-choice{display:none}
+ dialog.cartography-dialog[open][data-final=true]>.map-workspace{display:block;position:relative;overflow:hidden;width:100%;height:100%}
+ dialog.cartography-dialog[open][data-final=true] .map-sidebar{display:none}
+ dialog.cartography-dialog[open][data-final=true] .map-sheet{display:block;position:absolute;inset:0;background:none;overflow:hidden}
+ dialog.cartography-dialog[open][data-final=true] .map-region-title,dialog.cartography-dialog[open][data-final=true] .map-view-hint,dialog.cartography-dialog[open][data-final=true] .map-view-tools{display:none}
+ dialog.cartography-dialog[open][data-final=true] .map-preview{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:hidden;background:none;border:0}
+ dialog.cartography-dialog[open][data-final=true] #map-reading-canvas{position:absolute;inset:0;width:100%;height:100%;border:0;box-shadow:none;transform:none}
+ dialog.cartography-dialog[open][data-final=true]>.map-downloads{padding:0 22px;border:0;gap:14px}
+ dialog.cartography-dialog[open][data-final=true] .map-downloads>#map-png,dialog.cartography-dialog[open][data-final=true] .map-downloads>#map-svg{min-height:30px;padding:4px 12px;font-size:12px}
+ dialog.cartography-dialog[open][data-final=true] .map-downloads>#map-record{min-height:30px;font-size:11px}
+ dialog.cartography-dialog[open][data-final=true] #map-draft-status{max-width:none;font-size:10px}
+ dialog.cartography-dialog[open][data-final=true] #map-back-edit{font-size:12px;min-height:30px}
+}
+@media(max-width:999px){
+ .map-step-number{display:none}
+ .map-draft-actions{flex-basis:100%;display:flex;justify-content:space-between;margin:0}
+ #map-draft-status{font-size:10px;max-width:45%}
+ #map-continue{font-size:13px;min-height:44px;padding:7px 12px}
+ #map-back-edit{min-height:44px}
+}

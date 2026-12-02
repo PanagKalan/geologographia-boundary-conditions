@@ -1,0 +1,244 @@
+<div class="app" id="app">
+  <header class="top">
+    <div class="brand"><span class="wordmark">GEOLOGO—GRAPHIA</span><span class="brand-sub" id="brandSub"></span></div>
+    <nav class="actions" aria-label="Instrument controls">
+      <button class="btn" id="btnLang" type="button"></button>
+      <button class="btn" id="btnSound" type="button" aria-pressed="false"></button>
+      <button class="btn" id="btnMotion" type="button" aria-pressed="false"></button>
+      <button class="btn" id="btnReset" type="button"></button>
+      <button class="btn btn-q" id="btnHelp" type="button" aria-haspopup="dialog">?</button>
+      <button class="btn btn-ink" id="btnExhibit" type="button"></button>
+    </nav>
+  </header>
+  <p class="methodline" id="methodLine"></p>
+  <section class="opening" id="opening" aria-labelledby="openingTitle">
+    <div class="opening-text">
+      <p class="eyebrow" id="openingEyebrow">CARMENTALIA / INTERACTIVE RESEARCH PROLOGUE · 01</p>
+      <h1 id="openingTitle">What does it mean<br>to <em>dwell</em> on Earth?</h1>
+      <p class="opening-sub" id="openingSub">Every dwelling depends on places, materials, organisms and infrastructures beyond what we can see. Make a map. Question its silences.</p>
+      <div class="opening-acts"><button class="journey-main-btn" id="btnBeginJourney" type="button">BEGIN MAPPING <span aria-hidden="true">↘</span></button><button class="opening-small" id="btnSkipStudio" type="button">OPEN THE RESEARCH INSTRUMENT ↗</button></div>
+    </div>
+    <div class="opening-index" aria-hidden="true"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div><div class="orbit-core">G<br>—<br>G</div><span class="opening-index-label">PARTIAL VIEW / NEVER THE WHOLE</span></div>
+  </section>
+  <section class="journey" id="journey" aria-labelledby="journeyTitle">
+    <div class="journey-rail"><span id="journeyK">AN INQUIRY IN FOUR MOVEMENTS</span><div id="journeySteps" class="journey-steps" role="group" aria-label="Explore research actions"></div><span id="journeyCounter">01 / 04</span><button id="btnJourneyReset" type="button" aria-label="Restart mapping" title="Restart mapping">↺</button></div>
+    <div class="journey-layout">
+      <div class="journey-prompt"><span class="journey-label" id="journeyLabel">01 / SITUATED RELATION</span><h2 id="journeyTitle"></h2><p id="journeyIntro"></p></div>
+      <div class="journey-choices" id="journeyChoices" role="group" aria-label="Mapping decisions"></div>
+    </div>
+    <div class="journey-response" id="journeyResponse" aria-live="polite"></div>
+    <div class="journey-nav"><span id="journeyStatus">INTERPRETIVE FIELD · NO MEASURED SITE DATA</span><div class="journey-navbuttons"><button id="btnShowMap" class="view-map" type="button">VIEW THE MAP ↓</button><button id="journeyPrev" type="button">← BACK</button><button id="journeyNext" class="journey-next" type="button">NEXT ACTION →</button></div></div>
+  </section>
+  <section class="stage" id="stage">
+    <canvas id="plate" role="img"></canvas>
+    <div class="ringzone" id="ringzone" tabindex="0" role="slider" aria-orientation="vertical" aria-valuemin="1" aria-valuemax="20"></div>
+    <p class="cue" id="cue" aria-live="polite"></p>
+    <div class="projswitch" role="group" id="projSwitch">
+      <button class="btn" id="projMap" type="button" aria-pressed="true"></button>
+      <button class="btn" id="projConcepts" type="button" aria-pressed="false"></button>
+    </div>
+    <div class="headread" id="headRead">
+      <span class="hk" id="headK"></span>
+      <span class="hv" id="headName"></span>
+      <button class="btn btn-ink" id="headSelect" type="button"></button>
+    </div>
+    <div class="zones" id="zones" role="group">
+      <button class="zone" data-zone="geo" type="button"><b>GEO</b><span></span></button>
+      <button class="zone" data-zone="logos" type="button"><b>LOGOS</b><span></span></button>
+      <button class="zone" data-zone="graphia" type="button"><b>GRAPHIA</b><span></span></button>
+    </div>
+    <div class="dial" id="dial" aria-hidden="true"></div>
+    <!-- Exhibition edition: the full viewport IS the instrument. These modest controls
+         are overlays on the existing source-faithful canvas, not a separate dashboard. -->
+    <div class="im-intro" id="imIntro" aria-live="polite">
+      <span class="im-kicker">CARMENTALIA / A CARTOGRAPHIC PROLOGUE</span>
+      <h1>GEOLOGO<span class="im-dash">—</span>GRAPHIA</h1>
+      <p class="im-question" id="imQuestion">What does it mean to dwell on Earth?</p>
+      <p class="im-summary" id="imSummary">Explore the relations that make dwelling possible. Each map is a choice, not the whole world.</p>
+      <span class="im-instruction" id="imInstruction">ROTATE THE RING · SELECT TWO MARKS · CHANGE THE MAP</span>
+    </div>
+    <div class="im-bottom" id="imBottom">
+      <div class="im-concept-strip" role="group" aria-label="Explore concepts">
+        <span class="im-smalltitle">PLAY WITH CONCEPTS</span>
+        <div class="im-chips">
+          <button type="button" data-im-route="dwelling" class="im-chip" aria-pressed="true"><small>01</small>DWELLING</button>
+          <button type="button" data-im-route="matter" class="im-chip" aria-pressed="false"><small>02</small>MATERIALITY</button>
+          <button type="button" data-im-route="life" class="im-chip" aria-pressed="false"><small>03</small>OTHER LIVES</button>
+          <button type="button" data-im-route="representation" class="im-chip" aria-pressed="false"><small>04</small>MAPPING</button>
+          <button type="button" data-im-route="depth" class="im-chip" aria-pressed="false"><small>05</small>DEPTH / CO₂</button>
+        </div>
+      </div>
+      <div class="im-perspective" role="group" aria-label="Compare perspectives within the same landscape">
+        <span class="im-perspective-label">POINT OF VIEW</span>
+        <button type="button" data-im-view="human" aria-pressed="true" title="Human / lived activities">HUMAN</button>
+        <button type="button" data-im-view="nonhuman" aria-pressed="false" title="More-than-human relations; not the experience of another organism">MORE-THAN-HUMAN</button>
+        <button type="button" data-im-view="systems" aria-pressed="false" title="Infrastructure and material systems">SYSTEMS</button>
+        <span class="im-pair-guide" id="imPairGuide">● AUTHORED · ○ OPEN QUESTIONS</span>
+      </div>
+      <div class="im-control-strip">
+        <div class="im-mapindex"><button type="button" id="imPrev" aria-label="Previous landscape">←</button><span class="im-maptext"><small>EXPLORE A LANDSCAPE</small><strong id="imLandName">L12 · LIVING WITH SYSTEMS</strong></span><button type="button" id="imNext" aria-label="Next landscape">→</button></div>
+        <div class="im-toggle-wrap" role="group" aria-label="Visible categories">
+          <button type="button" data-im-layer="built" aria-pressed="false">STRUCTURES</button>
+          <button type="button" data-im-layer="life" aria-pressed="false">LIFE</button>
+          <button type="button" data-im-layer="flows" aria-pressed="false">FLOWS</button>
+          <button type="button" data-im-layer="unknown" aria-pressed="false">UNKNOWN</button>
+          <button type="button" id="imNegative" aria-pressed="false" title="Optional inversion to examine omissions">INVERT ↔</button>
+        </div>
+        <div class="im-utilities"><button type="button" id="imExport" title="Export the cartographic plate as PNG">SAVE MAP ↗</button><button type="button" id="imEnter" title="Enter the connected Boundary Conditions exhibition">ENTER CCS ↘</button></div>
+      </div>
+      <span class="im-integrity">INTERPRETIVE CARTOGRAPHIES · SYNTHETIC RELATIONS · NO SITE MEASUREMENTS</span>
+    </div>
+    <div class="im-mobile-views" aria-label="Instrument viewport"><button type="button" id="imShowRing" aria-pressed="false">RING</button><button type="button" id="imShowMap" aria-pressed="true">MAP</button></div>
+
+    <div id="mapAccountability" class="map-accountability" aria-live="polite" hidden></div>
+    <button type="button" class="stage-return" id="btnReturnToJourney">↑ BACK TO THE ACTIONS</button>
+    <noscript><p class="noscript">This instrument needs JavaScript to draw. Το όργανο χρειάζεται JavaScript για να σχεδιάσει.</p></noscript>
+  </section>
+
+  <section class="interpretation" id="interpretation" aria-labelledby="interpretTitle">
+    <div class="interpret-copy"><p class="eyebrow" id="interpretK">AN ACCOUNTABLE READING</p><h2 id="interpretTitle">Your research trace</h2><p id="interpretText">A representation can be useful and incomplete at once. This record distinguishes the interpretation, its sources and the limitations you chose to keep visible.</p><div class="trace-list" id="journeyTrace" aria-live="polite"></div><div id="interpretSources" class="interpret-sources"></div></div>
+    <div class="interpret-actions"><button type="button" id="journeySave">SAVE THIS MAP TO YOUR ATLAS +</button><button type="button" id="journeyPng">EXPORT MAP IMAGE ↓</button><button type="button" id="journeyJson">EXPORT RESEARCH TRACE ↓</button><button type="button" id="journeyRevise">← REVISE A DECISION</button></div>
+  </section>
+  <section class="exhibition-door" aria-labelledby="doorTitle" id="exhibitionDoor">
+    <div class="door-figure" aria-hidden="true"><div class="door-air">ATMOSPHERE <i>CO₂</i></div><div class="door-earth"><i class="door-beam"></i><span>GEOLOGICAL DEPTH</span></div></div>
+    <div class="door-copy"><span class="door-k" id="doorK">NEXT / THE GEOLOGICAL INTERIOR</span><h2 id="doorTitle">Boundary<br><em>Conditions</em></h2><p id="doorText">Investigate what can be observed, inferred or contested in a specific carbon capture and geological storage configuration.</p><p class="door-note" id="doorNote">A separate, provisional practice investigation. A concept drawing cannot substitute for site evidence.</p><button type="button" id="btnJourneyPortal" class="door-enter">ENTER THE CCS EXHIBITION <span aria-hidden="true">↘</span></button></div>
+  </section>
+  <div class="studio-gate"><span id="studioIntro">THE FULL RESEARCH INSTRUMENT · 39 CONCEPTUAL LENSES</span><button type="button" class="studio-toggle" id="btnStudio" aria-expanded="false" aria-controls="advancedArea">OPEN FREE INSTRUMENT +</button></div>
+  <div id="advancedArea" hidden>
+  <section class="concept-play" id="conceptPlay" aria-labelledby="playTitle">
+    <div class="play-head">
+      <div class="play-heading"><p class="play-k" id="playKicker"></p><h2 id="playTitle"></h2><p class="play-intro" id="playIntro"></p></div>
+      <button class="btn play-theory" id="btnPlayTheory" type="button"></button>
+    </div>
+    <div class="play-options" id="playOptions" role="group" aria-label="Choose a conceptual lens">
+      <button class="play-choice" data-route="material" type="button" aria-pressed="false"><span class="play-no">01 / GEO</span><b id="playLabel1"></b><span class="play-arrow">↗</span></button>
+      <button class="play-choice" data-route="dwelling" type="button" aria-pressed="false"><span class="play-no">02 / DWELLING</span><b id="playLabel2"></b><span class="play-arrow">↗</span></button>
+      <button class="play-choice" data-route="omission" type="button" aria-pressed="false"><span class="play-no">03 / GRAPHIA</span><b id="playLabel3"></b><span class="play-arrow">↗</span></button>
+      <button class="play-choice" data-route="carbon" type="button" aria-pressed="false"><span class="play-no">04 / THRESHOLD</span><b id="playLabel4"></b><span class="play-arrow">↘</span></button>
+    </div>
+    <div class="play-reading" id="playReading" aria-live="polite">
+      <p class="play-reading-k" id="playReadingK"></p>
+      <h3 id="playQuestion"></h3>
+      <p id="playExplanation"></p>
+      <p class="play-provenance" id="playProvenance"></p>
+      <p class="play-next" id="playNext"></p>
+    </div>
+    <div class="play-portal" id="ccsPortal">
+      <div class="portal-glyph" aria-hidden="true"><span class="portal-ring"></span><span class="portal-core">CO₂</span><span class="portal-line"></span></div>
+      <div class="portal-copy"><p class="portal-k" id="portalKicker"></p><h2 id="portalTitle"></h2><p id="portalCopy"></p><small id="portalHint"></small></div>
+      <button id="btnPortal" type="button" class="portal-button"><span id="portalButtonText"></span><span class="portal-chevron" aria-hidden="true">↘</span></button>
+    </div>
+  </section>
+
+  <section class="diag" id="diag">
+    <article class="mod" id="modIndex">
+      <header><h2 id="hIndex"></h2><span class="tag" id="tIndex"></span></header>
+      <div class="slots"><span class="slot" id="slotA"></span><span class="slot" id="slotB"></span><span class="count" id="readCount"></span><button class="btn mini" id="btnClearPair" type="button">↺</button></div>
+      <div class="samples" id="samples"></div>
+    </article>
+    <article class="mod" id="modCounter">
+      <header><h2 id="hCounter"></h2><span class="tag" id="tCounter"></span></header>
+      <div class="layers" id="layerBtns">
+        <button class="layer" data-layer="built" type="button" aria-pressed="false"><b></b><span></span></button>
+        <button class="layer" data-layer="life" type="button" aria-pressed="false"><b></b><span></span></button>
+        <button class="layer" data-layer="flows" type="button" aria-pressed="false"><b></b><span></span></button>
+        <button class="layer" data-layer="unknown" type="button" aria-pressed="false"><b></b><span></span></button>
+      </div>
+      <div class="row2">
+        <button class="layer neg" id="btnNeg" type="button" aria-pressed="false"><b></b><span></span></button>
+        <button class="layer" id="btnCompare" type="button"><b></b><span></span></button>
+      </div>
+      <p class="body" id="counterNote"></p>
+      <button class="btn wide" id="btnAddPlate" type="button"></button>
+    </article>
+    <article class="mod" id="modDwelling">
+      <header><h2 id="hDwelling"></h2><span class="tag" id="tDwelling"></span></header>
+      <div class="views" id="viewBtns">
+        <button class="btn" data-view="human" type="button" aria-pressed="true"></button>
+        <button class="btn" data-view="nonhuman" type="button" aria-pressed="false"></button>
+        <button class="btn" data-view="systems" type="button" aria-pressed="false"></button>
+      </div>
+      <p class="body" id="viewText"></p>
+    </article>
+    <article class="mod" id="modReading">
+      <header><h2 id="hReading"></h2><span class="tag" id="tReading"></span></header>
+      <p class="status" id="rStatus"></p>
+      <h3 class="ltitle" id="rTitle"></h3>
+      <p class="lsub" id="rSub"></p>
+      <p class="body" id="rCopy"></p>
+      <dl class="pair" id="rPair"><dt id="rShowsK"></dt><dd id="rShows"></dd><dt id="rLeavesK"></dt><dd id="rLeaves"></dd></dl>
+      <p class="srcline" id="rDoc"></p>
+    </article>
+    <article class="mod" id="modWhy">
+      <header><h2 id="hWhy"></h2><span class="tag" id="tWhy"></span></header>
+      <ul class="mechs" id="mechs"></ul>
+      <p class="body" id="whyText"></p>
+      <p class="note" id="absNote"></p>
+    </article>
+    <article class="mod" id="modEvidence">
+      <header><h2 id="hEvidence"></h2><span class="tag" id="tEvidence"></span></header>
+      <p class="k" id="evNeedK"></p>
+      <p class="body" id="evNeed"></p>
+      <p class="note" id="evHere"></p>
+      <h4 class="k" id="fnK"></h4>
+      <ul class="facts" id="facts"></ul>
+    </article>
+    <article class="mod" id="modConcepts">
+      <header><h2 id="hConcepts"></h2><span class="tag" id="tConcepts"></span></header>
+      <div class="clist" id="clist"></div>
+      <div class="cdetail" id="cdetail"></div>
+      <button class="btn wide" id="btnTheory" type="button"></button>
+    </article>
+    <article class="mod" id="modAtlas">
+      <header><h2 id="hAtlas"></h2><span class="tag" id="tAtlas"></span></header>
+      <div class="atlas-top"><canvas id="miniRing" width="220" height="220" aria-hidden="true"></canvas><ol class="plates" id="plates"></ol></div>
+      <div class="exports">
+        <button class="btn" id="btnPng" type="button"></button>
+        <button class="btn" id="btnSheet" type="button"></button>
+        <button class="btn" id="btnJson" type="button"></button>
+        <button class="btn" id="btnClear" type="button"></button>
+      </div>
+      <p class="note" id="exportNote"></p>
+      <div class="threshold" id="threshold">
+        <h4 class="k" id="thK"></h4>
+        <p class="body" id="thText"></p>
+        <button class="btn btn-ink wide" id="btnDescend" type="button"></button>
+      </div>
+    </article>
+  </section>
+  </div><!-- advancedArea -->
+  <footer class="foot"><span id="footStatus"></span><span id="footCredit"></span></footer>
+</div>
+
+<div class="sheet-wrap" id="help" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <header><h2 id="helpTitle"></h2><button class="btn" id="helpClose" type="button"></button></header>
+    <div class="tabs" role="tablist" id="helpTabs">
+      <button class="btn" role="tab" data-tab="use" type="button"></button>
+      <button class="btn" role="tab" data-tab="terms" type="button"></button>
+      <button class="btn" role="tab" data-tab="status" type="button"></button>
+      <button class="btn" role="tab" data-tab="sources" type="button"></button>
+    </div>
+    <div class="sheet-body" id="helpBody" tabindex="0"></div>
+    <p class="kbd" id="helpKbd"></p>
+  </div>
+</div>
+
+<div class="descent" id="descent" hidden>
+  <div class="descent-inner" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+    <p class="dk" id="dKicker"></p>
+    <h2 id="dTitle"></h2>
+    <p class="dsub" id="dSub"></p>
+    <div class="descent-strata" aria-label="Schematic transition from atmosphere to the subsurface; not a site cross-section">
+      <div class="descent-layer dl-air"><span>01</span><b>ATMOSPHERE / CO₂</b></div>
+      <div class="descent-layer dl-surface"><span>02</span><b>CAPTURE · TRANSPORT · INJECTION</b></div>
+      <div class="descent-layer dl-stone"><span>03</span><b>GEOLOGICAL STORAGE · MONITORING</b></div>
+      <div class="descent-layer dl-limit"><span>?</span><b>WHAT CAN WE KNOW FROM THE EVIDENCE?</b></div>
+    </div>
+    <p class="dnote" id="dRatio"></p>
+    <div class="drow"><a class="btn btn-paper" id="dEnter" href="#"></a><button class="btn btn-ghost" id="dReturn" type="button"></button></div>
+    <p class="dnote" id="dNote"></p>
+    <p class="dk" id="dScale"></p>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>

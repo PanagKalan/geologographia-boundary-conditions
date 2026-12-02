@@ -1,0 +1,60 @@
+cff-version: 1.2.0
+message: "If you refer to this work, please cite it as below."
+type: software
+title: "GeoLogo-Graphia: Boundary Conditions"
+abstract: >-
+  An interactive web artwork and practice-based research work about CO2 stored
+  beneath the North Sea at Sleipner, Norway: a performed negative atlas combining
+  archival records, interpreted plume outlines from the Sleipner 2019 Benchmark Model,
+  a conditional MRST model compared with machine learning and a simpler estimate,
+  and a visitor-composed map.
+authors:
+  - family-names: Kalantzis
+    given-names: Panagiotis
+    affiliation: "MARes Hybrid Arts, Department of Audio & Visual Arts, Ionian University"
+date-released: "2026-12-02"
+url: "https://panagkalan.github.io/geologographia-boundary-conditions/"
+repository-code: "https://github.com/PanagKalan/geologographia-boundary-conditions"
+license: MIT
+keywords:
+  - carbon capture and storage
+  - Sleipner
+  - critical cartography
+  - negative atlas
+  - hybrid arts
+  - post-Anthropocene
+references:
+  - type: dataset
+    title: "Sleipner 2019 Benchmark Model"
+    authors:
+      - name: Equinor
+    doi: "10.11582/2020.00004"
+    year: 2020
+  - type: book-section
+    title: "Offshore CO2 storage: Sleipner natural gas field beneath the North Sea"
+    authors:
+      - family-names: Chadwick
+        given-names: R. A.
+      - family-names: Eiken
+        given-names: O.
+    doi: "10.1533/9780857097279.3.227"
+    year: 2013
+  - type: article
+    title: "20 years of monitoring CO2-injection at Sleipner"
+    authors:
+      - family-names: Furre
+        given-names: Anne-Kari
+      - family-names: Eiken
+        given-names: Ola
+      - family-names: Alnes
+        given-names: Håvard
+      - family-names: Vevatne
+        given-names: Jonas Nesland
+      - family-names: Kiær
+        given-names: Anders Fredrik
+    journal: "Energy Procedia"
+    volume: 114
+    start: 3916
+    end: 3926
+    doi: "10.1016/j.egypro.2017.03.1523"
+    year: 2017

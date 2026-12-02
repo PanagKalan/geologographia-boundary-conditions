@@ -1,0 +1,101 @@
+/* Dwelling horizon. The final sheet keeps the montage paper workflow:
+   one surface, a reversible arrangement drawer and exact exports. Generated
+   from cartography-montage.css selectors; edit both together. */
+dialog.cartography-dialog[open][data-plate=horizon][data-live-composition=true]{--montage-paper:#eeeadd;--montage-ink:#253e39;--montage-muted:#596e62;--montage-rule:#536b5938;background:var(--montage-paper);color:var(--montage-ink);padding:0;border:0;gap:0}
+dialog.cartography-dialog[open][data-plate=horizon][data-tone=night]{--montage-paper:#080d10;--montage-ink:#e2e8dd;--montage-muted:#a6b5ad;--montage-rule:#9eafa836}
+.cartography-dialog[data-plate=horizon] :is(button,a,label,output,p,select,summary){color:inherit}
+.cartography-dialog[data-plate=horizon] .map-header,.cartography-dialog[data-plate=horizon] .map-downloads{background:var(--montage-paper);color:var(--montage-ink)}
+.cartography-dialog[data-plate=horizon] #map-edit-toggle{display:inline-flex!important;align-items:center;min-height:44px;padding:6px 10px;border-bottom:1px solid var(--montage-rule)}
+.cartography-dialog[data-plate=horizon] #map-inspect-open{display:flex;gap:8px;align-items:center;justify-content:flex-start;border-top:1px solid var(--montage-rule);padding:12px 0;min-height:48px;width:100%;font:14px/1.5 var(--sans)}
+.cartography-dialog[data-plate=horizon] #map-inspect-open span{display:inline}
+.cartography-dialog[data-plate=horizon] #map-png{background:var(--montage-ink);color:var(--montage-paper)}
+.cartography-dialog[data-plate=horizon] :is(.map-section-caption,#map-context,.map-region-title,.map-overview-caption,.map-final-preview){display:none!important}
+.cartography-dialog[data-plate=horizon] .map-arrangement-drawer{display:flex;flex-direction:column;gap:14px;z-index:7;box-sizing:border-box;background:var(--montage-paper);color:var(--montage-ink);border:1px solid var(--montage-rule);box-shadow:0 12px 50px #0002}
+.cartography-dialog[data-plate=horizon] .map-arrangement-drawer .map-navigation{display:block;position:static;padding:0;background:none;border:0}
+.cartography-dialog[data-plate=horizon] .map-arrangement-drawer .map-sections{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:2px 15px;padding:0;margin:0}
+.cartography-dialog[data-plate=horizon] .map-arrangement-drawer .map-sections button{font:14px/1.5 var(--sans);min-height:44px;border:0;border-bottom:1px solid transparent;padding:5px 0;flex:none}
+.cartography-dialog[data-plate=horizon] .map-arrangement-drawer .map-sections button[aria-pressed=true]{border-color:var(--montage-ink);color:var(--montage-ink)}
+.cartography-dialog[data-plate=horizon] .map-arrangement-drawer :is(.map-step-icon,.map-step-number,#map-fit){display:none}
+.cartography-dialog[data-plate=horizon] .map-arrangement-drawer .map-composition-rail{display:flex;flex-direction:column;align-items:stretch;position:static;padding:0;margin:0;gap:6px;border:0;background:none}
+.cartography-dialog[data-plate=horizon] .map-arrangement-drawer .map-composition-rail>div{display:flex;gap:14px;flex-wrap:wrap}
+.cartography-dialog[data-plate=horizon] .map-arrangement-drawer .map-composition-rail button{font:13px/1.5 var(--sans);min-height:44px;background:none;border:0;border-bottom:1px solid transparent}
+.cartography-dialog[data-plate=horizon] .map-arrangement-drawer .map-composition-rail button[aria-pressed=true]{border-color:var(--montage-ink)}
+.cartography-dialog[data-plate=horizon] .map-arrangement-drawer .map-composition-rail>label{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;font:13px/1.5 var(--sans);gap:4px 10px;margin:0}
+.cartography-dialog[data-plate=horizon] .map-arrangement-drawer .map-composition-rail input{flex:1 0 100%;width:100%;min-height:36px;margin:0}
+.cartography-dialog[data-plate=horizon] .map-arrangement-drawer .map-composition-rail>p{display:none}
+.cartography-dialog[data-plate=horizon] .map-arrangement-drawer .map-sidebar{display:flex!important;position:static;overflow:visible;max-height:none;padding:0;margin:0;gap:6px;background:none;border:0;width:100%}
+.cartography-dialog[data-plate=horizon] .map-arrangement-drawer .map-controls{padding:0}
+.cartography-dialog[data-plate=horizon] .map-arrangement-drawer :is(select,textarea){color:var(--montage-ink);background:transparent;border-color:var(--montage-rule);font:14px/1.6 var(--sans);width:100%;box-sizing:border-box}
+.cartography-dialog[data-plate=horizon] .map-arrangement-drawer option{background:var(--montage-paper);color:var(--montage-ink)}
+.cartography-dialog[data-plate=horizon] .map-arrangement-drawer .map-edit-group>p{font:13px/1.6 var(--sans);color:var(--montage-muted)}
+.cartography-dialog[data-plate=horizon] .map-arrangement-drawer #map-drawing-choice{display:flex;flex-direction:column;align-items:stretch;margin:14px 0 0;gap:4px}
+.cartography-dialog[data-plate=horizon] .map-reading-details{display:block}
+.cartography-dialog[data-plate=horizon] #map-view-tools{background:var(--montage-paper)!important;color:var(--montage-ink);border-color:var(--montage-rule)}
+.cartography-dialog[data-plate=horizon] #map-inspection{color:#253e39;background:#eeeadd;z-index:10}
+.cartography-dialog[data-plate=horizon] #map-inspection :is(button,label,p,input){color:#253e39}
+.cartography-dialog[data-plate=horizon] .map-file-links{background:var(--montage-paper);color:var(--montage-ink);border-color:var(--montage-rule)}
+.cartography-dialog[data-plate=horizon] .map-file-links p{color:var(--montage-muted)}
+.cartography-dialog[data-plate=horizon] .map-file-links :is(#map-svg,#map-package){color:var(--montage-paper);background:var(--montage-ink)}
+@media(min-width:1000px){dialog.cartography-dialog[open][data-plate=horizon][data-live-composition=true]{display:grid!important;grid-template-rows:60px minmax(0,1fr) 52px;width:100vw;height:var(--visible-height,100dvh);overflow:hidden}dialog.cartography-dialog[open][data-plate=horizon]>.map-header{grid-row:1;padding:8px 26px;border:0}dialog.cartography-dialog[open][data-plate=horizon]>.map-workspace{grid-row:2;display:block!important;padding:0;width:100%;height:100%;overflow:hidden;position:relative}dialog.cartography-dialog[open][data-plate=horizon] .map-sheet{position:absolute;inset:0;padding:0;min-height:0;border:0;background:none}dialog.cartography-dialog[open][data-plate=horizon] #map-preview{position:absolute;inset:0;width:100%;height:100%;min-height:0;border:0;background:none}dialog.cartography-dialog[open][data-plate=horizon]>.map-downloads{grid-row:3;padding:0 26px;display:flex;align-items:center;gap:20px;border:0}dialog.cartography-dialog[open][data-plate=horizon] .map-arrangement-drawer{position:absolute;right:22px;top:78px;bottom:72px;width:330px;padding:16px 20px;overflow:auto;scrollbar-width:thin}.cartography-dialog[data-plate=horizon] .map-composition-settings{border-color:var(--montage-rule)}}
+@media(max-width:999px){dialog.cartography-dialog[open][data-plate=horizon][data-live-composition=true]{display:block;padding:0 16px;overflow:auto}dialog.cartography-dialog[open][data-plate=horizon]>.map-header{display:flex;position:sticky;top:0;padding:8px 0;min-height:50px;background:var(--montage-paper);border-bottom:1px solid var(--montage-rule)}dialog.cartography-dialog[open][data-plate=horizon]>.map-header h2{font-size:25px}.cartography-dialog[data-plate=horizon] .map-header-actions{gap:5px}.cartography-dialog[data-plate=horizon] #map-edit-toggle{font-size:12px;padding:5px 4px;white-space:nowrap}.cartography-dialog[data-plate=horizon] #map-close{min-width:44px;padding:5px 0}dialog.cartography-dialog[open][data-plate=horizon]>.map-workspace{display:block;overflow:visible;padding:0}dialog.cartography-dialog[open][data-plate=horizon] #map-preview{position:relative;inset:auto;width:100%;height:var(--paper-height,2120px);min-height:var(--paper-height,2120px);border:0;background:none}dialog.cartography-dialog[open][data-plate=horizon] .map-arrangement-drawer{position:fixed;left:12px;right:12px;top:auto;bottom:12px;max-width:none;max-height:55dvh;margin:0;padding:12px 16px;overflow:auto;overscroll-behavior:contain;box-shadow:0 -10px 42px #0003}dialog.cartography-dialog[open][data-plate=horizon]>.map-downloads{display:flex;flex-wrap:wrap;padding:12px 0 24px;gap:12px;border:0}.cartography-dialog[data-plate=horizon] .map-view-hint{display:block!important;font-size:13px;line-height:1.6}.cartography-dialog[data-plate=horizon] .map-file-links{background:none}}
+@media(prefers-reduced-motion:reduce){.cartography-dialog[data-plate=horizon] *{scroll-behavior:auto!important;transition:none!important}}
+dialog.cartography-dialog[open][data-plate=horizon] .map-arrangement-drawer> *{flex:0 0 auto}
+dialog.cartography-dialog[open][data-plate=horizon] .map-arrangement-drawer #map-sidebar{display:block!important;overflow:visible!important;flex:0 0 auto;padding:0!important;grid-column:auto}
+dialog.cartography-dialog[open][data-plate=horizon] .map-arrangement-drawer .map-sections{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+dialog.cartography-dialog[open][data-plate=horizon] .map-arrangement-drawer .map-sections button{justify-content:flex-start}
+dialog.cartography-dialog[open][data-plate=horizon] .map-arrangement-drawer .map-arrangement-header{position:sticky;top:-16px;background:var(--montage-paper);z-index:2;padding-top:8px}
+dialog.cartography-dialog[open][data-plate=horizon] input[type=range]{accent-color:var(--montage-ink)}
+dialog.cartography-dialog[open][data-plate=horizon] #map-composition-settings>.map-composition-rail{padding-top:18px;border-top:1px solid var(--montage-rule);margin-top:18px}
+.cartography-dialog[data-plate=horizon] #map-edit-atlas>p:not(#map-lens-origin){display:none}
+dialog.cartography-dialog[open][data-plate=horizon][data-live-composition=true]{--montage-paper:#ece8db;--montage-ink:#1f3530;--montage-muted:#53665c;--montage-rule:#536b5938}
+dialog.cartography-dialog[open][data-plate=horizon][data-tone=night]{--montage-paper:#05080a;--montage-ink:#e8ece2;--montage-muted:#a3b3ab;--montage-rule:#9eafa833}
+.stage[data-route=ending] #ending-preview[data-tone=night]{background:#05080a}
+
+/* Evidential registers. A mark tells the visitor how an image knows the
+   ground: archival, authored, interpreted, computed, composed or void. */
+:root{--reg-archival:#dfe9cf;--reg-authored:#e3b878;--reg-interpreted:#8fd0c4;--reg-computed:#f0eee5;--reg-composed:#c9e36f;--reg-void:#8b938d}
+.register-strip{flex:1 1 auto;display:flex;justify-content:center;min-width:0;margin:0 20px}
+#register-open{display:inline-flex;align-items:center;gap:10px;min-height:36px;max-width:100%;padding:6px 8px 6px 14px;border:1px solid #edf0dc1f;border-radius:999px;background:#0b0f0e8c;color:#c3cdbd;font:12px/1.2 var(--sans);letter-spacing:.01em;white-space:nowrap;overflow:hidden;cursor:pointer}
+#register-open:hover,#register-open:focus-visible{border-color:#edf0dc59;color:var(--paper)}
+#register-open:focus-visible{outline:1px solid var(--paper);outline-offset:3px}
+.register-kicker{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#8d988d}
+.register-marks{display:inline-flex;align-items:center;gap:12px}
+.register-chip{display:inline-flex;align-items:center;gap:6px}
+.register-chip .register-name{color:#e3e7da;font-size:12px}
+.register-caption{color:#97a398;font-size:12px;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.register-help{display:inline-grid;place-items:center;flex:none;width:20px;height:20px;border:1px solid #edf0dc40;border-radius:50%;font-size:11px;line-height:1;color:#c3cdbd}
+.register-glyph{display:block;flex:none}
+@media (max-width:1180px){.register-caption{display:none}}
+@media (max-width:960px){.register-kicker{display:none}.register-strip{margin:0 10px}}
+@media (max-width:760px){
+ .register-strip{position:fixed;top:auto;bottom:calc(58px + env(safe-area-inset-bottom,0px));right:10px;z-index:9;margin:0;flex:none}
+ #register-open{gap:7px;min-height:30px;padding:3px 5px 3px 10px;background:#05080a;border-color:#edf0dc2e}
+ .register-name,.register-caption,.register-kicker{display:none}
+ .register-marks{gap:8px}
+}
+@media (max-width:340px){#register-open{gap:5px;padding:3px 7px}.register-marks{gap:5px}.register-help{display:none}}
+.register-dialog{width:min(760px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;background:#070b0c;color:var(--paper);border:1px solid #edf0dc26;padding:0}
+.register-dialog::backdrop{background:#000000b8}
+.register-dialog-body{display:grid;gap:14px;padding:28px 32px 24px}
+.register-dialog .folio{margin:0;font:10px/1.4 var(--sans);letter-spacing:.16em;color:#8d988d}
+.register-dialog h2{margin:0;font:36px/1.04 var(--serif);font-weight:400}
+.register-lede{margin:0;max-width:62ch;font:15px/1.6 var(--sans);color:#c3cdbd}
+.register-list{list-style:none;margin:4px 0 0;padding:0;display:grid}
+.register-list li{display:grid;grid-template-columns:30px 1fr;gap:12px;padding:12px 0;border-top:1px solid #edf0dc1a}
+.register-list li[data-current=true]{background:linear-gradient(90deg,#edf0dc10,#edf0dc00 70%)}
+.register-mark{padding:2px 0 0 4px}
+.register-entry strong{font:500 14px/1.4 var(--sans);letter-spacing:.02em;color:var(--paper)}
+.register-entry em{margin-left:6px;font:italic 16px/1.4 var(--serif);color:#c3cdbd}
+.register-entry>span{display:block;margin-top:3px;font:13px/1.55 var(--sans);color:#a7b2a8}
+.register-closing{margin:2px 0 0;font:italic 18px/1.4 var(--serif);color:#dfe3d6}
+#register-close{justify-self:end;min-height:44px;padding:8px 0;font:14px var(--sans);color:var(--paper);background:none;border:0;cursor:pointer}
+@media (max-width:760px){.register-dialog-body{padding:20px 18px 16px}.register-dialog h2{font-size:28px}.register-lede{font-size:14px}}
+
+/* The scale of the current movement sits beside its name. */
+.movement-scale{display:none}
+@media (min-width:1100px){.movement-nav button[aria-current=step] .movement-scale{display:inline;margin-left:2px;padding-left:10px;border-left:1px solid #edf0dc2e;color:#aab4a7;font:11px/1 var(--sans);letter-spacing:.02em}}
+
+/* Night-tone contrast for the paper workflow (also corrects the montage night tone). */
+dialog.cartography-dialog[data-tone=night] #map-edit-toggle{color:var(--montage-ink,#e8ece2);border-bottom-color:var(--montage-rule,#9eafa833)}
+dialog.cartography-dialog[data-tone=night] .map-individual-files>summary,dialog.cartography-dialog[data-tone=night] #map-draft-status{color:var(--montage-ink,#e8ece2)}
+dialog.cartography-dialog[data-tone=night] .map-individual-files>summary{opacity:.86}

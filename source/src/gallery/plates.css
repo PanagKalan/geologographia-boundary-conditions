@@ -1,0 +1,119 @@
+/* The visit as an atlas of plates. One navigation in four acts; each
+   scene is a numbered plate with its legend in the corner. Layout only: no
+   value, scale, position or evidence changes here. */
+
+/* One navigation. The four acts head their entries, in visiting order. */
+.movement-nav{display:grid!important;grid-template-rows:auto auto;grid-template-columns:repeat(7,max-content);justify-content:center;align-items:stretch;column-gap:clamp(16px,2.1vw,38px);row-gap:0;padding:4px 16px 0;overflow:visible;border-bottom:1px solid #edf0dc19}
+.movement-nav [id^="phase-"]{grid-row:1;display:flex;align-items:baseline;gap:8px;min-height:0!important;min-width:0;width:auto;margin:0;padding:5px 0 3px;border:0;border-top:1px solid #edf0dc26;background:none;color:#8f9b8f;font:500 10.5px/1.2 var(--mono);letter-spacing:.12em;text-align:left;white-space:nowrap;cursor:pointer}
+.movement-nav [id^="phase-"] .phase-gloss{font:400 11px/1 var(--sans);letter-spacing:.01em;text-transform:none;opacity:.62}
+.movement-nav [id^="phase-"].active{color:var(--paper);border-top-color:#edf0dc8c;text-decoration:none}
+.movement-nav [id^="phase-"].active .phase-gloss{opacity:.9}
+.movement-nav [id^="phase-"]:hover,.movement-nav [id^="phase-"]:focus-visible{color:var(--paper)}
+#phase-geo{grid-column:1/4}#phase-logos{grid-column:4/6}#phase-void{grid-column:6/7}#phase-graphia{grid-column:7/8}
+#phase-void.active{color:#c9cfc4;border-top-color:#8b938d}
+.movement-nav>button:not([id^="phase-"]){grid-row:2;min-height:38px;padding:3px 0 7px}
+#movement-surface{grid-column:1}#movement-elsewhere{grid-column:2}#movement-ground{grid-column:3}#movement-outlines{grid-column:4}#movement-accounts{grid-column:5}#movement-closure{grid-column:6}#movement-sheet{grid-column:7}
+.movement-nav .movement-short{display:none}
+.movement-nav .movement-number{display:none}
+
+/* The footer keeps only the plate index and the way forward. */
+.score-footer .framework,.score-footer .framework:empty{display:none!important}
+#passage-nav,.exhibit[data-context=sleipner] #passage-nav{display:none!important}
+
+/* The plate: corner marks, edge ticks, its number, and the legend in the corner. */
+.plate-frame{position:fixed;z-index:4;pointer-events:none;box-sizing:border-box;--tick:#edf0dc1f;--mark:#edf0dc66}
+.plate-frame[hidden]{display:none!important}
+.plate-frame::before{content:"";position:absolute;inset:0;background:
+ repeating-linear-gradient(90deg,var(--tick) 0 1px,transparent 1px 56px) left top/100% 5px no-repeat,
+ repeating-linear-gradient(90deg,var(--tick) 0 1px,transparent 1px 56px) left bottom/100% 5px no-repeat,
+ repeating-linear-gradient(180deg,var(--tick) 0 1px,transparent 1px 56px) left top/5px 100% no-repeat,
+ repeating-linear-gradient(180deg,var(--tick) 0 1px,transparent 1px 56px) right top/5px 100% no-repeat}
+.plate-corner{position:absolute;width:20px;height:20px;border-color:var(--mark);border-style:solid;border-width:0}
+.plate-corner[data-corner=tl]{left:0;top:0;border-left-width:1px;border-top-width:1px}
+.plate-corner[data-corner=tr]{right:0;top:0;border-right-width:1px;border-top-width:1px}
+.plate-corner[data-corner=bl]{left:0;bottom:0;border-left-width:1px;border-bottom-width:1px}
+.plate-corner[data-corner=br]{right:0;bottom:0;border-right-width:1px;border-bottom-width:1px}
+.plate-label{position:absolute;left:14px;top:11px;margin:0;display:flex;align-items:baseline;gap:10px;font:500 10.5px/1.2 var(--mono);letter-spacing:.14em;color:#aab4a7;white-space:nowrap}
+.plate-label b{font-weight:500;color:var(--paper)}
+.plate-label i{font:italic 15px/1 var(--serif);letter-spacing:0;color:#c9d0c2}
+.plate-legend{position:absolute;left:12px;bottom:10px;pointer-events:auto;max-width:calc(100% - 24px)}
+.plate-legend .register-strip{margin:0;display:flex;justify-content:flex-start}
+.plate-legend #register-open{background:#050707d9}
+.plate-legend .register-caption{display:inline!important}
+
+/* Wide screens: two rows of navigation need a little more height. */
+@media (min-width:1000px){
+ .exhibit{grid-template-rows:58px 66px minmax(0,1fr) 58px!important}
+ .score-footer .progress-index{display:block!important;flex:0 1 auto!important;width:auto!important;min-width:0;text-align:left!important;margin:0 auto 0 0!important;padding:0 0 0 2px!important;font:12px/1.2 var(--sans)!important;letter-spacing:.02em!important;color:#aab4a7;white-space:nowrap}
+ .score-footer .progress-index:hover,.score-footer .progress-index:focus-visible{color:var(--paper)}
+ .score-footer .scene-actions{margin-left:auto}
+ .masthead .register-strip:empty{display:none}
+ .scene-number{display:none!important}
+}
+@media (min-width:1000px) and (max-width:1219px){
+ .movement-nav .movement-name{display:none}.movement-nav .movement-short{display:inline}
+ .movement-nav [id^="phase-"] .phase-gloss{display:none}
+}
+@media (min-width:1000px) and (max-height:700px){
+ .exhibit{grid-template-rows:52px 58px minmax(0,1fr) 52px!important}
+ .movement-nav>button:not([id^="phase-"]){min-height:32px;padding-bottom:4px}
+}
+
+/* Phone and tablet: seven equal entries under their acts, inside the existing 48px row; the
+   plate index sits in the footer. */
+@media (max-width:999px){
+ .movement-nav{grid-template-columns:repeat(7,minmax(0,1fr));justify-content:stretch;column-gap:2px;padding:0 8px;overflow:hidden;height:48px;align-content:stretch;grid-template-rows:13px 35px}
+ .movement-nav [id^="phase-"]{justify-content:flex-start;align-items:center;padding:1px 0 0 2px;font-size:8.5px;line-height:1;letter-spacing:.1em}
+ .movement-nav [id^="phase-"] .phase-gloss{display:none}
+ .movement-nav>button:not([id^="phase-"]){min-width:0!important;width:auto;flex-direction:column;justify-content:center;gap:1px;min-height:0!important;height:35px;padding:0 0 2px;font:10px/1.15 var(--sans)}
+ .movement-nav .movement-icon,.movement-nav .movement-icon svg{width:16px;height:16px}
+ .movement-nav .movement-name{display:none}.movement-nav .movement-short{display:block;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+ .movement-nav .movement-scale{display:none!important}
+ .score-footer .progress-index{display:block!important;grid-column:1!important;grid-row:1!important;justify-self:start;align-self:center;max-width:calc(100vw - 150px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:11px/1.2 var(--sans)!important;letter-spacing:0!important;color:#aab4a7;padding:0;min-height:28px}
+}
+@media (max-width:360px){.movement-nav [id^="phase-"]{font-size:8px;letter-spacing:.06em}.movement-nav>button:not([id^="phase-"]){font-size:9px}}
+
+/* CCS: the whole process first, then each stage, as one list. */
+#engineering-keys #engineering-stage-controls{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important;margin:6px 0 10px}
+#engineering-keys #engineering-stage-controls button{display:grid!important;grid-template-columns:34px minmax(0,1fr);grid-template-rows:auto auto;column-gap:6px;align-items:baseline;justify-items:start;text-align:left;width:100%;min-height:44px;padding:7px 0!important;border:0;border-bottom:1px solid #edf0dc17!important;font:14px/1.3 var(--sans)!important;color:#b9c3b5;white-space:normal!important;height:auto!important}
+#engineering-keys #engineering-stage-controls button>span{display:block!important;grid-column:1;grid-row:1/3;font:11px/1.6 var(--mono);opacity:.7}
+#engineering-keys #engineering-stage-controls .stage-line{grid-column:2;display:block;white-space:normal!important;overflow:visible;font:12.5px/1.45 var(--sans);color:#97a398;margin-top:2px}
+#engineering-keys #engineering-stage-controls button[aria-pressed=true]{color:var(--paper);border-bottom-color:#edf0dc8c!important}
+#engineering-keys #engineering-stage-controls button[aria-pressed=true] .stage-line{color:#d6dccd}
+#engineering-keys #engineering-stage-controls button[aria-pressed=true]>span{color:#e9c68c;opacity:1}
+#engineering-keys .process-navigation{display:none!important}
+#engineering-keys .engineering-carousel{display:none!important}
+@media (max-width:999px){#engineering-keys #engineering-stage-controls .stage-line{font-size:12px}}
+
+/* The recorded test and the climate account are two plates. */
+.stage[data-route=evaluation] .evaluation #evaluation-result{grid-template-columns:minmax(0,1fr)!important}
+.evaluation[data-page=result] #boundary-reading{display:none!important}
+.evaluation[data-page=climate] #evaluation-expectation,.evaluation[data-page=climate] .result-summary{display:none!important}
+.evaluation .climate-reason{margin:18px 0 6px;padding:14px 0 0;border-top:1px solid #edf0dc1f;max-width:72ch}
+.evaluation .climate-reason h4{margin:0 0 6px;font:500 12px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#aab4a7}
+.evaluation .climate-reason p{margin:0 0 6px;font:16px/1.6 var(--sans);color:#d9ddd2}
+.evaluation .climate-reason small{display:block;font:12px/1.5 var(--sans);color:#8f9b8f}
+.evaluation .climate-reason a{color:inherit;text-underline-offset:3px}
+@media (min-width:1000px){.stage[data-route=evaluation] .evaluation{max-width:1000px!important;width:100%;margin-left:auto!important;margin-right:auto!important}}
+@media (max-width:999px){.evaluation .climate-reason p{font-size:15px}}
+/* Text plates (the recorded test, the climate account, the map): the number sits top right. */
+.plate-frame[data-text-plate=true] .plate-label{left:auto;right:16px}
+.plate-frame[data-text-plate=true]{--tick:#edf0dc14;--mark:#edf0dc40}
+/* On a text plate the legend sits compact in the upper corner, clear of the text. */
+.plate-frame[data-text-plate=true] .plate-legend{left:12px;top:10px;bottom:auto}
+.plate-frame[data-text-plate=true] .register-caption,.plate-frame[data-text-plate=true] .register-kicker{display:none!important}
+/* The climate account reads in two columns on a wide screen, so it fits one plate. */
+@media (min-width:1000px){
+ .evaluation[data-page=climate] #boundary-reading{columns:2;column-gap:64px;max-width:none}
+ .evaluation[data-page=climate] #boundary-reading>*{break-inside:avoid}
+ .evaluation[data-page=climate] #boundary-reading .boundary-care-choices{break-before:column;margin-top:0}
+ .evaluation[data-page=climate] #boundary-reading .boundary-drawing{max-width:100%;height:auto}
+}
+/* Plates whose drawing already labels its corners: the descent keeps its captions on the left,
+   so the number and legend move right; the model views get a band above their own frame. */
+.plate-frame[data-layout=right] .plate-label{left:auto;right:16px}
+.plate-frame[data-layout=right] .plate-legend{left:auto;right:12px}
+.plate-frame[data-layout=right] .plate-legend .register-strip{justify-content:flex-end}
+.plate-frame[data-layout=band] .plate-label{top:16px}
+.plate-frame[data-layout=band] .plate-legend{left:auto;right:10px;top:6px;bottom:auto}
+.plate-frame[data-layout=band] .register-caption,.plate-frame[data-layout=band] .register-kicker{display:none!important}

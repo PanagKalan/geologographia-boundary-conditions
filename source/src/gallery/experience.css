@@ -1,0 +1,54 @@
+/* One exact target makes the comparison readable without hiding its accounts. */
+.target-account-note[hidden],.target-value-bar[hidden]{display:none!important}
+.model-readouts[data-selected=true]{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.model-readouts[data-selected=true]>div{position:relative;padding-bottom:10px;min-width:0}
+.model-readouts[data-selected=true] #readout-error{grid-column:1/-1;display:flex;justify-content:space-between;gap:16px;border-top:1px solid #ccd3be32;padding:8px 0 0}
+.target-value-bar{display:block;height:3px;background:#e4d1ae;max-width:100%;margin-top:6px;min-height:0}
+#target-bar-learned{background:#79c7c6}#target-bar-reference{background:#b9b873}
+.model-readouts [data-value-state=unavailable] .target-value-bar{display:none}
+.target-account-note{font:13px/1.6 var(--sans)!important;color:#b5bfae;max-width:70ch;margin:9px 0}
+.ending .ending-return-conclusion{font:17px/1.7 var(--sans);max-width:48ch;color:#c5cebd;margin:20px 0}
+.ending .ending-kept-relation{font:25px/1.25 var(--serif);max-width:38ch;color:#e3ceac;border-left:1px solid #e3ceac70;margin:18px 0;padding-left:18px}
+.map-field-turn{display:flex;gap:22px}
+@media(min-width:1000px){
+ .stage[data-studio=true][data-route=model] #desktop-data-bar #model-readouts[data-selected=true]{gap:8px 22px}
+ .stage[data-studio=true][data-route=model] #desktop-data-bar #readout-caption{font:12px/1.5 var(--sans);letter-spacing:.04em}
+ .stage[data-studio=true][data-route=model] #desktop-data-bar .target-account-note{grid-column:1/-1;font-size:12px!important;line-height:1.5;margin:4px 0}
+ .stage[data-studio=true][data-route=model] #desktop-data-bar #readout-error{font-size:12px}
+ .stage[data-spatial=true][data-route=layers] #spatial-note .spatial-scope{display:none}
+}
+@media(min-width:1000px) and (max-height:740px){
+ .stage[data-route=model] .target-account-note{display:none}
+ .stage[data-route=model] .model-readouts[data-selected=true]>div{padding-bottom:6px}
+ .stage[data-route=model] .model-readouts[data-selected=true] #readout-error{padding-top:4px}
+ .ending .ending-return-conclusion{font-size:15px;line-height:1.6;margin:12px 0}
+ .ending .ending-kept-relation{font-size:21px;line-height:1.3;margin:12px 0}
+}
+@media(max-width:999px){
+ .model-readouts[data-selected=true]{gap:12px!important}
+ .model-readouts[data-selected=true] span{font:13px/1.5 var(--sans)!important}
+ .model-readouts[data-selected=true] output{font:13px/1.6 var(--mono)!important;overflow-wrap:anywhere}
+ .stage[data-route=model] .target-account-note{display:block}
+ .stage[data-route=model] .target-account-note[hidden]{display:none}
+ .ending .ending-return-conclusion{font-size:16px;line-height:1.7}
+}
+
+#spatial-note[data-carried-relation=true] #spatial-note-body{font:25px/1.3 var(--serif);color:#e3ceac;border-left:1px solid #e3ceac70;padding-left:14px}
+/* Keep the three values aligned even in the compact desktop instrument. */
+#model-readouts[data-selected=true]{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}
+#model-readouts[data-selected=true]>div{display:block!important}
+#model-readouts[data-selected=true] #readout-error{display:flex!important;align-items:baseline}
+#model-readouts[data-selected=true] .target-value-bar{flex:none}
+@media(min-width:1000px){
+ .stage[data-studio=true][data-route=model] .art-column:has(#model-readouts[data-selected=true]){grid-template-rows:44px minmax(0,1fr) 174px}
+}
+@media(min-width:1000px) and (max-height:740px){
+ .stage[data-studio=true][data-route=model] .art-column:has(#model-readouts[data-selected=true]){grid-template-rows:44px minmax(0,1fr) 132px}
+ #field-readings #model-readouts[data-selected=true]{gap:4px 14px;padding:0}
+ #field-readings #model-readouts[data-selected=true]>div{padding-bottom:0}
+ #field-readings #model-readouts[data-selected=true] span{font:12px/1.35 var(--sans)}
+ #field-readings #model-readouts[data-selected=true] output{font:13px/1.4 var(--mono)}
+ #field-readings #model-readouts[data-selected=true] .target-value-bar{height:2px;margin-top:3px}
+ #field-readings #model-readouts[data-selected=true] #readout-error{padding-top:3px}
+ #field-readings .readout-top #clear-selection{min-height:24px;padding:0;line-height:1.3}
+}

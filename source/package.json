@@ -1,0 +1,19 @@
+{
+  "name": "geologographia-boundary-conditions",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build-gallery.mjs"
+  },
+  "dependencies": {
+    "three": "0.180.0",
+    "@fontsource/instrument-serif": "5.3.0",
+    "@fontsource/manrope": "5.3.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.10"
+  },
+  "license": "MIT",
+  "author": "Panagiotis Kalantzis",
+  "description": "GeoLogo-Graphia: Boundary Conditions \u2014 interactive web artwork"
+}

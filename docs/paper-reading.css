@@ -1,0 +1,75 @@
+/* A reading of the same paper, available without deciphering the Canvas. */
+.cartography-dialog #map-read-paper{display:inline-flex;align-items:center;gap:8px;min-width:44px;min-height:44px;border:0}
+.paper-reading-dialog[open]{width:min(1040px,calc(100vw - 64px));max-width:none;max-height:calc(100dvh - 48px);padding:24px 38px 34px;background:#eeeadd;color:#293f3c;border:0;overflow:auto;box-sizing:border-box}
+.paper-reading-dialog::backdrop{background:#08110dc9}
+.paper-reading-dialog .paper-reading-header{position:sticky;top:-24px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#eeeadd;padding:8px 0 12px;z-index:1;border-bottom:1px solid #53675455}
+.paper-reading-dialog .paper-reading-header p{font:12px/1.5 var(--sans);letter-spacing:.12em;margin:0}
+.paper-reading-dialog button{font:14px/1.5 var(--sans);min-height:44px;padding:8px 12px;color:#293f3c;border:1px solid #53675470;background:none;cursor:pointer}
+.paper-reading-dialog h2{font:clamp(32px,4vw,48px)/1.08 var(--serif);margin:22px 0 28px}
+.paper-reading-dialog h2:focus{outline:0}
+.paper-reading-dialog h3{font:27px/1.15 var(--serif);margin:0 0 16px}
+.paper-reading-dialog h4{font:16px/1.5 var(--sans);font-weight:500;margin:18px 0 8px}
+.paper-reading-dialog p,.paper-reading-dialog li,.paper-reading-dialog dt,.paper-reading-dialog dd{font:16px/1.65 var(--sans);overflow-wrap:anywhere}
+.paper-reading-dialog p{margin:0 0 14px}
+.paper-reading-dialog :is(p,li,dt,dd,caption,th,td,summary){color:#293f3c}
+.paper-reading-dialog .paper-reading-header p{color:#536754}
+.paper-reading-dialog .paper-reading-question{font:clamp(30px,3.7vw,43px)/1.15 var(--serif);margin-bottom:26px}
+.paper-reading-dialog .paper-reading-response{white-space:pre-wrap}
+.paper-reading-dialog #map-reading-content{display:grid;grid-template-columns:1fr 1fr;gap:30px 42px}
+.paper-reading-dialog #map-reading-content>section{min-width:0;border-top:1px solid #53675455;padding-top:20px}
+.paper-reading-dialog #map-reading-content>section:first-child{grid-column:1/-1;max-width:760px;border:0;padding:0}
+.paper-reading-dialog ol{padding-left:22px;margin:20px 0 0}
+.paper-reading-dialog li{padding:0 0 18px 12px;border-left:3px solid;margin-bottom:14px}
+.paper-reading-dialog li p{font-size:14px;margin:5px 0}
+.paper-reading-dialog a{color:#293f3c;text-underline-offset:4px;display:inline-block;padding:8px 0;min-height:24px}
+.paper-reading-dialog dl{display:grid;grid-template-columns:36px minmax(0,1fr);gap:6px 12px;margin:18px 0 0}
+.paper-reading-dialog dt{font-weight:500}.paper-reading-dialog dd{margin:0}
+.paper-reading-dialog details{border-top:1px solid #53675455;border-bottom:1px solid #53675455;padding:14px 0;margin:20px 0}
+.paper-reading-dialog summary{font:15px/1.6 var(--sans);cursor:pointer;padding:6px 0;overflow-wrap:anywhere}
+.paper-reading-dialog table{border-collapse:collapse;width:100%;table-layout:fixed;font:14px/1.6 var(--sans);margin:16px 0}
+.paper-reading-dialog caption{text-align:left;margin:0 0 12px;font-size:13px}
+.paper-reading-dialog th,.paper-reading-dialog td{border-bottom:1px solid #53675455;padding:10px 8px 10px 0;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.paper-reading-dialog th{font-weight:500}.paper-reading-dialog td{font-variant-numeric:tabular-nums}
+.paper-reading-dialog th:first-child{width:34%}
+.paper-reading-dialog .paper-reading-actions{display:flex;flex-wrap:wrap;gap:12px;border-top:1px solid #53675470;margin-top:28px;padding-top:20px}
+.paper-reading-dialog :is(button,a,summary):focus-visible{outline:2px solid #293f3c;outline-offset:3px}
+@media(max-width:999px){
+ .cartography-dialog #map-read-paper span{display:none}
+ dialog.cartography-dialog[open][data-live-composition=true] .map-header-actions{gap:4px}
+ .cartography-dialog #map-read-paper{justify-content:center;padding:6px;width:44px}
+ .paper-reading-dialog[open]{inset:0;margin:0;width:100vw;max-width:100vw;height:var(--visible-height,100dvh);max-height:var(--visible-height,100dvh);padding:14px 20px 30px}
+ .paper-reading-dialog .paper-reading-header{top:-14px;padding-top:8px}
+ .paper-reading-dialog .paper-reading-header p{font-size:11px;letter-spacing:.06em}
+ .paper-reading-dialog #map-reading-content{display:block}
+ .paper-reading-dialog #map-reading-content>section{margin-top:26px;padding-top:22px}
+ .paper-reading-dialog p,.paper-reading-dialog li,.paper-reading-dialog dt,.paper-reading-dialog dd{font-size:16px}
+ .paper-reading-dialog .paper-reading-question{font-size:32px}
+ .paper-reading-dialog .paper-reading-actions{flex-direction:column}
+}
+@media(max-width:360px){
+ dialog.cartography-dialog[open][data-live-composition=true]>.map-header h2{font-size:21px}
+ dialog.cartography-dialog[open][data-live-composition=true] .map-header-actions #map-close{min-width:44px;width:44px;padding:4px}
+}
+/* The departure keeps the artwork, its words and its evidence together. */
+.cartography-dialog .map-package-download{display:flex;align-items:flex-start;flex-direction:column;gap:7px;min-width:0;flex:1 1 100%;padding-bottom:12px;border-bottom:1px solid #53675444}
+.cartography-dialog .map-downloads>#map-png{width:auto;max-width:none;min-height:44px;padding:8px 16px;background:#35483d;color:#eeeadd;border:0;font:14px/1.5 var(--sans)}
+.cartography-dialog .map-package-download #map-package,.cartography-dialog #map-package-save{display:inline-flex;align-items:center;justify-content:center;width:auto;min-height:44px;box-sizing:border-box;padding:8px 16px;border:0;background:#35483d;color:#eeeadd;font:14px/1.5 var(--sans);text-decoration:none;white-space:nowrap}
+.cartography-dialog .map-package-download p{font:12px/1.5 var(--sans);color:#405b49;margin:0;max-width:29ch}
+.cartography-dialog .map-individual-files{position:relative;font:14px/1.5 var(--sans);color:#293f3c;margin:0}
+.cartography-dialog .map-individual-files>summary{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;list-style:none;white-space:nowrap}
+.cartography-dialog .map-individual-files>summary:after{content:'+';font:20px/1 var(--sans)}
+.cartography-dialog .map-individual-files[open]>summary:after{content:'−'}
+.cartography-dialog .map-file-links{position:absolute;right:0;bottom:calc(100% + 10px);width:330px;max-width:calc(100vw - 48px);max-height:calc(100dvh - 170px);overflow:auto;padding:16px;background:#eeeadd;border-top:1px solid #53675488;box-shadow:0 -12px 26px #293f3c17;box-sizing:border-box;z-index:8;display:flex;flex-wrap:wrap;gap:8px}
+.cartography-dialog .map-file-links p{flex:1 1 100%;font:13px/1.6 var(--sans);color:#405b49;margin:0 0 5px}
+.cartography-dialog .map-file-links button,.cartography-dialog .map-file-links a{min-width:0;max-width:none;min-height:44px;flex:1 1 auto;width:auto!important;font-size:14px!important}
+.cartography-dialog #map-package:focus-visible,.cartography-dialog #map-package-save:focus-visible,.cartography-dialog .map-individual-files>summary:focus-visible{outline:2px solid #35483d;outline-offset:3px}
+@media(max-width:999px){
+ dialog.cartography-dialog[open][data-live-composition=true]>.map-downloads{align-items:flex-start;gap:12px 20px;padding-bottom:20px}
+ .cartography-dialog .map-downloads>#map-png{width:100%;min-height:48px;font-size:16px}
+ .cartography-dialog .map-package-download #map-package,.cartography-dialog #map-package-save{width:100%;min-height:48px;font-size:16px}
+ .cartography-dialog .map-package-download p{max-width:none;font-size:13px}
+ .cartography-dialog .map-individual-files{flex:1 1 100%}
+ .cartography-dialog .map-file-links{position:static;max-width:none;max-height:none;width:100%;overflow:visible;padding:10px 0 0;box-shadow:none;background:none;border:0}
+ .places-dialog .place-list .place-choice-mark{font-size:13px;flex-basis:66px}
+ .places-dialog .place-list .place-choice-copy small{font-size:13px;line-height:1.6}
+}
