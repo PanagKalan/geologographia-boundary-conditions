@@ -194,6 +194,25 @@ IoU with the footprints of section 4.5:
 
 No model used 2008. Corrections of the top surface raise the 2008 score from 0.26 to 0.38–0.47; the direct calibration with seismic-aligned modes (section 4.9) scores best on 2008 and 2010 (0.47 and 0.45). The narrow ridge alone fits the calibration years better than the broad uplift but forecasts worse. Carrying the 2006 footprint forward unchanged still scores 0.69 for 2008 and 0.48 for 2010, so none of the simulations forecasts better than persistence. On 2010 the gap has narrowed to 0.03; on 2008 it remains 0.22.
 
+### 4.11 Does the south-western footprint belong to Layer 9?
+
+No calibration reproduces the south-western part of the seismic footprint (section 4.9). Two explanations were tested.
+
+*Thin CO₂ below the 0.5 m threshold.* The calibrated model was scored at thresholds from 0.05 to 1 m. The 2008 and 2010 scores change by at most 0.02, and the model holds no CO₂ in the south-western area (south of 6,470.9 km and west of 438.8 km, dashed in Figure 10) until 2010, and then only 0.02–0.09 km² of it. The threshold is not the cause.
+
+*Signal from below Layer 9.* The footprints were recomputed in 16 ms windows starting 0 to 40 ms below the top of the Sand Wedge (the study uses 16 ms; the top of the Utsira Formation, under the thick shale, lies about 29 m deeper). The northern tongue, which exists only in Layer 9, is strongest at 16–24 ms and has vanished at 40 ms. The south-western signal behaves the other way: its area grows steadily with depth, from 0.12 to 0.34 km² in 2010 and from 0.03 to 0.17 km² in 2008, and its mean amplitude rises with it (Figure 10). This points to Layer 8 or deeper CO₂ seen through the window, not to Layer 9. The south-western area makes up 0.08 of 1.17 km² of the 2008 footprint and 0.20 of 1.70 km² of the 2010 footprint.
+
+The forecast scores were recomputed with the footprints restricted in two ways: outside the south-western area, and only where the 16 ms window is at least as strong as the 40 ms window (signal dominated by shallow reflections).
+
+| IoU | 2008 full | 2008 outside SW | 2008 shallow | 2010 full | 2010 outside SW | 2010 shallow |
+|---|---|---|---|---|---|---|
+| Reference run | 0.26 | 0.27 | 0.22 | 0.24 | 0.26 | 0.20 |
+| Ridge and nine modes (section 4.8) | 0.44 | 0.47 | 0.39 | 0.41 | 0.44 | 0.37 |
+| Ridge and seismic-aligned modes (section 4.9) | 0.47 | 0.49 | 0.43 | 0.45 | 0.50 | **0.42** |
+| 2006 footprint carried forward | **0.69** | **0.72** | **0.59** | **0.48** | **0.52** | 0.40 |
+
+The ranking of the simulations does not change. Against persistence, the 2010 forecast is within 0.03 under every footprint definition and slightly ahead when only the shallow-dominated footprint is used; the 2008 forecast is 0.16–0.23 behind under all three. The south-western footprint is therefore best read as signal from below Layer 9, and it is not what separates the simulations from persistence in 2008.
+
 ## 5. Interpretation
 
 1. The surrogate does what it is built for when the inputs act smoothly: it emulates the simulator accurately and quickly (sections 4.2, 4.4, 4.6) and makes calibration cheap. For a feature one or two cells wide it overstates its own skill (section 4.7), so every calibrated result here was re-run in the simulator.
@@ -201,11 +220,13 @@ No model used 2008. Corrections of the top surface raise the 2008 score from 0.2
 3. The main error lies in the simulator's caprock surface, not in the surrogate or in the global parameters. Global parameters cannot move the plume across the saddle (section 4.1). A local uplift at the saddle, found from the 2001–2006 surveys alone, improves the 2008 and 2010 forecasts by about half (section 4.10). A narrow ridge where the seismic shows the path reproduces the northern tongue and gives a CO₂ density consistent with gravity data, but it does not forecast better (section 4.7): the remaining error lies in the main body of the plume. This agrees with Nilsen et al. (2017), who adjusted the topography itself to match Layer 9.
 4. The CO₂ enters Layer 9 only through the main chimney, so an extra feeder does not explain the mismatch.
 5. Better fit to the calibration years does not by itself mean a better forecast (sections 4.6–4.7). Correcting the main body as well, with the simulator in the loop, gives the best forecasts (sections 4.8–4.9): 2008 IoU 0.47 against 0.26 for the reference.
-6. Against persistence, the fairest yardstick for a forecast two or four years ahead, every simulation tested here still has negative skill (best 0.47 and 0.45 against 0.69 and 0.48). Even with the main body free to move by ±15 m and a density no longer held at a bound, the south-western spread is not reproduced, which suggests that part of the remaining error is not in the top surface (for example thin CO₂ below the 0.5 m threshold, or the footprint picking up signal from the layer below).
+6. Against persistence, the fairest yardstick for a forecast two or four years ahead, no simulation tested here has clear positive skill (best 0.47 and 0.45 against 0.69 and 0.48). In 2010 the best calibration is level with persistence within ±0.03 under three footprint definitions; in 2008 it is 0.16–0.23 behind under all of them (section 4.11).
+7. The south-western part of the seismic footprint, which no calibration reproduces, grows with window depth while the Layer 9 northern tongue fades; it is most likely signal from below Layer 9 rather than a missing feature of the simulator (section 4.11).
 
 ## 6. Next steps
 
-- Test whether the south-western footprint reflects thin CO₂ below the 0.5 m threshold or signal from Layer 8, by comparing footprints at several window depths and simulated maps at several thickness thresholds.
+- Pick Layer 9 footprints that exclude Layer 8, for example by subtracting a footprint picked under the thick shale, and repeat the calibrations against them.
+- Find where the 2008 forecast loses most against persistence, year by year and area by area.
 - Tie the CO₂ density to the gravity estimates (about 530 ± 65 kg/m³) as a prior rather than leaving it free; the calibrations settle at 380–410 kg/m³, below that range.
 - Report forecast skill against persistence as the main score in any comparison of plume models.
 - Add capillary and thermal effects.
@@ -223,6 +244,8 @@ Requirements: MATLAB (tested with R2026b, no extra toolboxes) and MRST 2026a wit
 Topography studies: `topo_pipeline` (broad uplift; results in `results_topo/`) and `chan_pipeline` (narrow ridge; `results_chan/`), each with 161 runs and the calibration, then `topo_figures`.
 
 Direct calibration: `cem_pipeline` starts three `cem_worker` processes and the master `cem_calibrate` (settings in `cem_setup`; results in `results_cem/`), then `cem_test` and `cem_figure`. The environment variable `L9_CEM` chooses the configuration: `grid` (section 4.8, the default) or `aligned` (section 4.9, results in `results_cem_aligned/`).
+
+Window and threshold tests (section 4.11): `l9_window_test`, then `l9_window_scores`, after the seismic footprints and both direct calibrations.
 
 Seismic footprints: place the full-stack SEG-Y files of the *Sleipner 4D Seismic Dataset* in `data/seismic4d/` and the benchmark's velocity and surface files in `data/Sleipner2019/`, then run `l9_seismic_maps` and `l9_seismic_test`.
 
