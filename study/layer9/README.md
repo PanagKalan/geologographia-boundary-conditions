@@ -3,9 +3,9 @@
 Code, summary results and figures for the study described in [`research/LAYER9_STUDY.md`](../../research/LAYER9_STUDY.md).
 
 - `scripts/`: MATLAB scripts (MRST 2026a with co2lab). Start with `build_layer9_grid`, then `make_design`, `run_ensemble`, `analyse_ensemble`, `calibrate_forecast`, `verify_posterior`, `make_figures`.
-- Topography study: `make_design_topo`, `topo_pipeline`, `topo_calibrate`, `topo_figures`. Seismic footprints: `l9_segy` (reader), `l9_zmap` (grid reader), `l9_seismic_maps`, `l9_seismic_test`.
-- `results/`: `summary.json` and `calibration_summary.json` (first ensemble), `topo_summary.json` (topography study), `seismic_test.json` (scores against the seismic footprints).
-- `figures/`: the six figures.
+- Topography studies: `make_design_topo`, `topo_pipeline`, `make_design_chan`, `chan_pipeline`, `topo_calibrate`, `topo_figures`. Seismic footprints: `l9_segy` (reader), `l9_zmap` (grid reader), `l9_seismic_maps`, `l9_seismic_test`.
+- `results/`: `summary.json` and `calibration_summary.json` (first ensemble), `topo_summary.json` (broad uplift), `chan_summary.json` (narrow ridge), `seismic_test.json` (scores against the seismic footprints).
+- `figures/`: the seven figures.
 
 The input data are not included. Download the Sleipner 2019 Benchmark Model (doi:10.11582/2020.00004) from CO2DataShare under its licence and place it in `data/Sleipner2019/`. The observed thickness maps are distributed with MRST co2lab. The seismic cubes come from the *Sleipner 4D Seismic Dataset* (doi:10.11582/2020.00005), under the same licence; only the full stacks are needed. `l9_paths.m` expects MRST in `Downloads/mrst-2026a`; change `p.mrst` if it is elsewhere.
 

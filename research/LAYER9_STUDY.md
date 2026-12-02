@@ -136,7 +136,25 @@ The posterior places an uplift of 12–29 m (median 23 m) about 300 m wide at ab
 
 Figure 6 shows the limit. The correction moves the simulated plume north, but a smooth uplift hundreds of metres wide cannot open a channel 100–200 m wide, so the northern tongue seen from 2004 onwards is still missing.
 
-### 4.7 Out-of-sample test against the seismic footprints, including 2008
+### 4.7 A narrow ridge along the seismic path
+
+A third ensemble of 161 runs replaced the broad uplift by a narrow north–south ridge in the top surface, starting at northing 6,471.5 km. Its height (0–30 m), Gaussian half-width (40–200 m), easting (438.7–439.2 km) and northern end (6,472.3–6,473.8 km) were uncertain, together with the tilt, CO₂ density and permeability (multiplier now 0.1–4). The prior box was set from the 2001–2006 surveys only, and the calibration again used 2001–2006 only.
+
+| Posterior (5% / median / 95%) | Value |
+|---|---|
+| Ridge height (m) | 20 / 26 / 30 |
+| Ridge half-width (m) | 43 / 81 / 139 |
+| Ridge easting (km) | 438.81 / 438.90 / 438.96 |
+| Northern end (km) | 6,472.4 / 6,473.2 / 6,473.8 |
+| North–south tilt (m/km) | 1 / 11 / 14 |
+| CO₂ density (kg/m³) | 412 / 519 / 657 |
+| Permeability multiplier | 0.23 / 0.53 / 1.09 |
+
+The calibration places the ridge where the seismic shows the path (figure 7), and it reproduces the northern tongue in 2004, 2008 and 2010. The posterior density (median 519 kg/m³) agrees with the seafloor-gravity estimate of Nooner et al. (2007), about 530 ± 65 kg/m³, and is close to the history match of Nilsen et al. (about 475 kg/m³). Permeability no longer sits at the edge of its range.
+
+The fit to the calibration years improves, but the forecast does not. The ten posterior samples re-run in the simulator score 0.56 / 0.51 / 0.43 on 2001 / 2004 / 2006 and 0.30 on the 2010 map, below the broad uplift (0.35). Here the surrogate overstates its own forecast (0.38 predicted against 0.30 simulated), because 161 runs are too few for an emulator to resolve a feature only one or two cells wide. The remaining error lies in the main body of the plume: the observed CO₂ spreads south and west of the entry point more than any run does, and the simulated plume extends west at 6,472–6,472.5 km where little CO₂ is seen.
+
+### 4.8 Out-of-sample test against the seismic footprints, including 2008
 
 IoU with the footprints of section 4.5:
 
@@ -144,23 +162,25 @@ IoU with the footprints of section 4.5:
 |---|---|---|---|---|---|---|
 | Reference run | 0.14 | 0.40 | 0.40 | 0.32 | **0.26** | 0.24 |
 | Global calibration (section 4.4), posterior median | 0.15 | 0.43 | 0.42 | 0.34 | **0.28** | 0.25 |
-| Topographic calibration (section 4.6), posterior median | 0.13 | 0.49 | 0.51 | 0.46 | **0.40** | 0.37 |
+| Broad uplift (section 4.6), posterior median | 0.13 | 0.49 | 0.51 | 0.46 | **0.40** | 0.37 |
+| Narrow ridge (section 4.7), posterior median | 0.13 | 0.54 | 0.54 | 0.47 | **0.38** | 0.31 |
 | 2006 seismic footprint carried forward | | | | | **0.69** | 0.48 |
 
-No model used 2008. The topographic correction raises the 2008 score from 0.26 to 0.40, the largest gain of any change tested. Carrying the 2006 footprint forward unchanged still scores 0.69 for 2008 and 0.48 for 2010, so none of the simulations forecasts better than persistence.
+No model used 2008. A correction of the top surface raises the 2008 score from 0.26 to 0.38–0.40, the largest gain of any change tested. The narrow ridge fits the calibration years best but does not forecast better than the broad uplift. Carrying the 2006 footprint forward unchanged still scores 0.69 for 2008 and 0.48 for 2010, so none of the simulations forecasts better than persistence.
 
 ## 5. Interpretation
 
-1. The surrogate does what it is built for: it emulates the simulator accurately and quickly (sections 4.2, 4.4, 4.6), and it makes calibration cheap.
+1. The surrogate does what it is built for when the inputs act smoothly: it emulates the simulator accurately and quickly (sections 4.2, 4.4, 4.6) and makes calibration cheap. For a feature one or two cells wide it overstates its own skill (section 4.7), so every calibrated result here was re-run in the simulator.
 2. It does not forecast beyond its training period better than simple scaling (section 4.3).
-3. The main error lies in the simulator's caprock surface, not in the surrogate or in the global parameters. Global parameters cannot move the plume across the saddle (section 4.1). A local uplift at the saddle, found from the 2001–2006 surveys alone, improves the 2008 and 2010 forecasts by about half (section 4.7). The seismic shows that the real path is narrower than any smooth correction (section 4.5). This agrees with Nilsen et al. (2017), who adjusted the topography itself to match Layer 9.
+3. The main error lies in the simulator's caprock surface, not in the surrogate or in the global parameters. Global parameters cannot move the plume across the saddle (section 4.1). A local uplift at the saddle, found from the 2001–2006 surveys alone, improves the 2008 and 2010 forecasts by about half (section 4.8). A narrow ridge where the seismic shows the path reproduces the northern tongue and gives a CO₂ density consistent with gravity data, but it does not forecast better (section 4.7): the remaining error lies in the main body of the plume. This agrees with Nilsen et al. (2017), who adjusted the topography itself to match Layer 9.
 4. The CO₂ enters Layer 9 only through the main chimney, so an extra feeder does not explain the mismatch.
-5. Against persistence, the fairest yardstick for a forecast two or four years ahead, every simulation tested here has negative skill.
+5. Better fit to the calibration years does not mean a better forecast (sections 4.6–4.8).
+6. Against persistence, the fairest yardstick for a forecast two or four years ahead, every simulation tested here has negative skill.
 
 ## 6. Next steps
 
-- Calibrate the top surface at the resolution of the seismic (for example, a channel or a few spatial modes along the observed path) rather than a single smooth uplift.
-- Use the 2008 and 2010 seismic footprints only for testing, as here.
+- Combine the ridge with a correction of the main body (for example spatial modes of the top surface near the entry point), and test the resulting forecast against 2008 and 2010 only.
+- Train the surrogate on more runs near the posterior, or calibrate the narrow-feature models directly with the simulator, since the emulator cannot resolve them with 161 runs.
 - Add capillary and thermal effects once the topography is resolved.
 
 ## 7. Reproducing
@@ -173,7 +193,7 @@ Requirements: MATLAB (tested with R2026b, no extra toolboxes) and MRST 2026a wit
 
 `run_pipeline_after` runs steps 2 and 3 in sequence. Random seeds are fixed in the scripts.
 
-Topography study: `topo_pipeline` (design, 161 runs, calibration; results in `results_topo/`), then `topo_figures`.
+Topography studies: `topo_pipeline` (broad uplift; results in `results_topo/`) and `chan_pipeline` (narrow ridge; `results_chan/`), each with 161 runs and the calibration, then `topo_figures`.
 
 Seismic footprints: place the full-stack SEG-Y files of the *Sleipner 4D Seismic Dataset* in `data/seismic4d/` and the benchmark's velocity and surface files in `data/Sleipner2019/`, then run `l9_seismic_maps` and `l9_seismic_test`.
 

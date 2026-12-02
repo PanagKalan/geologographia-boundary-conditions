@@ -9,12 +9,14 @@ M = struct();
 r1 = load(fullfile(p.results, 'runs', 'run_001.mat')); M.reference = score(double(r1.h));
 v = load(fullfile(p.results, 'posterior_verified.mat'));
 M.global_posterior_median = median(cell2mat(arrayfun(@(i) score(v.H(:, :, i)), (1:size(v.H, 3))', 'UniformOutput', false)), 1);
-tf = fullfile(p.base, 'results_topo', 'topo_calibration.mat');
-if exist(tf, 'file')
+studies = {'results_topo', 'topo'; 'results_chan', 'channel'};
+for st = 1:size(studies, 1)
+    tf = fullfile(p.base, studies{st, 1}, 'topo_calibration.mat');
+    if ~exist(tf, 'file'), continue; end
     t = load(tf);
-    M.topo_posterior_median = median(cell2mat(arrayfun(@(i) score(t.Hv(:, :, i)), (1:size(t.Hv, 3))', 'UniformOutput', false)), 1);
-    setenv('L9_RESULTS', 'results_topo'); rb = load(fullfile(p.base, 'results_topo', 'runs', sprintf('run_%03d.mat', t.T.rank_best_run))); setenv('L9_RESULTS', '');
-    M.topo_rank_best = score(double(rb.h));
+    M.([studies{st, 2} '_posterior_median']) = median(cell2mat(arrayfun(@(i) score(t.Hv(:, :, i)), (1:size(t.Hv, 3))', 'UniformOutput', false)), 1);
+    rb = load(fullfile(p.base, studies{st, 1}, 'runs', sprintf('run_%03d.mat', t.T.rank_best_run)));
+    M.([studies{st, 2} '_rank_best']) = score(double(rb.h));
 end
 k6 = find(years == 2006); k8 = find(years == 2008); k10 = find(years == 2010);
 M.persistence_2006 = nan(1, numel(years)); M.persistence_2006(k8) = l9_metrics(double(sv(k6).foot), double(sv(k8).foot), A, 0.5).iou;

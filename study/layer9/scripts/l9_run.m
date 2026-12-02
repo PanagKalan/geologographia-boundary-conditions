@@ -5,17 +5,22 @@ function out = l9_run(S, prm)
 % scaling of top-surface relief about its mean), qmult (inflow multiplier).
 % Optional topographic correction: tiltN, tiltE (m per km; positive raises the
 % surface towards north/east), bumpA (m uplift of a Gaussian of width bumpS,
-% in m, centred at bumpX, bumpY).
+% in m, centred at bumpX, bumpY); chanA (m uplift along a north-south strip of
+% Gaussian half-width chanW at easting chanX, between northings chanY0 and
+% chanY1, tapering off beyond its ends).
 % Returns CO2 column height at mid-year of each year 1999-2010.
 Gt = S.Gt; rock2D = S.rock2D;
 zm = mean(Gt.cells.z);
 Gt.cells.z = zm + prm.relief * (Gt.cells.z - zm);
 Gt.faces.z = zm + prm.relief * (Gt.faces.z - zm);
-d = struct('tiltN', 0, 'tiltE', 0, 'bumpA', 0, 'bumpX', 0, 'bumpY', 0, 'bumpS', 1);
+d = struct('tiltN', 0, 'tiltE', 0, 'bumpA', 0, 'bumpX', 0, 'bumpY', 0, 'bumpS', 1, ...
+           'chanA', 0, 'chanX', 0, 'chanY0', 0, 'chanY1', 0, 'chanW', 1);
 fn = fieldnames(d); for k = 1:numel(fn), if ~isfield(prm, fn{k}), prm.(fn{k}) = d.(fn{k}); end, end
 x0 = mean(Gt.cells.centroids(:, 1)); y0 = mean(Gt.cells.centroids(:, 2));
 dz = @(c) -prm.tiltN * (c(:, 2) - y0) / 1e3 - prm.tiltE * (c(:, 1) - x0) / 1e3 ...
-          - prm.bumpA * exp(-((c(:, 1) - prm.bumpX).^2 + (c(:, 2) - prm.bumpY).^2) / (2 * prm.bumpS^2));
+          - prm.bumpA * exp(-((c(:, 1) - prm.bumpX).^2 + (c(:, 2) - prm.bumpY).^2) / (2 * prm.bumpS^2)) ...
+          - prm.chanA * exp(-(c(:, 1) - prm.chanX).^2 / (2 * prm.chanW^2)) ...
+            .* exp(-max(0, max(prm.chanY0 - c(:, 2), c(:, 2) - prm.chanY1)).^2 / (2 * prm.chanW^2));
 Gt.cells.z = Gt.cells.z + dz(Gt.cells.centroids);
 Gt.faces.z = Gt.faces.z + dz(Gt.faces.centroids);
 rock2D.perm = rock2D.perm * prm.kmult;

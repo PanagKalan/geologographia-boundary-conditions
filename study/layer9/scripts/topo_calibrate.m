@@ -1,7 +1,9 @@
-%TOPO_CALIBRATE Calibration on 2001-2006 and forecast of 2010 for the
-% topography study (same procedure as calibrate_forecast.m), followed by a
-% simulator check of the ten best posterior samples.
-setenv('L9_RESULTS', 'results_topo'); p = l9_paths(); evalc('S = l9_setup();'); E = l9_load_ensemble();
+%TOPO_CALIBRATE Calibration on 2001-2006 and forecast of 2010 for a topography
+% study (folder from L9_STUDY, default results_topo), with the procedure of
+% calibrate_forecast.m, followed by a simulator check of the ten best
+% posterior samples.
+study = getenv('L9_STUDY'); if isempty(study), study = 'results_topo'; end
+setenv('L9_RESULTS', study); p = l9_paths(); evalc('S = l9_setup();'); E = l9_load_ensemble();
 d = load(fullfile(p.results, 'ensemble_design.mat')); nv = d.nvar;
 A = S.cellArea; thr = 0.5; n = numel(E.ids); yi = @(y) find(S.years == y); nc = S.Gt.cells.num;
 cal = [2001 2004 2006]; jc = arrayfun(@(y) find(S.obsYears == y), cal);
@@ -42,7 +44,7 @@ for k = 1:nv, T.posterior.(d.names{k}) = q(postX(:, k)); end
 % 3. Simulator check of the ten best posterior samples
 V = nan(10, 5); Hv = zeros(nc, numel(S.years), 10);
 for i = 1:10
-    prm = cell2struct(num2cell([postX(i, :), 1 1 1]), d.names, 2);
+    prm = cell2struct(num2cell([postX(i, :), d.X(1, nv + 1:end)]), d.names, 2);
     try
         evalc('out = l9_run(S, prm);'); Hv(:, :, i) = out.h;
         for j = 1:4, V(i, j) = io(out.h(:, yi(S.obsYears(j))), S.obsH(:, j)); end
