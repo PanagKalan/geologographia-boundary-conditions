@@ -2,7 +2,7 @@
 % against the published maps and the seismic footprints, including 2008.
 setenv('L9_RESULTS', ''); p = l9_paths(); evalc('S = l9_setup();'); A = S.cellArea; C = cem_setup();
 q = load(fullfile(p.results, 'seismic_footprints.mat')); sv = q.out(~strcmp({q.out.processing}, 'p07') | [q.out.year] ~= 2001);
-rc = fullfile(p.base, 'results_cem'); H = load(fullfile(rc, 'cem_history.mat')); ng = C.ngen + 1;
+rc = fullfile(p.base, C.folder); H = load(fullfile(rc, 'cem_history.mat')); ng = C.ngen + 1;
 iou = @(h, o) l9_metrics(double(h), double(o), A, 0.5).iou; yi = @(y) find(S.years == y);
 R = struct(); lab = {'mean', 'best'};
 for k = 1:2

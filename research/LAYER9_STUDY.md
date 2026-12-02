@@ -166,7 +166,19 @@ The objective fell from 0.50 to 0.44 and levelled off after about ten generation
 
 Figure 8 shows that the northern tongue and the eastern edge now follow the seismic, but the southern and south-western part of the plume is still missing.
 
-### 4.9 Out-of-sample test against the seismic footprints, including 2008
+### 4.9 Direct calibration with modes aligned to the seismic
+
+The second direct calibration addressed the two limits of section 4.8. The density range was opened to 250–800 kg/m³. The fixed 3 × 3 grid was replaced by sixteen modes on a 4 × 4 grid with 450 m spacing, moved south over the main body of the plume (each between −15 and +15 m), and one further mode was shaped like the 2006 seismic footprint, smoothed over 150 m, so that the correction can follow the outline the last calibration survey shows. The ridge, the objective and the calibration years were unchanged; 2008 and 2010 were again kept for testing. The search ran 18 generations of 16 simulations (288 runs, about 4.3 hours with three in parallel).
+
+The objective fell from 0.49 to 0.43, slightly below the 0.44 of section 4.8. The density settled at 383 kg/m³, inside the new range rather than at a bound, and the permeability multiplier at 0.58. The footprint-shaped mode took most of the weight (+9.4 m); the grid modes mostly lower the surface by 2–10 m south and west of the entry point.
+
+| | 2001 | 2004 | 2006 | 2010 | 2010 outline |
+|---|---|---|---|---|---|
+| Published maps, final mean | 0.57 | 0.61 | 0.53 | 0.43 | 0.43 |
+
+Figure 9 shows a tighter fit of the eastern edge and the northern tongue, but the south-western part of the plume, below about 6,471 km, is still not reached. The footprint-shaped mode carries information from the 2006 survey into the topography, so part of the gain in the forecast years is persistence carried by the model; no 2008 or 2010 data were used.
+
+### 4.10 Out-of-sample test against the seismic footprints, including 2008
 
 IoU with the footprints of section 4.5:
 
@@ -177,23 +189,24 @@ IoU with the footprints of section 4.5:
 | Broad uplift (section 4.6), posterior median | 0.13 | 0.49 | 0.51 | 0.46 | **0.40** | 0.37 |
 | Narrow ridge (section 4.7), posterior median | 0.13 | 0.54 | 0.54 | 0.47 | **0.38** | 0.31 |
 | Ridge and nine modes, direct calibration (section 4.8) | 0.25 | 0.57 | 0.63 | 0.54 | **0.44** | 0.41 |
+| Ridge and seismic-aligned modes, direct calibration (section 4.9) | 0.22 | 0.56 | 0.64 | 0.56 | **0.47** | 0.45 |
 | 2006 seismic footprint carried forward | | | | | **0.69** | 0.48 |
 
-No model used 2008. Corrections of the top surface raise the 2008 score from 0.26 to 0.38–0.44; the direct calibration of section 4.8 scores best on 2008 and 2010 (0.44 and 0.41). The narrow ridge alone fits the calibration years better than the broad uplift but forecasts worse. Carrying the 2006 footprint forward unchanged still scores 0.69 for 2008 and 0.48 for 2010, so none of the simulations forecasts better than persistence.
+No model used 2008. Corrections of the top surface raise the 2008 score from 0.26 to 0.38–0.47; the direct calibration with seismic-aligned modes (section 4.9) scores best on 2008 and 2010 (0.47 and 0.45). The narrow ridge alone fits the calibration years better than the broad uplift but forecasts worse. Carrying the 2006 footprint forward unchanged still scores 0.69 for 2008 and 0.48 for 2010, so none of the simulations forecasts better than persistence. On 2010 the gap has narrowed to 0.03; on 2008 it remains 0.22.
 
 ## 5. Interpretation
 
 1. The surrogate does what it is built for when the inputs act smoothly: it emulates the simulator accurately and quickly (sections 4.2, 4.4, 4.6) and makes calibration cheap. For a feature one or two cells wide it overstates its own skill (section 4.7), so every calibrated result here was re-run in the simulator.
 2. It does not forecast beyond its training period better than simple scaling (section 4.3).
-3. The main error lies in the simulator's caprock surface, not in the surrogate or in the global parameters. Global parameters cannot move the plume across the saddle (section 4.1). A local uplift at the saddle, found from the 2001–2006 surveys alone, improves the 2008 and 2010 forecasts by about half (section 4.9). A narrow ridge where the seismic shows the path reproduces the northern tongue and gives a CO₂ density consistent with gravity data, but it does not forecast better (section 4.7): the remaining error lies in the main body of the plume. This agrees with Nilsen et al. (2017), who adjusted the topography itself to match Layer 9.
+3. The main error lies in the simulator's caprock surface, not in the surrogate or in the global parameters. Global parameters cannot move the plume across the saddle (section 4.1). A local uplift at the saddle, found from the 2001–2006 surveys alone, improves the 2008 and 2010 forecasts by about half (section 4.10). A narrow ridge where the seismic shows the path reproduces the northern tongue and gives a CO₂ density consistent with gravity data, but it does not forecast better (section 4.7): the remaining error lies in the main body of the plume. This agrees with Nilsen et al. (2017), who adjusted the topography itself to match Layer 9.
 4. The CO₂ enters Layer 9 only through the main chimney, so an extra feeder does not explain the mismatch.
-5. Better fit to the calibration years does not by itself mean a better forecast (sections 4.6–4.7). Correcting the main body as well, with the simulator in the loop, gives the best forecast of all (section 4.8): 2008 IoU 0.44 against 0.26 for the reference.
-6. Against persistence, the fairest yardstick for a forecast two or four years ahead, every simulation tested here still has negative skill (best 0.44 and 0.41 against 0.69 and 0.48).
+5. Better fit to the calibration years does not by itself mean a better forecast (sections 4.6–4.7). Correcting the main body as well, with the simulator in the loop, gives the best forecasts (sections 4.8–4.9): 2008 IoU 0.47 against 0.26 for the reference.
+6. Against persistence, the fairest yardstick for a forecast two or four years ahead, every simulation tested here still has negative skill (best 0.47 and 0.45 against 0.69 and 0.48). Even with the main body free to move by ±15 m and a density no longer held at a bound, the south-western spread is not reproduced, which suggests that part of the remaining error is not in the top surface (for example thin CO₂ below the 0.5 m threshold, or the footprint picking up signal from the layer below).
 
 ## 6. Next steps
 
-- Open the density range below 400 kg/m³ or tie it to the gravity estimates, since the direct calibration reached its lower bound.
-- Describe the main body with modes aligned to the seismic (for example, principal components of the 2001–2006 footprints) rather than a fixed grid, and keep 2008 and 2010 for testing only.
+- Test whether the south-western footprint reflects thin CO₂ below the 0.5 m threshold or signal from Layer 8, by comparing footprints at several window depths and simulated maps at several thickness thresholds.
+- Tie the CO₂ density to the gravity estimates (about 530 ± 65 kg/m³) as a prior rather than leaving it free; the calibrations settle at 380–410 kg/m³, below that range.
 - Report forecast skill against persistence as the main score in any comparison of plume models.
 - Add capillary and thermal effects.
 
@@ -209,7 +222,7 @@ Requirements: MATLAB (tested with R2026b, no extra toolboxes) and MRST 2026a wit
 
 Topography studies: `topo_pipeline` (broad uplift; results in `results_topo/`) and `chan_pipeline` (narrow ridge; `results_chan/`), each with 161 runs and the calibration, then `topo_figures`.
 
-Direct calibration: `cem_pipeline` starts three `cem_worker` processes and the master `cem_calibrate` (settings in `cem_setup`; results in `results_cem/`), then `cem_test` and `cem_figure`.
+Direct calibration: `cem_pipeline` starts three `cem_worker` processes and the master `cem_calibrate` (settings in `cem_setup`; results in `results_cem/`), then `cem_test` and `cem_figure`. The environment variable `L9_CEM` chooses the configuration: `grid` (section 4.8, the default) or `aligned` (section 4.9, results in `results_cem_aligned/`).
 
 Seismic footprints: place the full-stack SEG-Y files of the *Sleipner 4D Seismic Dataset* in `data/seismic4d/` and the benchmark's velocity and surface files in `data/Sleipner2019/`, then run `l9_seismic_maps` and `l9_seismic_test`.
 

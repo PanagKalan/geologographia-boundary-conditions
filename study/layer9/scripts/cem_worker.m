@@ -1,7 +1,7 @@
 function cem_worker(id, nw)
-%CEM_WORKER Evaluates the candidates of the direct calibration assigned to
-% worker id (of nw), until the master writes cem_done.flag.
-setenv('L9_RESULTS', 'results_cem'); p = l9_paths(); evalc('S = l9_setup();'); C = cem_setup();
+%CEM_WORKER Evaluates the candidates of the direct calibration (version from
+% L9_CEM) assigned to worker id (of nw), until the master writes cem_done.flag.
+C = cem_setup(); setenv('L9_RESULTS', C.folder); p = l9_paths(); evalc('S = l9_setup();');
 A = S.cellArea; jc = arrayfun(@(y) find(S.obsYears == y), C.cal); yc = arrayfun(@(y) find(S.years == y), C.cal);
 while ~exist(fullfile(p.results, 'cem_done.flag'), 'file')
     g = dir(fullfile(p.results, 'gen_*.mat')); busy = false;

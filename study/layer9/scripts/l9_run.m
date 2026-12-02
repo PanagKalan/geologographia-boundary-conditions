@@ -8,7 +8,8 @@ function out = l9_run(S, prm)
 % in m, centred at bumpX, bumpY); chanA (m uplift along a north-south strip of
 % Gaussian half-width chanW at easting chanX, between northings chanY0 and
 % chanY1, tapering off beyond its ends); rbfA, rbfX, rbfY, rbfS (vectors: m uplift of
-% Gaussian modes of width rbfS centred at rbfX, rbfY).
+% Gaussian modes of width rbfS centred at rbfX, rbfY); extraA, extraF (m uplift times a
+% field given as an interpolant of easting and northing).
 % Returns CO2 column height at mid-year of each year 1999-2010.
 Gt = S.Gt; rock2D = S.rock2D;
 zm = mean(Gt.cells.z);
@@ -16,7 +17,7 @@ Gt.cells.z = zm + prm.relief * (Gt.cells.z - zm);
 Gt.faces.z = zm + prm.relief * (Gt.faces.z - zm);
 d = struct('tiltN', 0, 'tiltE', 0, 'bumpA', 0, 'bumpX', 0, 'bumpY', 0, 'bumpS', 1, ...
            'chanA', 0, 'chanX', 0, 'chanY0', 0, 'chanY1', 0, 'chanW', 1, ...
-           'rbfA', [], 'rbfX', [], 'rbfY', [], 'rbfS', 1);
+           'rbfA', [], 'rbfX', [], 'rbfY', [], 'rbfS', 1, 'extraA', 0, 'extraF', []);
 fn = fieldnames(d); for k = 1:numel(fn), if ~isfield(prm, fn{k}), prm.(fn{k}) = d.(fn{k}); end, end
 x0 = mean(Gt.cells.centroids(:, 1)); y0 = mean(Gt.cells.centroids(:, 2));
 dz = @(c) -prm.tiltN * (c(:, 2) - y0) / 1e3 - prm.tiltE * (c(:, 1) - x0) / 1e3 ...
@@ -64,4 +65,5 @@ u = zeros(size(c, 1), 1);
 for k = 1:numel(prm.rbfA)
     u = u + prm.rbfA(k) * exp(-((c(:, 1) - prm.rbfX(k)).^2 + (c(:, 2) - prm.rbfY(k)).^2) / (2 * prm.rbfS^2));
 end
+if ~isempty(prm.extraF) && prm.extraA ~= 0, u = u + prm.extraA * prm.extraF(c(:, 1), c(:, 2)); end
 end
