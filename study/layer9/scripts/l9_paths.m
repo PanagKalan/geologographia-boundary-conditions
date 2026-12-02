@@ -3,6 +3,9 @@ function p = l9_paths()
 p.base    = fileparts(fileparts(mfilename('fullpath')));
 p.data    = fullfile(p.base, 'data');
 p.results = fullfile(p.base, 'results');
+r = getenv('L9_RESULTS');                     % optional: a second study writes to its own folder
+if ~isempty(r), p.results = fullfile(p.base, r); end
+if ~exist(p.results, 'dir'), mkdir(p.results); end
 p.figures = fullfile(p.base, 'figures');
 p.mrst    = fullfile(getenv('USERPROFILE'), 'Downloads', 'mrst-2026a', 'MRST-2026a');
 if ~exist('mrstModule', 'file')

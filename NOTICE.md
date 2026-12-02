@@ -15,6 +15,13 @@ Parts of the exhibition are **Adapted Material** in the sense of the licence bel
 > Equinor (2020). *Sleipner 2019 Benchmark Model*. CO2DataShare. https://doi.org/10.11582/2020.00004
 > Data owners: Equinor (operator), ExxonMobil Exploration and Production Norway AS, LOTOS Exploration and Production Norge AS, KUFPEC Norway AS and the Norwegian Petroleum Directorate (now the Norwegian Offshore Directorate). Published via SINTEF on behalf of the CSDC project.
 
+The Layer 9 study (`study/layer9/`, `research/LAYER9_STUDY.md`) also shows footprints derived from:
+
+> Equinor (2020). *Sleipner 4D Seismic Dataset*. Prepared by Anne-Kari Furre. CO2DataShare. https://doi.org/10.11582/2020.00005
+> Seismic data acquired for Licence PL046 (1994, 2004, 2006, 2008, 2010) and the SACS project (1999, 2001); processing financed by SACS, CO2Remove and Licence PL046.
+
+No seismic data are included in the repository; only derived footprint maps are shown.
+
 This material is shared under the **Sleipner CO₂ Reference Dataset Licence** (https://co2datashare.org/sleipner-2019-benchmark-model/static/license.pdf), with attribution to The Sleipner Group as §3.3 requires. Any recipient may use it under the same terms. It may not be sold (§3.2).
 
 The licence was reviewed on 2 December 2026. §3.1 permits Adapted Material, and §3.3 permits open sharing with attribution and a notice. Fields marked `public_export_allowed: false` in `research/ml_model_card.json` and `research/frozen_replay_record.json` were set before that review. The exported fields, traces and outlines published here are cleared under §3.3.

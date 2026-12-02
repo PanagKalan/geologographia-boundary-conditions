@@ -12,9 +12,11 @@ Code, results and figures: `study/layer9/`.
 | Interpreted 2010 Layer 9 outline | same dataset (plume boundary polygons) |
 | CO₂ column-height maps, 2001, 2004, 2006 | Chadwick & Noy 2010, distributed with MRST co2lab |
 | CO₂ column-height map, 2010 | Furre & Eiken 2014, distributed with MRST co2lab |
+| Depth surfaces and interval-velocity trends (top of the Sand Wedge = top of Layer 9) | Equinor 2020, *Sleipner 2019 Benchmark Model* |
+| 4D seismic, full stacks 1994 (four processings), 1999, 2001, 2004, 2006, 2008, 2010 | Equinor 2020, *Sleipner 4D Seismic Dataset*, doi:10.11582/2020.00005 |
 | Inflow into Layer 9, 1999–2010 | MRST co2lab Sleipner example (Statoil benchmark data); entry point as in Singh et al. 2010 |
 
-The observed 2010 map and the 2010 outline agree closely (IoU 0.81), which confirms that the two datasets are co-registered. The datasets are not redistributed here. `study/layer9/scripts/build_layer9_grid.m` builds the grid from the downloaded benchmark.
+The observed 2010 map and the 2010 outline agree closely (IoU 0.81), which confirms that the two datasets are co-registered. The CO₂ enters Layer 9 through the main chimney; the two other feeders in the 2019 benchmark reach only Layers 5–8. The datasets are not redistributed here. `study/layer9/scripts/build_layer9_grid.m` builds the grid from the downloaded benchmark.
 
 ## 2. Simulator
 
@@ -102,18 +104,64 @@ Ten posterior samples re-run in the simulator gave a median 2010 IoU of 0.225, a
 
 The early years favour a compact, slowly spreading plume (high density, low permeability, at the lower edge of the prior), whereas the 2010 footprint favours high permeability. No single set of the five global parameters fits both. Calibration on the early surveys therefore improves the 2010 forecast only slightly, from 0.21 to 0.23–0.25.
 
+### 4.5 Footprints picked from the 4D seismic
+
+To test the models on a year that no calibration uses, Layer 9 was mapped directly from the seismic cubes. For each monitor survey, the full-stack difference to the 1994 baseline of the same processing was measured (RMS) in a 16 ms window that follows the top of Layer 9. The window's position is the two-way time of the top surface from the 2019 depth grid and velocity trend, plus a bulk shift. The shift (16 ms), window and threshold (4 times the median RMS) were chosen on the 2001 survey only. Cross-correlating the four 1994 baselines found no time shift between the processings.
+
+| Survey | Area (km²) | IoU with the published map |
+|---|---|---|
+| 1999 | 0.03 | (no published map; first arrival) |
+| 2001 | 0.21 | 0.79 (used to choose the settings) |
+| 2004 | 0.43 | 0.70 |
+| 2006 | 0.81 | 0.81 |
+| 2008 | 1.17 | (no published map) |
+| 2010 | 1.70 | 0.74 (0.78 with the 2010 outline) |
+
+The independent years agree with the published interpretations at IoU 0.70–0.81 (figure 5). The picked footprints are somewhat smaller than the published ones (2010: 1.70 against 2.06 km²) because the threshold is conservative. By 2004 the CO₂ had already crossed the saddle of section 4.1 through a strip only about 100–200 m wide (easting about 438.9–439.0 km) and reached 6,473 km northing.
+
+### 4.6 A low-order correction of the top surface
+
+A second ensemble of 161 runs added a north–south tilt (−5 to 15 m/km) and a Gaussian uplift of the top surface (0–30 m, 150–500 m wide, centred anywhere in a 0.7 × 1.1 km box over the saddle) to CO₂ density (400–800 kg/m³) and permeability (multiplier 0.25–4). Porosity, relief and inflow were fixed. The calibration was the same as in section 4.4: 2001–2006 only.
+
+| Forecast of 2010 (calibrated on 2001–2006) | IoU with 2010 map | IoU with 2010 outline |
+|---|---|---|
+| Reference run | 0.21 | 0.22 |
+| Best-ranked run | 0.33 | 0.34 |
+| Mean of the ten best-ranked runs | 0.37 | 0.38 |
+| Posterior mean (surrogate) | 0.36 | 0.37 |
+| Ten posterior samples, re-run in the simulator (median) | 0.35 | 0.37 |
+| Best run chosen with hindsight (upper bound) | 0.40 | |
+
+The posterior places an uplift of 12–29 m (median 23 m) about 300 m wide at about (438.77, 6,471.87 km), on the saddle, with a northward tilt of up to 14 m/km (median 7). Permeability again sits at the lower edge of its range (multiplier 0.27–0.66). The surrogate again matches the simulator (0.350 predicted, 0.353 simulated).
+
+Figure 6 shows the limit. The correction moves the simulated plume north, but a smooth uplift hundreds of metres wide cannot open a channel 100–200 m wide, so the northern tongue seen from 2004 onwards is still missing.
+
+### 4.7 Out-of-sample test against the seismic footprints, including 2008
+
+IoU with the footprints of section 4.5:
+
+| | 1999 | 2001 | 2004 | 2006 | **2008** | 2010 |
+|---|---|---|---|---|---|---|
+| Reference run | 0.14 | 0.40 | 0.40 | 0.32 | **0.26** | 0.24 |
+| Global calibration (section 4.4), posterior median | 0.15 | 0.43 | 0.42 | 0.34 | **0.28** | 0.25 |
+| Topographic calibration (section 4.6), posterior median | 0.13 | 0.49 | 0.51 | 0.46 | **0.40** | 0.37 |
+| 2006 seismic footprint carried forward | | | | | **0.69** | 0.48 |
+
+No model used 2008. The topographic correction raises the 2008 score from 0.26 to 0.40, the largest gain of any change tested. Carrying the 2006 footprint forward unchanged still scores 0.69 for 2008 and 0.48 for 2010, so none of the simulations forecasts better than persistence.
+
 ## 5. Interpretation
 
-1. The surrogate does what it is built for: it emulates the simulator accurately and quickly (section 4.2), and it makes calibration cheap.
-2. It does not forecast beyond its training period better than simple physical scaling (section 4.3).
-3. The main error sits in the simulator, not in the surrogate. Global parameters cannot move the plume north across the saddle on the 2019 top surface (section 4.1, figure 4). This agrees with Nilsen et al. (2017), who had to adjust the topography itself, as well as permeability and density, to match Layer 9.
-4. Candidate causes, not tested here: (a) local error in the depth-converted top surface around the saddle; (b) additional CO₂ entry points into Layer 9 besides the main chimney; (c) model physics left out (capillarity, heat).
+1. The surrogate does what it is built for: it emulates the simulator accurately and quickly (sections 4.2, 4.4, 4.6), and it makes calibration cheap.
+2. It does not forecast beyond its training period better than simple scaling (section 4.3).
+3. The main error lies in the simulator's caprock surface, not in the surrogate or in the global parameters. Global parameters cannot move the plume across the saddle (section 4.1). A local uplift at the saddle, found from the 2001–2006 surveys alone, improves the 2008 and 2010 forecasts by about half (section 4.7). The seismic shows that the real path is narrower than any smooth correction (section 4.5). This agrees with Nilsen et al. (2017), who adjusted the topography itself to match Layer 9.
+4. The CO₂ enters Layer 9 only through the main chimney, so an extra feeder does not explain the mismatch.
+5. Against persistence, the fairest yardstick for a forecast two or four years ahead, every simulation tested here has negative skill.
 
 ## 6. Next steps
 
-- Calibrate a local topography perturbation (saddle depth, or a few spatial modes of the top surface) together with permeability and density.
-- Add the entry points (feeders) given in the 2019 benchmark.
-- Repeat the forecast test with the full calibrated model.
+- Calibrate the top surface at the resolution of the seismic (for example, a channel or a few spatial modes along the observed path) rather than a single smooth uplift.
+- Use the 2008 and 2010 seismic footprints only for testing, as here.
+- Add capillary and thermal effects once the topography is resolved.
 
 ## 7. Reproducing
 
@@ -125,11 +173,16 @@ Requirements: MATLAB (tested with R2026b, no extra toolboxes) and MRST 2026a wit
 
 `run_pipeline_after` runs steps 2 and 3 in sequence. Random seeds are fixed in the scripts.
 
+Topography study: `topo_pipeline` (design, 161 runs, calibration; results in `results_topo/`), then `topo_figures`.
+
+Seismic footprints: place the full-stack SEG-Y files of the *Sleipner 4D Seismic Dataset* in `data/seismic4d/` and the benchmark's velocity and surface files in `data/Sleipner2019/`, then run `l9_seismic_maps` and `l9_seismic_test`.
+
 ## References
 
 - Alnes, H., et al. 2011. Results from Sleipner gravity monitoring. *Energy Procedia* 4: 5504–5511. doi:10.1016/j.egypro.2011.02.536
 - Chadwick, R. A., and Noy, D. J. 2010. History-matching flow simulations and time-lapse seismic data from the Sleipner CO₂ plume. *Petroleum Geology Conference Series* 7: 1171–1182. doi:10.1144/0071171
 - Equinor. 2020. *Sleipner 2019 Benchmark Model.* doi:10.11582/2020.00004
+- Equinor. 2020. *Sleipner 4D Seismic Dataset.* Prepared by A.-K. Furre. doi:10.11582/2020.00005
 - Furre, A.-K., and Eiken, O. 2014. Dual sensor streamer technology used in Sleipner CO₂ injection monitoring. *Geophysical Prospecting* 62: 1075–1088. doi:10.1111/1365-2478.12120
 - Lie, K.-A. 2019. *An Introduction to Reservoir Simulation Using MATLAB/GNU Octave.* Cambridge University Press. doi:10.1017/9781108591416
 - Nilsen, H. M., et al. 2017. Using sensitivities and vertical-equilibrium models for parameter estimation of CO₂ injection models with application to Sleipner data. *Energy Procedia* 114: 3476–3495. doi:10.1016/j.egypro.2017.03.1478
