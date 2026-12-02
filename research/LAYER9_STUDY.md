@@ -213,6 +213,25 @@ The forecast scores were recomputed with the footprints restricted in two ways: 
 
 The ranking of the simulations does not change. Against persistence, the 2010 forecast is within 0.03 under every footprint definition and slightly ahead when only the shallow-dominated footprint is used; the 2008 forecast is 0.16–0.23 behind under all three. The south-western footprint is therefore best read as signal from below Layer 9, and it is not what separates the simulations from persistence in 2008.
 
+### 4.12 Separating Layer 8, and where the 2008 forecast loses
+
+A footprint of Layer 8 was picked in the same way as the Layer 9 footprint, in a window that follows the top of the Utsira Formation (about 26 ms below the Layer 9 window, from the 2019 depth grid and the 1994 interval-velocity trend). Layer 8 underlies the whole Layer 9 plume and reaches further south-west (Figure 11, blue), where the south-western Layer 9 footprint sits on top of it; this supports section 4.11.
+
+Removing every Layer 9 cell where Layer 8 is picked and stronger does not give a cleaner Layer 9 map. It also removes much of the core of the plume, and the result agrees far less with the published Layer 9 maps (IoU 0.26 / 0.48 / 0.56 / 0.61 in 2001 / 2004 / 2006 / 2010, against 0.79 / 0.70 / 0.81 / 0.74 for the study's footprints). Where both layers hold CO₂, the amplitudes alone cannot separate them, so the study's footprints remain the reference. Against the reduced footprints the ranking is unchanged (2008: 0.42 for the best calibration against 0.58 for persistence; 2010: 0.41 against 0.39).
+
+The 2008 errors of the best calibration (section 4.9) and of persistence were then split by area, against the study's footprint (Figure 11, right):
+
+| km² in 2008 | Observed | Calibration: missed | Calibration: false | Persistence: missed | Persistence: false |
+|---|---|---|---|---|---|
+| North of 6,472.5 km | 0.26 | 0.18 | 0.05 | 0.14 | 0.00 |
+| Path, 6,472–6,472.5 km | 0.12 | 0.03 | 0.02 | 0.03 | 0.00 |
+| Main body, west of 438.6 km | 0.35 | 0.12 | 0.06 | 0.06 | 0.00 |
+| Main body, east of 438.6 km | 0.36 | 0.08 | 0.20 | 0.08 | 0.00 |
+| South of 6,470.9 km | 0.08 | 0.08 | 0.00 | 0.06 | 0.00 |
+| Total | 1.17 | 0.48 | 0.32 | 0.36 | 0.01 |
+
+Persistence makes almost no false alarms, because the plume only grows; its errors are the new ground covered since 2006. The calibration loses in two places. It spreads about 0.2 km² too far east of the entry point, and its northern tongue in 2008 is shorter than the observed tongue was already in 2006 (missing 0.18 km² north of 6,472.5 km against 0.14 for persistence). The simulated CO₂ moves north along the path too slowly and spreads sideways in the main body instead.
+
 ## 5. Interpretation
 
 1. The surrogate does what it is built for when the inputs act smoothly: it emulates the simulator accurately and quickly (sections 4.2, 4.4, 4.6) and makes calibration cheap. For a feature one or two cells wide it overstates its own skill (section 4.7), so every calibrated result here was re-run in the simulator.
@@ -221,12 +240,13 @@ The ranking of the simulations does not change. Against persistence, the 2010 fo
 4. The CO₂ enters Layer 9 only through the main chimney, so an extra feeder does not explain the mismatch.
 5. Better fit to the calibration years does not by itself mean a better forecast (sections 4.6–4.7). Correcting the main body as well, with the simulator in the loop, gives the best forecasts (sections 4.8–4.9): 2008 IoU 0.47 against 0.26 for the reference.
 6. Against persistence, the fairest yardstick for a forecast two or four years ahead, no simulation tested here has clear positive skill (best 0.47 and 0.45 against 0.69 and 0.48). In 2010 the best calibration is level with persistence within ±0.03 under three footprint definitions; in 2008 it is 0.16–0.23 behind under all of them (section 4.11).
-7. The south-western part of the seismic footprint, which no calibration reproduces, grows with window depth while the Layer 9 northern tongue fades; it is most likely signal from below Layer 9 rather than a missing feature of the simulator (section 4.11).
+7. The south-western part of the seismic footprint, which no calibration reproduces, grows with window depth while the Layer 9 northern tongue fades, and lies over the Layer 8 plume; it is most likely signal from below Layer 9 rather than a missing feature of the simulator (sections 4.11–4.12). Amplitudes alone cannot remove Layer 8 where both layers hold CO₂.
+8. What separates the best calibration from persistence in 2008 is the speed of migration along the path: the simulated tongue lags and the main body spreads east instead (section 4.12).
 
 ## 6. Next steps
 
-- Pick Layer 9 footprints that exclude Layer 8, for example by subtracting a footprint picked under the thick shale, and repeat the calibrations against them.
-- Find where the 2008 forecast loses most against persistence, year by year and area by area.
+- Let the calibration change the permeability along the path as well as the topography, so that CO₂ can move north faster, and restrict the eastern spread; keep 2008 and 2010 for testing only.
+- Separating Layer 8 needs more than amplitudes, for example time shifts (pushdown) below each layer or the published Layer 8 maps.
 - Tie the CO₂ density to the gravity estimates (about 530 ± 65 kg/m³) as a prior rather than leaving it free; the calibrations settle at 380–410 kg/m³, below that range.
 - Report forecast skill against persistence as the main score in any comparison of plume models.
 - Add capillary and thermal effects.
@@ -245,7 +265,7 @@ Topography studies: `topo_pipeline` (broad uplift; results in `results_topo/`) a
 
 Direct calibration: `cem_pipeline` starts three `cem_worker` processes and the master `cem_calibrate` (settings in `cem_setup`; results in `results_cem/`), then `cem_test` and `cem_figure`. The environment variable `L9_CEM` chooses the configuration: `grid` (section 4.8, the default) or `aligned` (section 4.9, results in `results_cem_aligned/`).
 
-Window and threshold tests (section 4.11): `l9_window_test`, then `l9_window_scores`, after the seismic footprints and both direct calibrations.
+Window and threshold tests (section 4.11): `l9_window_test`, then `l9_window_scores`, after the seismic footprints and both direct calibrations. Layer 8 footprints and the 2008 error analysis (section 4.12): `l9_layer8_test`.
 
 Seismic footprints: place the full-stack SEG-Y files of the *Sleipner 4D Seismic Dataset* in `data/seismic4d/` and the benchmark's velocity and surface files in `data/Sleipner2019/`, then run `l9_seismic_maps` and `l9_seismic_test`.
 
