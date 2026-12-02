@@ -166,10 +166,10 @@ function buildDom() {
 /* ---------- help sheet ---------- */
 function sourcesHtml() {
   const docs = Object.entries(SRC.docs).map(([k, d]) => `<li><b>${k}</b> — ${esc(d.author)}. <i>${esc(d.title)}</i>. ${esc(d.context)}.</li>`).join('');
-  const vt = { crossref: 'DOI CHECKED (CROSSREF)', publisher: 'CHECKED AT SOURCE', secondary: 'VIA NAMED SECONDARY REPORT', thesis: 'FROM THESIS BIBLIOGRAPHY', standard: 'STANDARD RECORD' };
+  const vt = { crossref: 'DOI CHECKED (CROSSREF)', publisher: 'CHECKED AT SOURCE', secondary: 'VIA NAMED SECONDARY REPORT', thesis: 'FROM THESIS BIBLIOGRAPHY', bibliographic: 'BIBLIOGRAPHIC RECORD CHECKED', standard: 'STANDARD RECORD' };
   const refs = Object.values(SRC.refs).slice().sort((a, b) => a.cite.localeCompare(b.cite)).map(r => {
     const link = r.doi ? ` <a href="https://doi.org/${esc(r.doi)}" target="_blank" rel="noopener">doi:${esc(r.doi)}</a>` : (r.url ? ` <a href="${esc(r.url)}" target="_blank" rel="noopener">${lang === 'el' ? 'σύνδεσμος' : 'link'}</a>` : '');
-    return `<li>${esc(r.cite)}${link} <span class="vtag">[${vt[r.verify] || r.verify}${r.origin === 'added' ? ' · V8' : ''}]</span></li>`;
+    return `<li>${esc(r.cite)}${link} <span class="vtag">[${vt[r.verify] || r.verify}${r.origin === 'added' ? ' · ADDED' : ''}]</span></li>`;
   }).join('');
   return I18N.help[lang].sources_intro + `<ol class="refs">${docs}</ol><ol class="refs">${refs}</ol>`;
 }

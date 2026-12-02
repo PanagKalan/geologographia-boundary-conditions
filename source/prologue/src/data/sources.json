@@ -24,11 +24,11 @@
   "refs": {
     "bennett2010": {
       "cite": "Bennett, Jane. Vibrant Matter: A Political Ecology of Things. Durham: Duke University Press, 2010.",
-      "verify": "thesis"
+      "verify": "bibliographic"
     },
     "parikka2015": {
       "cite": "Parikka, Jussi. A Geology of Media. Minneapolis: University of Minnesota Press, 2015.",
-      "verify": "thesis"
+      "verify": "bibliographic"
     },
     "star1999": {
       "cite": "Star, Susan Leigh. \"The Ethnography of Infrastructure.\" American Behavioral Scientist 43, no. 3 (1999): 377–391.",
@@ -38,7 +38,7 @@
     },
     "easterling2014": {
       "cite": "Easterling, Keller. Extrastatecraft: The Power of Infrastructure Space. London: Verso, 2014.",
-      "verify": "thesis"
+      "verify": "bibliographic"
     },
     "elden2013": {
       "cite": "Elden, Stuart. \"Secure the Volume: Vertical Geopolitics and the Depth of Power.\" Political Geography 34 (2013): 35–51.",
@@ -75,11 +75,11 @@
     },
     "moore2016": {
       "cite": "Moore, Jason W., ed. Anthropocene or Capitalocene? Nature, History, and the Crisis of Capitalism. Oakland: PM Press, 2016.",
-      "verify": "thesis"
+      "verify": "bibliographic"
     },
     "yusoff2018": {
       "cite": "Yusoff, Kathryn. A Billion Black Anthropocenes or None. Minneapolis: University of Minnesota Press, 2018.",
-      "verify": "thesis"
+      "verify": "bibliographic"
     },
     "clark2017": {
       "cite": "Clark, Nigel, and Kathryn Yusoff. \"Geosocial Formations and the Anthropocene.\" Theory, Culture & Society 34, no. 2–3 (2017): 3–23.",
@@ -88,7 +88,7 @@
     },
     "nixon2011": {
       "cite": "Nixon, Rob. Slow Violence and the Environmentalism of the Poor. Cambridge, MA: Harvard University Press, 2011.",
-      "verify": "thesis"
+      "verify": "bibliographic"
     },
     "lerner2010": {
       "cite": "Lerner, Steve. Sacrifice Zones: The Front Lines of Toxic Chemical Exposure in the United States. Cambridge, MA: MIT Press, 2010.",
@@ -107,11 +107,11 @@
     },
     "debord1994": {
       "cite": "Debord, Guy. The Society of the Spectacle [1967]. Translated by Donald Nicholson-Smith. New York: Zone Books, 1994.",
-      "verify": "thesis"
+      "verify": "bibliographic"
     },
     "morton2013": {
       "cite": "Morton, Timothy. Hyperobjects: Philosophy and Ecology after the End of the World. Minneapolis: University of Minnesota Press, 2013.",
-      "verify": "thesis"
+      "verify": "bibliographic"
     },
     "bratton2019": {
       "cite": "Bratton, Benjamin H. \"Further Trace Effects of the Post-Anthropocene.\" Architectural Design 89, no. 1 (2019): 14–21.",
@@ -131,7 +131,7 @@
     },
     "corner1999": {
       "cite": "Corner, James. \"The Agency of Mapping: Speculation, Critique and Invention.\" In Mappings, edited by Denis Cosgrove, 213–252. London: Reaktion Books, 1999.",
-      "verify": "thesis"
+      "verify": "bibliographic"
     },
     "harley1989": {
       "cite": "Harley, J. B. \"Deconstructing the Map.\" Cartographica 26, no. 2 (1989): 1–20.",
@@ -165,11 +165,11 @@
     },
     "weizman2017": {
       "cite": "Weizman, Eyal. Forensic Architecture: Violence at the Threshold of Detectability. New York: Zone Books, 2017.",
-      "verify": "thesis"
+      "verify": "bibliographic"
     },
     "paglen2010": {
       "cite": "Paglen, Trevor. Invisible: Covert Operations and Classified Landscapes. New York: Aperture, 2010.",
-      "verify": "thesis"
+      "verify": "bibliographic"
     },
     "henner2011": {
       "cite": "Henner, Mishka. Dutch Landscapes (series), 2011. e.g. Staphorst Ammunition Depot, Overijssel, inkjet print, The Metropolitan Museum of Art.",
@@ -184,18 +184,17 @@
     },
     "kurgan2013": {
       "cite": "Kurgan, Laura. Close Up at a Distance: Mapping, Technology, and Politics. New York: Zone Books, 2013.",
-      "verify": "thesis"
+      "verify": "bibliographic"
     },
     "thoreau1854": {
       "cite": "Thoreau, Henry David. Walden; or, Life in the Woods. Boston: Ticknor and Fields, 1854.",
-      "verify": "thesis",
+      "verify": "bibliographic",
       "note": "Post Geographies §1.1."
     },
     "heidegger1971": {
       "cite": "Heidegger, Martin. \"Building Dwelling Thinking\" [lecture, Darmstadt, 5 August 1951]. In Poetry, Language, Thought, translated by Albert Hofstadter. New York: Harper & Row, 1971.",
-      "url": "https://cloud-cuckoo.net/openarchive/wolke/eng/Subjects/982/Harries/harries_t.html",
-      "verify": "thesis",
-      "note": "Lecture date checked against Harries, 'In Search of Home' (Wolkenkuckucksheim)."
+      "verify": "bibliographic",
+      "note": "Lecture date (Darmstadt, 5 August 1951) cross-checked against Karsten Harries, 'In Search of Home', Wolkenkuckucksheim 1(2), 1997."
     },
     "ingold1993": {
       "cite": "Ingold, Tim. \"The Temporality of the Landscape.\" World Archaeology 25, no. 2 (1993): 152–174.",
@@ -210,7 +209,7 @@
     },
     "whatmore2002": {
       "cite": "Whatmore, Sarah. Hybrid Geographies: Natures, Cultures, Spaces. London: SAGE, 2002.",
-      "verify": "thesis"
+      "verify": "bibliographic"
     },
     "whatmore2006": {
       "cite": "Whatmore, Sarah. \"Materialist Returns: Practising Cultural Geography in and for a More-than-Human World.\" Cultural Geographies 13, no. 4 (2006): 600–609.",
@@ -220,15 +219,15 @@
     },
     "haraway2016": {
       "cite": "Haraway, Donna J. Staying with the Trouble: Making Kin in the Chthulucene. Durham: Duke University Press, 2016.",
-      "verify": "thesis"
+      "verify": "bibliographic"
     },
     "tsing2015": {
       "cite": "Tsing, Anna Lowenhaupt. The Mushroom at the End of the World: On the Possibility of Life in Capitalist Ruins. Princeton: Princeton University Press, 2015.",
-      "verify": "thesis"
+      "verify": "bibliographic"
     },
     "braidotti2013": {
       "cite": "Braidotti, Rosi. The Posthuman. Cambridge: Polity Press, 2013.",
-      "verify": "thesis"
+      "verify": "bibliographic"
     },
     "young2019": {
       "cite": "Young, Liam, guest ed. Machine Landscapes: Architectures of the Post-Anthropocene. Architectural Design 89, no. 1 (January/February 2019), Profile 257.",
@@ -243,7 +242,8 @@
     },
     "chakrabarty2009": {
       "cite": "Chakrabarty, Dipesh. \"The Climate of History: Four Theses.\" Critical Inquiry 35, no. 2 (2009): 197–222.",
-      "verify": "thesis"
+      "verify": "bibliographic",
+      "doi": "10.1086/596640"
     },
     "geomonitor": {
       "cite": "Geoengineering Monitor (ETC Group, Biofuelwatch, Heinrich Böll Foundation). Geoengineering Map.",
@@ -251,14 +251,14 @@
       "verify": "publisher"
     },
     "iea2025ai": {
-      "cite": "International Energy Agency. Energy and AI. World Energy Outlook Special Report. Paris: IEA, April 2025. Figures as reported by Scientific American, 10 April 2025.",
-      "url": "https://scientificamerican.com/article/ai-will-drive-doubling-of-data-center-energy-demand-by-2030",
-      "verify": "secondary"
+      "cite": "International Energy Agency. Energy and AI. World Energy Outlook Special Report. Paris: IEA, April 2025.",
+      "url": "https://www.iea.org/reports/energy-and-ai",
+      "verify": "publisher"
     },
     "lbnl2024": {
-      "cite": "Shehabi, Arman, et al. 2024 United States Data Center Energy Usage Report. LBNL-2001637. Berkeley: Lawrence Berkeley National Laboratory, December 2024. As cited in Congressional Research Service, R48646 (26 Aug 2025).",
-      "url": "https://www.everycrsreport.com/files/2025-08-26_R48646_58c77a3e81a7a1da98ac2fa060810b6f89634f08.html",
-      "verify": "secondary"
+      "cite": "Shehabi, Arman, et al. 2024 United States Data Center Energy Usage Report. LBNL-2001637. Berkeley: Lawrence Berkeley National Laboratory, December 2024.",
+      "doi": "10.71468/P1WC7Q",
+      "verify": "publisher"
     },
     "crs2025": {
       "cite": "Congressional Research Service. Data Centers and Their Energy Consumption: Frequently Asked Questions. R48646, 26 August 2025.",
@@ -299,8 +299,7 @@
     "sweetman2024": {
       "cite": "Sweetman, Andrew K., et al. \"Evidence of Dark Oxygen Production at the Abyssal Seafloor.\" Nature Geoscience 17 (2024): 737–739.",
       "doi": "10.1038/s41561-024-01480-8",
-      "verify": "secondary",
-      "note": "Debate summarised from the Wikipedia article 'Dark oxygen production' (accessed 29 Oct 2026); critiques listed there include Downes et al., Frontiers in Marine Science 12 (2025): 1721853. Read primaries before quoting."
+      "verify": "publisher"
     },
     "cbd2010": {
       "cite": "Convention on Biological Diversity. COP 10 Decision X/33, Biodiversity and climate change, paragraph 8(w). Nagoya, 2010.",
@@ -323,9 +322,9 @@
       "verify": "publisher"
     },
     "gcb2025": {
-      "cite": "Global Carbon Project. Global Carbon Budget 2025 (projection for 2025), as reported by VLIZ, 12 November 2025.",
-      "url": "https://vliz.be/en/news/global-carbon-budget-2025",
-      "verify": "secondary"
+      "cite": "Friedlingstein, Pierre, et al. \"Global Carbon Budget 2025.\" Earth System Science Data 18, no. 5 (2026): 3211–3288. Projection for 2025: 10.4 GtC (38.1 Gt CO₂) of fossil emissions.",
+      "doi": "10.5194/essd-18-3211-2026",
+      "verify": "publisher"
     },
     "gem2024": {
       "cite": "Baldé, C. P., et al. The Global E-waste Monitor 2024. Geneva/Bonn: ITU and UNITAR, 20 March 2024.",
@@ -366,6 +365,18 @@
       "cite": "Chadwick, R. A., and O. Eiken. \"Offshore CO2 Storage: Sleipner Natural Gas Field beneath the North Sea.\" In Geological Storage of Carbon Dioxide (CO2), edited by J. Gluyas and S. Mathias. Cambridge: Woodhead, 2013. https://doi.org/10.1533/9780857097279.3.227",
       "url": "https://nora.nerc.ac.uk/id/eprint/508611/",
       "verify": "publisher"
+    },
+    "oregonian2022": {
+      "cite": "Rogoway, Mike. \"Google's water use is soaring in The Dalles, records show, with two more data centers to come.\" The Oregonian/OregonLive, December 2022.",
+      "url": "https://www.oregonlive.com/silicon-forest/2022/12/googles-water-use-is-soaring-in-the-dalles-records-show-with-two-more-data-centers-to-come.html",
+      "verify": "secondary",
+      "note": "Figures (355 million gallons in 2021, 29% of city consumption) confirmed via the Water Watch reprint and AP/DCD coverage, 16–19 Dec 2022."
+    },
+    "downes2025": {
+      "cite": "Downes, Patrick, et al. \"Extraordinary Claims Require Extraordinary Evidence: Evaluating Nodule-Associated Dark Oxygen Production.\" Opinion. Frontiers in Marine Science 12 (2025): 1721853.",
+      "doi": "10.3389/fmars.2025.1721853",
+      "verify": "publisher",
+      "note": "Opinion article published 19 Dec 2025. Corresponding author affiliated with The Metals Company; co-authors include academic researchers (University of Gothenburg, University of Aberdeen)."
     }
   },
   "facts": {
@@ -398,12 +409,13 @@
     },
     "F04": {
       "refs": [
+        "oregonian2022",
         "crs2025"
       ],
       "status": "verified",
       "scope": "documented local case",
-      "en": "In The Dalles, Oregon, records reported in 2023 attributed nearly 30% of the city's water use to Google's data centres.",
-      "el": "Στο The Dalles του Όρεγκον, στοιχεία που δημοσιεύθηκαν το 2023 απέδιδαν σχεδόν το 30% της κατανάλωσης νερού της πόλης στα κέντρα δεδομένων της Google."
+      "en": "In The Dalles, Oregon, city records released in December 2022 showed Google's data centres using about 29% of the city's water in 2021.",
+      "el": "Στο The Dalles του Όρεγκον, δημοτικά στοιχεία που δόθηκαν στη δημοσιότητα τον Δεκέμβριο του 2022 έδειξαν ότι τα κέντρα δεδομένων της Google χρησιμοποίησαν περίπου το 29% του νερού της πόλης το 2021."
     },
     "F05": {
       "refs": [
@@ -455,12 +467,13 @@
     },
     "F10": {
       "refs": [
-        "sweetman2024"
+        "sweetman2024",
+        "downes2025"
       ],
       "status": "contested",
       "scope": "single study",
-      "en": "A 2024 study reported 'dark oxygen' production at the abyssal seafloor. Later critiques, including a 2025 peer-reviewed paper, argue the signal may be an experimental artefact. The finding is contested.",
-      "el": "Μελέτη του 2024 ανέφερε παραγωγή «σκοτεινού οξυγόνου» στον αβυσσαλέο βυθό. Μεταγενέστερες κριτικές, μεταξύ αυτών και δημοσίευση του 2025 με κρίση από ομοτίμους, υποστηρίζουν ότι το σήμα μπορεί να είναι πειραματικό σφάλμα. Το εύρημα αμφισβητείται."
+      "en": "A 2024 study reported 'dark oxygen' production at the abyssal seafloor. A 2025 opinion article, led by a researcher at a deep-sea mining company with academic co-authors, argues the signal may be an experimental artefact. The finding remains contested and unreplicated.",
+      "el": "Μελέτη του 2024 ανέφερε παραγωγή «σκοτεινού οξυγόνου» στον αβυσσαλέο βυθό. Άρθρο γνώμης του 2025, με επικεφαλής ερευνητή εταιρείας βαθιάς θαλάσσιας εξόρυξης και ακαδημαϊκούς συν-συγγραφείς, υποστηρίζει ότι το σήμα μπορεί να είναι πειραματικό σφάλμα. Το εύρημα παραμένει αμφισβητούμενο και δεν έχει αναπαραχθεί."
     },
     "F11": {
       "refs": [

@@ -444,7 +444,7 @@ html { scroll-behavior:smooth; }
 
 #btnJourneyReset{border:1px solid var(--rule);background:transparent;color:var(--ink);height:33px;min-width:33px;font:20px/1 var(--f-mono);cursor:pointer}#btnJourneyReset:hover{background:var(--ink);color:var(--paper2)}
 
-/* === V12 · ONE FULL-SCREEN MAPPING INSTRUMENT / CARMENTALIA === */
+/* === ONE FULL-SCREEN MAPPING INSTRUMENT / CARMENTALIA === */
 :root{--im-smoke:rgba(239,240,235,.95)}
 html,body{height:100%;overflow:hidden!important}
 .app{max-width:none;height:100svh;min-height:0;overflow:hidden;display:block}

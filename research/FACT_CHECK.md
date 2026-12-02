@@ -40,47 +40,67 @@ Status:
 | ML 4.01%, rate-scaled reference 1.88% on the two test cases; P2_R1 3.13%, P3_R3 4.24% | `research/ml_model_card.json` | ✓ checked |
 | Withheld interior-time block: 12.39% vs 1.17% | `research/ml_model_card.json` | ✓ checked |
 
-## C. Exhibition: archive (selected status checks)
+## C. Exhibition: archive (status checks)
 
-| Record | Status shown | Check |
+The archive lists 54 CCS sites from the Geoengineering Monitor map. Records whose status changed after that inventory were re-checked on 2 Dec 2026 and their descriptions updated. The remaining records keep the inventory wording and its date.
+
+| Record | Check (2 Dec 2026) | Source |
 |---|---|---|
-| Project Greensand | operational | ✓ commercial operations since 18 Sep 2026 (INEOS) |
-| STRATOS | planned | ✓ start-up delayed to 2027 (Occidental, Aug 2026) |
-| Midwest Carbon Express | planned | ✓ corrected description: rerouted, in litigation, reported repurposing (Inside Climate News, 2026) |
-| In Salah | historical | ✓ injection suspended 2011 |
-| Petra Nova | operational (2023) | source record |
-| Other 49 records | dated labels | source record (Geoengineering Monitor map and cited sources) |
+| Project Greensand | ✓ corrected: commercial operations since 18 Sep 2026 | INEOS |
+| Northern Lights | ✓ corrected: first CO₂ injected in August 2025 | Equinor, 25 Aug 2025 |
+| Porthos | ✓ corrected: start moved to 2027 | S&P Global, June 2026 |
+| Gorgon | ✓ corrected: about 30% of reservoir CO₂ injected (Oct 2022–Jun 2025) against an 80% benchmark; injection limited to about 1.6 Mt a year | IEEFA, from Chevron reporting |
+| ADM Decatur | ✓ corrected: 2024 migration into an unauthorised zone; EPA order Aug 2025; injection restarted 29 Aug 2025 | US EPA; company statements |
+| Pathways Alliance | ✓ corrected: renamed Oil Sands Alliance (Feb 2026), scaled to about 6 Mt a year, FID targeted late 2027 | Alliance and press reports, 2026 |
+| Petra Nova | ✓ checked: shut May 2020, restarted Sep 2023 | JX Nippon |
+| Heidelberg Materials Mitchell | ✓ corrected: US DOE cancelled its $500 million award, May 2025 | US DOE |
+| Milaki (OLYMPUS, Greece) | ✓ corrected: about 1 Mt a year; €124.5 million EU Innovation Fund grant (2023); construction began May 2025; operation planned 2029 | Heracles/Holcim; Lafarge Greece |
+| Wabash Valley | ✓ corrected: low-carbon ammonia, not hydrogen | project description |
+| In Salah | ✓ checked: injection from 2004, suspended 2011 | Ringrose et al. 2013 |
+| STRATOS | ✓ start-up delayed to 2027 | Occidental, Aug 2026 |
+| Midwest Carbon Express | ✓ rerouted, in litigation, reported repurposing | Inside Climate News, 2026 |
+| Other 40 records (Sleipner itself is covered in section A) | inventory wording, dated 2024 | Geoengineering Monitor map (labelled in the work as a research inventory, not individual verification) |
 
 ## D. Prologue: context facts
 
+All 21 facts were re-checked on 2 Dec 2026.
+
 | ID | Claim (short) | Source | Status |
 |---|---|---|---|
-| F01 | Data centres about 415 TWh in 2024 (about 1.5%); about 945 TWh by 2030 | IEA, *Energy and AI*, 2025 | source record (cited via Scientific American; cite the IEA report directly in publications) |
-| F02 | US data centres about 176 TWh in 2023 (4.4%) | Shehabi et al., LBNL 2024 | source record (via CRS) |
+| F01 | Data centres about 415 TWh in 2024 (about 1.5%); about 945 TWh by 2030 | IEA, *Energy and AI*, 2025 | ✓ checked; citation now the IEA report |
+| F02 | US data centres about 176 TWh in 2023 (4.4%) | Shehabi et al., LBNL 2024, doi:10.71468/P1WC7Q | ✓ checked; citation now the LBNL report |
 | F03 | A 100 MW US data centre may consume about 2 million litres of water a day | CRS R48646, 12 May 2026, citing IEA | ✓ corrected (the CRS replaced its earlier "2,600 households" wording) |
-| F04 | The Dalles: nearly 30% of city water use attributed to Google (2023 records) | CRS R48646, Aug 2025 | source record |
+| F04 | The Dalles: Google's data centres used about 29% of city water in 2021 (records released Dec 2022) | The Oregonian/OregonLive, Dec 2022; AP and DCD coverage | ✓ corrected (was "nearly 30%, records reported in 2023") |
 | F05 | ISA: 31 exploration contracts in force (March 2026); 19 nodules, 17 in the CCZ | ISA contribution to the UN SG report, 2026; ISBA/31/C/3 | ✓ corrected (was 32) |
 | F06 | No exploitation rules by July 2026; about 45 states call for a moratorium or pause | ENB, 28 Jul 2026 | ✓ checked (45 on 28 Jul; 46 by the end of the session) |
-| F07 | US applications under the 1980 DSHMRA under NOAA review | NOAA, Oct 2026 | source record |
-| F08 | 5,578 species recorded in the CCZ; 88% undescribed | Rabone et al. 2023 | source record |
-| F09 | Nodules grow a few millimetres per million years | Geo-Ocean | source record |
-| F10 | "Dark oxygen" (Sweetman et al. 2024) is contested | Sweetman et al. 2024 and later critiques | source record |
-| F11 | CBD decision X/33, para. 8(w) | CBD 2010 | source record |
-| F12 | SCoPEx halted March 2024; 2021 Sweden test cancelled | MIT Technology Review 2024 | source record |
+| F07 | US applications under the 1980 DSHMRA under NOAA review | NOAA, Oct 2026: application found fully compliant; comment period closed 19 Oct 2026; no permit issued | ✓ checked |
+| F08 | 5,578 species recorded in the CCZ; 88% undescribed | Rabone et al. 2023 | ✓ checked |
+| F09 | Nodules grow a few millimetres per million years | Geo-Ocean (hydrogenetic up to about 10 mm/Myr; diagenetic 10–100) | ✓ checked |
+| F10 | "Dark oxygen" (Sweetman et al. 2024) is contested | Sweetman et al. 2024; Downes et al. 2025, *Front. Mar. Sci.* 12:1721853 (opinion; corresponding author at The Metals Company) | ✓ corrected (the 2025 critique is an opinion article, and its industry affiliation is now stated) |
+| F11 | CBD decision X/33, para. 8(w) | CBD 2010 | ✓ checked |
+| F12 | SCoPEx halted March 2024; 2021 Sweden test cancelled | MIT Technology Review 2024 | ✓ checked |
 | F13 | Sleipner: injection since 1996 into the Utsira Formation, about 800–1,000 m below sea level | Chadwick & Eiken 2013 | ✓ corrected (was "more than 800 m below the seabed") |
-| F14 | Just over 50 Mt per year of CCS capacity in operation in early 2025 | IEA 2025 | source record |
-| F15 | 62 Mt of e-waste in 2022; 22.3% formally collected and recycled | ITU/UNITAR, *Global E-waste Monitor 2024* | source record |
+| F14 | Just over 50 Mt per year of CCS capacity in operation in early 2025 | IEA 2025 | ✓ checked |
+| F15 | 62 Mt of e-waste in 2022; 22.3% formally collected and recycled | ITU/UNITAR, *Global E-waste Monitor 2024* | ✓ checked |
 | F16 | Top-three refining share 82% (2020) → 86% (2024); about 90% of supply growth from the top supplier | IEA, *Global Critical Minerals Outlook 2025* | ✓ corrected (removed an unsupported "over 95%" claim) |
-| F17 | IPBES: about 1 million species threatened; 75% of land and 66% of ocean significantly altered | IPBES 2019 | source record |
-| F18 | Seven of nine planetary boundaries transgressed (six in 2023) | Planetary Health Check 2025; Richardson et al. 2023 | source record |
-| F19 | Anthropocene epoch proposal rejected, March 2024 | ICS/SQS 2024 | source record |
-| F20 | Mishka Henner, *Dutch Landscapes* (2011) | Artist's documentation | source record |
-| F21 | 38.1 Gt fossil CO₂ projected for 2025 | Global Carbon Budget 2025 | ✓ checked |
+| F17 | IPBES: about 1 million species threatened; 75% of land and 66% of ocean significantly altered | IPBES 2019 | ✓ checked |
+| F18 | Seven of nine planetary boundaries transgressed (six in 2023) | Planetary Health Check 2025; Richardson et al. 2023 | ✓ checked |
+| F19 | Anthropocene epoch proposal rejected, March 2024 | ICS/SQS 2024 | ✓ checked |
+| F20 | Mishka Henner, *Dutch Landscapes* (2011) | Artist's documentation | ✓ checked |
+| F21 | 38.1 Gt fossil CO₂ projected for 2025 | Friedlingstein et al. 2026, *ESSD* 18: 3211–3288, doi:10.5194/essd-18-3211-2026 | ✓ checked; citation now the journal article |
 
 ## E. Bibliography
 
-The 69 references are listed in `source/prologue/src/data/sources.json`, each with its verification level. Before journal submission, three steps remain:
+The 71 references are in `source/prologue/src/data/sources.json`, each with a verification level shown to visitors:
 
-1. Check the 28 books and essays taken from the thesis bibliography against publisher records or the copies used.
-2. Replace the four secondary citations (via Scientific American, CRS or VLIZ) with the primary reports.
-3. Re-check the Heidegger entry. Its link opens a commentary page, not the essay itself.
+| Level | Count | Meaning |
+|---|---|---|
+| DOI checked (Crossref) | 14 | DOI resolves to the cited article |
+| Checked at source | 28 | compared with the publisher's or issuing body's page |
+| Bibliographic record checked | 19 | books and essays from the thesis bibliography; author, title, publisher, year and (for chapters and articles) pages checked against standard records |
+| Standard record | 9 | treaties, decisions and official documents |
+| Via named secondary report | 1 | *The Oregonian*, Dec 2022 (paywalled); figures confirmed through AP and DCD coverage |
+
+Changes on 2 Dec 2026: four secondary citations replaced by primary sources (IEA, LBNL, Global Carbon Budget, Sweetman/Downes); the Heidegger entry no longer links to a commentary page; Chakrabarty 2009 now carries its DOI (10.1086/596640).
+
+Before quoting any book directly in a publication, check the page numbers against the copy you use.

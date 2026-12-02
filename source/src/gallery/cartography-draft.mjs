@@ -1,4 +1,4 @@
-export const DRAFT_KEY='gg.cartography.draft.v43';
+export const DRAFT_KEY='gg.cartography.draft';
 export const COMPOSITION_STEPS=Object.freeze(['atlas','layers','computed','question','whole']);
 export const compositionStep=region=>['computed','learned','error'].includes(region)?'computed':region;
 export function draftVisitContext(value,D){

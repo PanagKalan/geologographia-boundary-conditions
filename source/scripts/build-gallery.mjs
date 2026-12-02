@@ -43,7 +43,7 @@ const prologue=fs.readFileSync('prologue/dist/index.html','utf8'),prologueLink='
 if(prologue.split(prologueLink).length!==2)throw Error('PROLOGUE_EXHIBIT_URL_NOT_CONFIGURED');
 fs.mkdirSync('dist/prologue',{recursive:true});fs.writeFileSync('dist/prologue/index.html',prologue);
 fs.writeFileSync('dist/GeoLogoGraphia_Prologue_offline.html',prologue.replace(prologueLink,'"url":"GeoLogoGraphia_BoundaryConditions_Exhibition_offline.html"'));
-// Retired interface files are preserved in archive/edition-v16 and Git history.
+// Remove interface files from earlier builds.
 for(const old of ['app.js','scene.js','theatre.css','spatial.css'])fs.rmSync('dist/'+old,{force:true});
 // the website package (site/): the root opens the prologue, which leads to exhibition.html.
 const {packageSite}=await import('./package-site.mjs');const site=packageSite('dist','site');

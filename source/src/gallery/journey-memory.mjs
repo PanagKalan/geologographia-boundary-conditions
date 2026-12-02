@@ -1,6 +1,6 @@
 // Session-only continuity. Frozen scientific arrays are never stored or changed.
 import {OPENING_ORDER,CODA_CHAPTER} from './score.mjs';
-export const JOURNEY_KEY='gg.essay.visit.v44';
+export const JOURNEY_KEY='gg.essay.visit';
 export function saveJourney(storage,state,D,display={}){try{storage?.setItem(JOURNEY_KEY,JSON.stringify({schema:1,source:D.source_model_sha256,state,display}));return!!storage;}catch{return false;}}
 export function restoreJourney(storage,{score,D,A}){
  try{

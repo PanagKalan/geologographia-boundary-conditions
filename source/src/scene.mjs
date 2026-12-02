@@ -26,7 +26,7 @@ export class Experience{
    this.scene=new THREE.Scene();this.scene.background=new THREE.Color(black);this.scene.fog=new THREE.FogExp2(black,.013);this.camera=new THREE.PerspectiveCamera(42,1,.1,150);this.camera.position.set(0,2,11);
    this.controls=new OrbitControls(this.camera,gl);this.controls.enablePan=false;this.controls.enableDamping=false;this.controls.minDistance=6;this.controls.maxDistance=32;this.controls.addEventListener('change',()=>this.dirty=true);
    this.scene.add(new THREE.HemisphereLight(0xe5ebf0,0x11181e,.95));const key=new THREE.DirectionalLight(0xffffff,2.0);key.position.set(-6,8,8);this.scene.add(key);const rim=new THREE.DirectionalLight(0xb8c2ca,1.0);rim.position.set(5,-1,-5);this.scene.add(rim);
-   this.buildGlobe();this.buildReference();this.buildLandscapes();this.graph=new THREE.Group();this.scene.add(this.graph);this.kind='V16 / PERFORMED LANDSCAPE';try{this.pipeline=composition(this.renderer,this.scene,this.camera);}catch(error){this.pipeline=null;}
+   this.buildGlobe();this.buildReference();this.buildLandscapes();this.graph=new THREE.Group();this.scene.add(this.graph);this.kind='PERFORMED LANDSCAPE';try{this.pipeline=composition(this.renderer,this.scene,this.camera);}catch(error){this.pipeline=null;}
    gl.addEventListener('webglcontextlost',e=>{e.preventDefault();this.useFallback();});
   }catch(error){this.useFallback();}
   this.resize();const resizeObserver=new ResizeObserver(()=>this.resize());resizeObserver.observe(document.getElementById('stage'));resizeObserver.observe(document.getElementById('work-art-slot'));
@@ -38,7 +38,7 @@ export class Experience{
    canvas.addEventListener('wheel',e=>{e.preventDefault();if(!this.renderer)this.zoom(e.deltaY<0?1.1:1/1.1);},{passive:false});
   }
  }
- useFallback(){this.controls?.dispose();this.pipeline?.dispose();this.pipeline=null;this.renderer?.dispose();this.renderer=null;this.gl.hidden=true;this.fallback.hidden=false;this.ctx=this.fallback.getContext('2d');this.prepareSoftwareAtlas();this.kind='V16 / CANVAS COMPATIBILITY';this.dirty=true;const status=document.getElementById('renderer-status');if(status)status.textContent=this.kind;}
+ useFallback(){this.controls?.dispose();this.pipeline?.dispose();this.pipeline=null;this.renderer?.dispose();this.renderer=null;this.gl.hidden=true;this.fallback.hidden=false;this.ctx=this.fallback.getContext('2d');this.prepareSoftwareAtlas();this.kind='CANVAS COMPATIBILITY';this.dirty=true;const status=document.getElementById('renderer-status');if(status)status.textContent=this.kind;}
  prepareSoftwareAtlas(){
   if(this.softwareAtlas||typeof Image==='undefined')return;
   const image=new Image();image.onload=()=>{
