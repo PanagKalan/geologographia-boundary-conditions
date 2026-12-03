@@ -87,8 +87,42 @@
 
 /* The recorded test and the climate account are two plates. */
 .stage[data-route=evaluation] .evaluation #evaluation-result{grid-template-columns:minmax(0,1fr)!important}
-.evaluation[data-page=result] #boundary-reading{display:none!important}
-.evaluation[data-page=climate] #evaluation-expectation,.evaluation[data-page=climate] .result-summary{display:none!important}
+.evaluation[data-page=result] #boundary-reading,.evaluation[data-page=result] #survey-reading{display:none!important}
+.evaluation[data-page=climate] #evaluation-expectation,.evaluation[data-page=climate] .result-summary,.evaluation[data-page=climate] #survey-reading{display:none!important}
+.evaluation[data-page=field] #evaluation-expectation,.evaluation[data-page=field] .result-summary,.evaluation[data-page=field] #boundary-reading{display:none!important}
+/* The field test: Layer 9 against twelve years of seismic surveys. */
+.survey-reading{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.survey-reading .survey-lede{font:14px/1.65 var(--sans)!important;color:#d9ddd2!important;max-width:62ch!important}
+.survey-forecast{display:grid;gap:0;margin:14px 0 14px;max-width:640px;border-top:1px solid #edf0dc1f}
+.survey-forecast-head,.survey-forecast-row{display:grid;grid-template-columns:64px 1fr 1fr;gap:18px;align-items:baseline;padding:9px 0;border-bottom:1px solid #edf0dc1f}
+.survey-forecast-head span{font:12px/1.4 var(--sans);color:#aab4a7}
+.survey-forecast-row>span{font:13px var(--sans);color:#c5d1bd;letter-spacing:.06em}
+.survey-forecast-row output{font:40px/1 var(--serif);letter-spacing:-.02em;color:var(--paper)}
+.survey-forecast-row output small{display:block;font:12px/1.4 var(--sans);letter-spacing:0;color:#9aa597;margin-top:4px}
+.survey-forecast-row output[data-lead=true]{color:#e3b878}
+.survey-figure{margin:0;display:grid;gap:8px;align-content:start}
+.survey-years{display:flex;flex-wrap:wrap;gap:4px}
+.survey-years button{min-height:34px;padding:0 10px;font:13px var(--sans);color:#c5d1bd;background:none;border:1px solid #edf0dc2e;border-radius:2px;cursor:pointer}
+.survey-years button[data-kind=calibration]{border-bottom:2px solid #8fd0c4aa}
+.survey-years button[data-kind=forecast]{border-bottom:2px solid #e3b878cc}
+.survey-years button[aria-pressed=true]{color:#0b0c0c;background:var(--paper);border-color:var(--paper)}
+.survey-year-key{display:flex;gap:14px;margin:0!important;font:11px/1.4 var(--sans)!important;color:#9aa597!important}
+.survey-year-key span::before{content:'';display:inline-block;width:14px;height:2px;margin:0 6px 3px 0;vertical-align:middle}
+.survey-year-key .calibration::before{background:#8fd0c4}.survey-year-key .forecast::before{background:#e3b878}
+.survey-canvas{width:100%;height:min(56vh,540px);min-height:340px;display:block;touch-action:pan-y;outline-offset:3px}
+.survey-layers{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font:12px var(--sans);color:#c5d1bd}
+.survey-layers button{display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:0 9px;font:12px var(--sans);color:#c5d1bd;background:none;border:1px solid #edf0dc26;border-radius:2px;cursor:pointer}
+.survey-layers button[aria-pressed=false]{opacity:.55}.survey-layers button:disabled{opacity:.3;cursor:default}
+.survey-layers i{display:inline-block;width:18px;height:0;border-top:2px solid #f0eee5}
+.survey-layers i.persist{border-top:2px dashed #e3b878}.survey-layers i.first{border-top:2px dotted #f0eee599}
+.survey-key.seismic{display:inline-flex;align-items:center;gap:7px}.survey-key.seismic i{width:14px;height:10px;border:0;background:#8fd0c4aa}
+.survey-readout{font:12px/1.55 var(--sans);color:#bbc9b1;min-height:3.2em}
+@media (min-width:1000px){
+ .evaluation[data-page=field]{padding-top:40px!important}
+ .survey-reading{grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:44px;align-items:start}
+ .stage[data-route=evaluation] .evaluation[data-page=field]{max-width:1180px!important}
+}
+@media (max-width:999px){.survey-forecast-row output{font-size:36px}.survey-canvas{height:min(70vh,560px)}}
 .evaluation .climate-reason{margin:18px 0 6px;padding:14px 0 0;border-top:1px solid #edf0dc1f;max-width:72ch}
 .evaluation .climate-reason h4{margin:0 0 6px;font:500 12px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#aab4a7}
 .evaluation .climate-reason p{margin:0 0 6px;font:16px/1.6 var(--sans);color:#d9ddd2}

@@ -40,6 +40,23 @@ Status:
 | ML 4.01%, rate-scaled reference 1.88% on the two test cases; P2_R1 3.13%, P3_R3 4.24% | `research/ml_model_card.json` | ✓ checked |
 | Withheld interior-time block: 12.39% vs 1.17% | `research/ml_model_card.json` | ✓ checked |
 
+## B2. Exhibition: the field test (plate 10)
+
+Every number on plate 10 is read from `docs/field-data.js`, written by `source/scripts/prepare-field.py`, which recomputes the overlaps from the exported masks and stops if they differ from the study's summaries. The artwork recomputes the shown overlaps again at load time.
+
+| Claim | Source | Status |
+|---|---|---|
+| Layer 9 footprints picked from the 4D seismic surveys of 1999–2010; window set on 2001 only; overlap with the published Layer 9 maps 0.70–0.81 | `study/layer9/results/seismic_test.json`; `research/LAYER9_STUDY.md` §4.5 | ✓ checked |
+| Simulation calibrated on 2001, 2004 and 2006 only; 2008 and 2010 not used | `study/layer9/scripts/cem_setup.m` (`C.cal`); §4.14 | ✓ checked |
+| Overlap with the seismic footprint, reference calibration: 0.49 (2008), 0.47 (2010) | `study/layer9/results/cem_prior_summary.json` | ✓ checked |
+| Four calibrations: 0.47–0.50 (2008), 0.47–0.52 (2010) | `cem_prior_summary.json`, `cem_prior_seed1–3_summary.json` | ✓ checked |
+| The 2006 footprint unchanged: 0.69 (2008), 0.48 (2010) | recomputed from the masks in `docs/field-data.js`; §4.10 | ✓ checked |
+| Before calibration: 0.26 (2008), 0.24 (2010) | `docs/field-data.js` (reference run masks); §4.10 | ✓ checked |
+| CO₂ density 450–497 kg/m³ across the four calibrations | `cem_prior*_summary.json` (`mean_params.rho`) | ✓ checked |
+| Seafloor gravity: 530 ± 65 kg/m³ | Nooner et al. 2007, *Int. J. Greenhouse Gas Control* 1, 198–214 | ✓ checked |
+| Top surface raised by about 26 m along a strip roughly 200 m across, where the 2019 depth map has a saddle | `chan_summary.json` posterior median `chanA` 25.9 m, `chanW` 81 m (Gaussian σ; full width at half height ≈ 190 m); §4.1, §4.7 | ✓ checked |
+| South-western footprint probably Layer 8; leaving it out does not change the ranking | `window_test.json`, `window_scores.json`, `layer8_test.json`; §4.11–4.12 | ✓ checked |
+
 ## C. Exhibition: archive (status checks)
 
 The archive lists 54 CCS sites from the Geoengineering Monitor map. Records whose status changed after that inventory were re-checked on 2 Dec 2026 and their descriptions updated. The remaining records keep the inventory wording and its date.

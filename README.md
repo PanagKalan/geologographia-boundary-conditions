@@ -15,9 +15,9 @@ Go straight to the exhibition: [`exhibition.html`](https://panagkalan.github.io/
 The work has two parts.
 
 1. **Prologue: GEOLOGO–GRAPHIA.** A cartographic instrument built around the question *what sustains an inhabited place?* Visitors turn a ring of concepts and landscapes, choose a point of view and compose relations. The prologue introduces hidden landscapes, the Negative Atlas and the relation between people and the ground they depend on.
-2. **Exhibition: Boundary Conditions.** Thirteen plates in four movements:
+2. **Exhibition: Boundary Conditions.** Fourteen plates in four movements:
    - **GEO, the ground:** hidden infrastructure; an archive of 54 carbon capture and storage records in 26 countries; the descent below Sleipner.
-   - **LOGOS, how we know it:** the nine interpreted outlines of the 2010 CO₂ plume, and one computed model day in which machine learning is compared with a simpler estimate.
+   - **LOGOS, how we know it:** the nine interpreted outlines of the 2010 CO₂ plume; one computed model day in which machine learning is compared with a simpler estimate; and a field test in which a simulation of Layer 9, calibrated on the seismic surveys of 2001–2006, forecasts 2008 and 2010 against the simplest forecast, the 2006 map unchanged.
    - **VOID, where evidence stops:** an imagined closure, and what the work cannot know.
    - **GRAPHIA, how we draw it:** the visitor composes and downloads a map (PNG, SVG, text, JSON evidence record).
 
@@ -62,6 +62,7 @@ Copy `source/site/` over `docs/` to publish. The numerical data modules (`eviden
 
 - Gas from the Sleipner Vest field contains about 9% CO₂, which must be reduced below 2.5% for sale. Since September 1996 the separated CO₂ has been injected into the Utsira Sand, about 1 km below sea level. Over 13 Mt had been stored by late 2011 (Chadwick & Eiken 2013). In 2023 the figure was 106,000 t (Norwegian Environment Agency, reported by DeSmog 2025).
 - The nine outlines are the interpreted 2010 plume in the *Sleipner 2019 Benchmark Model* (Equinor 2020, doi:10.11582/2020.00004).
+- The field test (plate 10) compares a simulation of Layer 9 with Layer 9 footprints picked from the Sleipner 4D seismic surveys of 1999–2010 (Equinor 2020, doi:10.11582/2020.00005). Calibrated on 2001–2006 only, it overlaps the 2010 footprint about as well as the unchanged 2006 map (0.47–0.52 against 0.48) and the 2008 footprint less well (0.47–0.50 against 0.69). See [`research/LAYER9_STUDY.md`](research/LAYER9_STUDY.md).
 - The computed section is a 24-hour MRST experiment at 3–13 t CO₂ per day, hundreds of times below Sleipner's rate. It is not a forecast, a storage certificate or a safety assessment. Its machine-learning emulator is outperformed by a simpler rate-scaled estimate, and the work says so.
 
 See [`research/METHODOLOGY.md`](research/METHODOLOGY.md) and [`research/FACT_CHECK.md`](research/FACT_CHECK.md).

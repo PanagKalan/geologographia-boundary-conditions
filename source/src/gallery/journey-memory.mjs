@@ -27,13 +27,14 @@ export function restoreJourney(storage,{score,D,A}){
   reduce({type:'route',value:old.route});if(old.route==='opening'){if(!Number.isInteger(q.chapter)||q.chapter<0||q.chapter>6)return null;
    // return to the same scene in visiting order (the coda sits outside the opening sequence).
    if(q.chapter===CODA_CHAPTER)reduce({type:'coda'});else if(OPENING_ORDER.includes(q.chapter))for(let i=0;i<OPENING_ORDER.indexOf(q.chapter);i++)reduce({type:'next'});else for(let i=0;i<q.chapter;i++)reduce({type:'next'});}
+  if(old.route==='evaluation'&&['field','climate'].includes(old.evaluationPage))reduce({type:'next'});
   if(old.route==='evaluation'&&old.evaluationPage==='climate')reduce({type:'next'});
   if(old.route==='ending'&&old.endingPage==='epilogue')reduce({type:'next'});
   const display=raw.display||{};for(const key of ['openingReveal','inheritanceWithdrawal'])if(!Number.isFinite(display[key])||display[key]<0||display[key]>1)return null;
   if(!Number.isInteger(display.engineeringStep)||display.engineeringStep<0||display.engineeringStep>4||display.processFocus!=null&&!['Separate','Transport','Inject','Monitor'].includes(display.processFocus))return null;
   if(display.sectionExposure!=null&&![0,1].includes(display.sectionExposure))return null;
   if(display.motionPreference!=null&&typeof display.motionPreference!=='boolean')return null;
-  state.limits=limits;state.comparisonSeen=old.comparisonSeen===true;
+  state.limits=limits;state.comparisonSeen=old.comparisonSeen===true;state.fieldSeen=state.fieldSeen||old.fieldSeen===true;
   return{state,display};
  }catch{return null;}
 }

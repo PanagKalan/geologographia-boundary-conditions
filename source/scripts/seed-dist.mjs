@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 const from = '../docs', to = 'dist';
 const files = ['evidence.js', 'ml-data.js', 'atlas-data.js', 'reference-data.js', 'spatial-data.js',
-  'world-data.js', 'ml-core.js', 'score-core.js', 'spatial-core.js', 'theatre-core.js', 'sound.js'
+  'world-data.js', 'field-data.js', 'ml-core.js', 'score-core.js', 'spatial-core.js', 'theatre-core.js', 'sound.js'
   ];
 fs.mkdirSync(to, { recursive: true });
 for (const f of files) fs.copyFileSync(`${from}/${f}`, `${to}/${f}`);

@@ -9,7 +9,7 @@ export const opening=Object.freeze([
  {folio:'PANAGIOTIS KALANTZIS / INTERACTIVE RESEARCH ARTWORK',phase:'geo',title:'What leaves our sight\nstill occupies a place.',body:'Everyday life depends on places most people never see: mines, cables on the seabed and underground stores of carbon dioxide (CO₂). This artwork follows one of these stores, beneath the North Sea off Norway, and asks how we live with what we move out of sight.',brief:'Everyday life depends on places most people never see: mines, cables on the seabed and underground stores of carbon dioxide (CO₂). This artwork follows one of them, beneath the North Sea.',action:'Begin',note:'Panagiotis Kalantzis / an authored landscape, not a surveyed site.'},
  {folio:'GEO · LOGOS · GRAPHIA · VOID / THE METHOD',phase:'geo',title:'What is\nGeoLogo-Graphia?',body:'GeoLogo-Graphia is my method for mapping places that human activity has changed but that usually stay hidden. GEO is the ground and what we build into it; LOGOS, measurements, interpretations and computer models; GRAPHIA, drawing; VOID, where the evidence stops. The four words head the navigation, in the order of the visit.',brief:'GeoLogo-Graphia is my method for mapping hidden places changed by human activity. Its four words are drawn above: GEO, LOGOS, GRAPHIA and VOID. They lead the visit.',action:'What is a hidden landscape?',note:'The section drawing is an authored landscape, not a surveyed site.'},
  {folio:'GEO / HIDDEN LANDSCAPES',phase:'geo',title:'Hidden\nlandscapes.',body:'A hidden landscape is a place shaped by human activity that most people never see. Using a phone depends on cables laid across the seabed. Its metals come from mines. What we throw away is buried somewhere. These three drawings are examples I made; they are not maps of real sites.',brief:'Places shaped by human activity that most people never see, like the three a phone depends on. The drawings are examples, not real sites.',action:'What is carbon capture and storage?',note:'Three authored studies / no site coordinates or measured depths.'},
- {folio:'VOID / AFTER CLOSURE',phase:'void',title:'What remains when\nthe installation closes?',body:'CO₂ storage is meant to be permanent. The platform above it is not: when injection ends, the well is sealed and the equipment is taken away, while the CO₂ stays in the rock. Under the European rules for CO₂ storage, a closed site must still be monitored, and responsibility can pass to the authorities only under set conditions. The computer model you have just seen covers one day; storage is meant to last far longer than anyone who decides on it. This drawing imagines the moment after closure. It does not show a planned date.',brief:'Storage is meant to be permanent; the platform is not. After it is removed, the CO₂ stays in the rock and must still be watched, long after the 24 hours of the model.',action:'Make your map',note:'Speculative withdrawal / no closure date or forecast is assigned.'},
+ {folio:'VOID / AFTER CLOSURE',phase:'void',title:'What remains when\nthe installation closes?',body:'CO₂ storage is meant to be permanent. The platform above it is not: when injection ends, the well is sealed and the equipment is taken away, while the CO₂ stays in the rock. Under the European rules for CO₂ storage, a closed site must still be monitored, and responsibility can pass to the authorities only under set conditions. The computer models you have seen cover one day and twelve years; storage is meant to last far longer than anyone who decides on it. This drawing imagines the moment after closure. It does not show a planned date.',brief:'Storage is meant to be permanent; the platform is not. After it is removed, the CO₂ stays in the rock and must still be watched, long after the day and the twelve years the models cover.',action:'Make your map',note:'Speculative withdrawal / no closure date or forecast is assigned.'},
  {folio:'GEO / CARBON CAPTURE AND STORAGE',phase:'geo',title:'Carbon capture\nand storage.',body:'Carbon capture and storage (CCS) separates CO₂ from an industrial process and injects it deep underground so that it does not enter the atmosphere. At Sleipner, a gas field in the Norwegian North Sea, the CO₂ is removed from the natural gas produced there; the gas itself continues to be produced. Separating, compressing and injecting CO₂ use energy, so the CO₂ stored is not the same as the emissions avoided.',brief:'CCS separates CO₂ and injects it underground so that it does not reach the atmosphere. At Sleipner the CO₂ is removed from produced natural gas; the gas itself is still produced and used. The process itself uses energy.',action:'See the world archive',note:'Explanatory equipment and links / no surveyed plant or pipeline geometry.'},
  {folio:'GEO / SLEIPNER · NORWEGIAN NORTH SEA',phase:'geo',title:'Sleipner: gas production\nand carbon storage.',body:'Sleipner is an offshore gas field west of Norway. On its Sleipner T platform, CO₂ is removed from the natural gas. A dedicated well injects it into the Utsira formation, a layer of porous rock filled with salt water beneath the seabed. Monitoring surveys help describe where it has spread.',brief:'West of Norway, Sleipner produces natural gas, removes its CO₂ and injects it into the Utsira formation: porous rock filled with salt water beneath the seabed.',action:'Open the wider archive',note:'Regional North Sea satellite image / not a photograph of the installation.'},
  {folio:'GEO / THE NEGATIVE ATLAS',phase:'geo',title:'Carbon infrastructure\naround the world.',body:'The Negative Atlas is my archive of 54 records of carbon capture, storage and removal in 26 countries. Its source labels and approximate locations give context; they are not a current register of operation. Places you keep will appear on the map you make at the end.',brief:'54 records in 26 countries. Places you keep will appear on your map at the end.',action:'Choose places on the globe',note:'Mixed archive dates: 2023, 2024 and 2026 / approximate locators.'}
@@ -22,7 +22,7 @@ const openingStep=(chapter,delta)=>{const i=OPENING_ORDER.indexOf(chapter);retur
 export const routes=Object.freeze(['opening','atlas','passage','layers','model','evaluation','ending']);
 export function createScore({T,C,S,E,A,R,M,D}){
  const trace=C.validateExhibitionTrace(E.exhibition_trace,E);S.validate(D);
- function initial(){return{route:'opening',score:T.initial(),reading:'reveal',modelView:'spatial',boundary:.5,target:null,guess:null,evaluationSeen:false,evaluationPage:'result',endingPage:'map',limits:[],attention:null,care:'time',question:'',questionSource:null,questionFocus:null,relation:'',relationSource:null,response:'',layerRead:false,comparisonSeen:false,targetSelection:null,targetSelectionTime:null};}
+ function initial(){return{route:'opening',score:T.initial(),reading:'reveal',modelView:'spatial',boundary:.5,target:null,guess:null,evaluationSeen:false,evaluationPage:'result',fieldSeen:false,endingPage:'map',limits:[],attention:null,care:'time',question:'',questionSource:null,questionFocus:null,relation:'',relationSource:null,response:'',layerRead:false,comparisonSeen:false,targetSelection:null,targetSelectionTime:null};}
  function reduce(state,action){
   let s={...state,score:{...state.score,thread:[...state.score.thread]},limits:[...state.limits]};
   const native=a=>{s.score=T.step(s.score,a,A);};
@@ -30,7 +30,7 @@ export function createScore({T,C,S,E,A,R,M,D}){
    case'route':{
     if(!routes.includes(action.value))throw Error('UNKNOWN_EXHIBITION_PASSAGE');s.route=action.value;
     if(action.value==='layers')s.layerRead=true;
-    if(action.value==='evaluation'){s.evaluationSeen=true;s.evaluationPage=action.page==='climate'?'climate':'result';}
+    if(action.value==='evaluation'){s.evaluationSeen=true;s.evaluationPage=['field','climate'].includes(action.page)?action.page:'result';if(action.page==='field')s.fieldSeen=true;}
     if(action.value==='ending')s.endingPage=action.page==='epilogue'?'epilogue':'map';
     if(action.value==='opening')native({type:'chapter',value:0});
     else if(action.value==='atlas')native({type:'view',value:'atlas'});
@@ -52,8 +52,9 @@ export function createScore({T,C,S,E,A,R,M,D}){
      else if(s.score.t<86400)native({type:'time',value:S.nextTime(s.score.t)});
      else s=reduce(s,{type:'route',value:'evaluation'});
     }else if(s.route==='evaluation'){
-     // the recorded test, then its own plate for the climate account, then the coda.
-     if(s.evaluationPage!=='climate')s.evaluationPage='climate';
+     // the recorded test, the field test, then its own plate for the climate account, then the coda.
+     if(s.evaluationPage==='result'){s.evaluationPage='field';s.fieldSeen=true;}
+     else if(s.evaluationPage==='field')s.evaluationPage='climate';
      else{s=reduce(s,{type:'route',value:'opening'});native({type:'chapter',value:CODA_CHAPTER});}
     }
     // the map, then the epilogue that closes the visit, then a new visit.
@@ -61,7 +62,8 @@ export function createScore({T,C,S,E,A,R,M,D}){
     break;
    case'previous':
     if(s.route==='opening'&&s.score.chapter===CODA_CHAPTER)s=reduce(s,{type:'route',value:'evaluation',page:'climate'});
-    else if(s.route==='evaluation'&&s.evaluationPage==='climate')s.evaluationPage='result';
+    else if(s.route==='evaluation'&&s.evaluationPage==='climate')s.evaluationPage='field';
+    else if(s.route==='evaluation'&&s.evaluationPage==='field')s.evaluationPage='result';
     else if(s.route==='ending'&&s.endingPage==='epilogue')s.endingPage='map';
     else if(s.route==='ending'){s=reduce(s,{type:'route',value:'opening'});native({type:'chapter',value:CODA_CHAPTER});}
     else if(s.route==='opening'&&openingStep(s.score.chapter,-1)!==null)native({type:'chapter',value:openingStep(s.score.chapter,-1)});
@@ -146,7 +148,7 @@ export function createScore({T,C,S,E,A,R,M,D}){
    last_supported_learned_mean:frame?.learned_mean??null,
    requested_time:s.score.requestedTime,requested_answer:s.score.voidReason?null:frame?.learned_mean??null,
    request_missing_reason:s.score.voidReason||(!s.score.committed?'MODEL_DAY_NOT_BEGUN':null),encountered_limits:s.limits,
-   visitor_expectation:s.guess,expectation_scope:'ARTISTIC_REFLECTION_NOT_MODEL_ASSESSMENT_DATA',evaluation_seen:s.evaluationSeen,
+   visitor_expectation:s.guess,expectation_scope:'ARTISTIC_REFLECTION_NOT_MODEL_ASSESSMENT_DATA',evaluation_seen:s.evaluationSeen,field_test_seen:!!s.fieldSeen,field_test_scope:'LAYER9_SEISMIC_FOOTPRINTS_1999_2010_AND_A_SIMULATION_CALIBRATED_ON_2001_2006',
    source_report_sha256:E.report_sha256,source_spatial_payload_sha256:D.source_payload_sha256,
    source_trace_sha256:D.source_trace_sha256,source_scalar_presentation_sha256:E.exhibition_trace_sha256,source_model_sha256:D.source_model_sha256,source_cache_sha256:D.source_cache_sha256,reference_geometry_sha256:R.source_file_sha256,
    reference_survey_date:R.survey_date,reference_registration_verified:false,spatial_world_crs:null,spatial_vertical_datum:null,

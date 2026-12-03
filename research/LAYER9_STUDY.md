@@ -121,7 +121,7 @@ The independent years agree with the published interpretations at IoU 0.70–0.8
 
 ### 4.6 A low-order correction of the top surface
 
-A second ensemble of 161 runs added a north–south tilt (−5 to 15 m/km) and a Gaussian uplift of the top surface (0–30 m, 150–500 m wide, centred anywhere in a 0.7 × 1.1 km box over the saddle) to CO₂ density (400–800 kg/m³) and permeability (multiplier 0.25–4). Porosity, relief and inflow were fixed. The calibration was the same as in section 4.4: 2001–2006 only.
+A second ensemble of 161 runs added a north–south tilt (−5 to 15 m/km) and a Gaussian uplift of the top surface (0–30 m, Gaussian half-width 150–500 m, centred anywhere in a 0.7 × 1.1 km box over the saddle) to CO₂ density (400–800 kg/m³) and permeability (multiplier 0.25–4). Porosity, relief and inflow were fixed. The calibration was the same as in section 4.4: 2001–2006 only.
 
 | Forecast of 2010 (calibrated on 2001–2006) | IoU with 2010 map | IoU with 2010 outline |
 |---|---|---|
@@ -132,7 +132,7 @@ A second ensemble of 161 runs added a north–south tilt (−5 to 15 m/km) and a
 | Ten posterior samples, re-run in the simulator (median) | 0.35 | 0.37 |
 | Best run chosen with hindsight (upper bound) | 0.40 | |
 
-The posterior places an uplift of 12–29 m (median 23 m) about 300 m wide at about (438.77, 6,471.87 km), on the saddle, with a northward tilt of up to 14 m/km (median 7). Permeability again sits at the lower edge of its range (multiplier 0.27–0.66). The surrogate again matches the simulator (0.350 predicted, 0.353 simulated).
+The posterior places an uplift of 12–29 m (median 23 m) with a half-width of about 300 m at about (438.77, 6,471.87 km), on the saddle, with a northward tilt of up to 14 m/km (median 7). Permeability again sits at the lower edge of its range (multiplier 0.27–0.66). The surrogate again matches the simulator (0.350 predicted, 0.353 simulated).
 
 Figure 6 shows the limit. The correction moves the simulated plume north, but a smooth uplift hundreds of metres wide cannot open a channel 100–200 m wide, so the northern tongue seen from 2004 onwards is still missing.
 
@@ -156,7 +156,7 @@ The fit to the calibration years improves, but the forecast does not. The ten po
 
 ### 4.8 Direct calibration with the simulator
 
-Because the surrogate cannot resolve narrow features, the last calibration used the simulator itself. The ridge of section 4.7 was kept at its posterior median, and the main body of the plume was given nine Gaussian modes of the top surface (300 m wide, on a 3 × 3 grid with 500 m spacing around the entry point, each between −12 and +12 m), together with CO₂ density and permeability. A cross-entropy search ran 16 generations of 12 simulations (194 runs in all, three in parallel, about 75 minutes); each generation kept the best four and moved the sampling distribution towards them. The objective was again the mean of (1 − IoU) on 2001, 2004 and 2006 only.
+Because the surrogate cannot resolve narrow features, the last calibration used the simulator itself. The ridge of section 4.7 was kept at its posterior median, and the main body of the plume was given nine Gaussian modes of the top surface (half-width 300 m, on a 3 × 3 grid with 500 m spacing around the entry point, each between −12 and +12 m), together with CO₂ density and permeability. A cross-entropy search ran 16 generations of 12 simulations (194 runs in all, three in parallel, about 75 minutes); each generation kept the best four and moved the sampling distribution towards them. The objective was again the mean of (1 − IoU) on 2001, 2004 and 2006 only.
 
 The objective fell from 0.50 to 0.44 and levelled off after about ten generations. The calibrated correction lowers the top surface by about 9 m north-west of the entry point (438.1, 6,471.7 km), which removes the spurious western spread, and raises it by about 8 m north of the entry point (438.6, 6,471.7 km). The density moved to the lower edge of its range (407 kg/m³ against a bound of 400) and the permeability multiplier to 0.46.
 
@@ -236,9 +236,9 @@ Persistence makes almost no false alarms, because the plume only grows; its erro
 
 ### 4.13 Direct calibration with a permeable path
 
-A third direct calibration started from the surface of section 4.9 and added two terms aimed at the errors of section 4.12: a permeability multiplier along the ridge (1 to 30, over a Gaussian strip 40–300 m wide), so that CO₂ can move north faster, and a mode east of the entry point (−15 to +10 m) to limit the eastern spread. Density, the permeability multiplier and the footprint-shaped mode were free again; the sixteen grid modes stayed fixed. Calibration years and objective were unchanged (12 generations of 12 simulations, 144 runs, about 45 minutes).
+A third direct calibration started from the surface of section 4.9 and added two terms aimed at the errors of section 4.12: a permeability multiplier along the ridge (1 to 30, over a strip of Gaussian half-width 40–300 m), so that CO₂ can move north faster, and a mode east of the entry point (−15 to +10 m) to limit the eastern spread. Density, the permeability multiplier and the footprint-shaped mode were free again; the sixteen grid modes stayed fixed. Calibration years and objective were unchanged (12 generations of 12 simulations, 144 runs, about 45 minutes).
 
-The objective fell from 0.43 to 0.42. The search used little of the new freedom: the path permeability settled at ×1.75 over a strip about 65 m wide, and the eastern mode near zero (+0.6 m). Most of the change came from the density, which fell to 278 kg/m³, close to the new lower bound of 250 and well below every published estimate (about 475–760 kg/m³, section 3). At that density the same injected mass fills a larger volume, and the plume grows: in 2010 the simulated footprint covers 2.59 km² against 1.70 km² observed (Figure 12).
+The objective fell from 0.43 to 0.42. The search used little of the new freedom: the path permeability settled at ×1.75 over a strip of half-width about 65 m, and the eastern mode near zero (+0.6 m). Most of the change came from the density, which fell to 278 kg/m³, close to the new lower bound of 250 and well below every published estimate (about 475–760 kg/m³, section 3). At that density the same injected mass fills a larger volume, and the plume grows: in 2010 the simulated footprint covers 2.59 km² against 1.70 km² observed (Figure 12).
 
 | IoU | 2001 | 2004 | 2006 | 2008 | 2010 |
 |---|---|---|---|---|---|
@@ -254,7 +254,7 @@ The data from 2001–2006 do not pin down the density and the path permeability 
 
 The calibration of section 4.13 was repeated with two terms added to the objective: a Gaussian prior on the CO₂ density from seafloor gravity, 530 ± 65 kg/m³ (Nooner et al. 2007; weight 0.02 × half the squared standardised distance), with the density bounded to 335–725 kg/m³; and a penalty on the plume area of the calibration years against the published maps (0.1 × the mean absolute log ratio). Everything else was unchanged (144 runs, about 45 minutes).
 
-The density settled at 497 kg/m³, inside the gravity range and close to the history match of Nilsen et al. (about 475 kg/m³). The path permeability settled at ×1.77 over a strip about 94 m wide, the eastern mode at −1.7 m and the footprint-shaped mode at +7.8 m. The objective, which now includes the two penalties, ended at 0.50.
+The density settled at 497 kg/m³, inside the gravity range and close to the history match of Nilsen et al. (about 475 kg/m³). The path permeability settled at ×1.77 over a strip of half-width about 94 m, the eastern mode at −1.7 m and the footprint-shaped mode at +7.8 m. The objective, which now includes the two penalties, ended at 0.50.
 
 | IoU | 1999 | 2001 | 2004 | 2006 | 2008 | 2010 |
 |---|---|---|---|---|---|---|

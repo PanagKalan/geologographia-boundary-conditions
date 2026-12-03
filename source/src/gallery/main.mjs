@@ -4,6 +4,7 @@ import {hasNavigationModifier} from '../keyboard.mjs';
 import {ExhibitionReturn} from './return-reading.mjs';
 import {SpatialEssay} from './spatial-essay.mjs';
 import {PlaceContext} from './place-context.mjs';
+import {FieldTest} from './field-test.mjs';
 import {DesktopStudio} from './desktop-studio.mjs';
 import {createScore,opening,OPENING_ORDER,CODA_CHAPTER} from './score.mjs';
 import {GalleryEngine,GalleryField,drawScalarTrace} from './engine.mjs';
@@ -61,6 +62,13 @@ const initializationFailure=(area,error)=>{runtimeInitialization.push({area,mess
 window.addEventListener('error',event=>initializationFailure('window',event.error||event.message));
 window.addEventListener('unhandledrejection',event=>initializationFailure('promise',event.reason));
 const placeContext=new PlaceContext(A,window.GG_WORLD);
+// the field test (plate 10): Layer 9 against the seismic surveys, from its own frozen export.
+const fieldTest=(()=>{try{const F=window.GG_FIELD,t=new FieldTest(F,{canvas:$('survey-canvas'),years:$('survey-years'),layers:$('survey-layers'),readout:$('survey-readout')});
+ const f=v=>v.toFixed(2),R=F.forecast_range,o=F.overlap,j=y=>F.years.indexOf(y);
+ for(const y of [2008,2010]){const m=o.calibrated[j(y)],p=o.persistence[String(y)];$('survey-'+y+'-model').innerHTML=f(m)+'<small>'+F.calibrations+' calibrations: '+f(R[String(y)][0])+'–'+f(R[String(y)][1])+'</small>';$('survey-'+y+'-persist').innerHTML=f(p)+'<small>'+(p>R[String(y)][1]?'closer than every calibration':'within the range of the calibrations')+'</small>';$('survey-'+y+'-persist').setAttribute('data-lead',String(p>R[String(y)][1]));}
+ $('survey-density').textContent=F.density_kg_m3.range[0]+'–'+F.density_kg_m3.range[1];$('survey-first').textContent=f(o.reference[j(2008)])+' in 2008 and '+f(o.reference[j(2010)])+' in 2010';
+ return t;}catch(error){console.error(error);$('survey-reading').setAttribute('data-unavailable','true');return null;}})();
+globalThis.addEventListener?.('resize',()=>{if(state.route==='evaluation'&&state.evaluationPage==='field')fieldTest?.render(false);});
 for(const id of ['essay-margin','desktop-details'])$(id).addEventListener('toggle',()=>{if($(id).open)$(id==='essay-margin'?'desktop-details':'essay-margin').open=false;});
 const desktopStudio=new DesktopStudio(),dialogOpeners=new Map(),depthOrder=T.depthOrder(R.layers),mobileWorkspace=new MobileWorkspace(),atlasInterface=new AtlasInterface(A,id=>{act({type:'locate',id},false);engine?.focusSite?.(id);},action=>act(action),(id,opener)=>{act({type:'locate',id},false);showRead('record',opener);},id=>{atlasAnalysis.highlightPlace(id);engine?.setAtlasInspection?.(id);});
 const atlasAnalysis=new AtlasAnalysis(A,(opener,ids,title)=>openPlaces(opener,ids,title),(ids,reading)=>engine?.setAtlasEmphasis?.(ids,reading),()=>{const surface=$('work-art-slot');surface.focus({preventScroll:true});$('image-register').scrollIntoView({block:'start',behavior:reduced?'instant':'smooth'});});
@@ -93,7 +101,7 @@ async function sound(on){const token=++audioEpoch;try{const yes=await window.GG_
 function updateSound(){$('sound').setAttribute('aria-pressed',String(soundWanted));$('sound').setAttribute('aria-label',soundWanted?'Mute sound':'Enable sound');setText('sound-word',soundWanted?'Mute':'Sound');$('sound-mark').style.opacity=soundWanted?'1':'.45';$('void-mute').hidden=!soundWanted;}
 function beginSound(){if(!soundStarted){soundStarted=true;void sound(true);}}
 function on(id,event,fn,withSound=true){$(id).addEventListener(event,e=>{if(withSound)beginSound();fn(e);});}
-function focusHeading(){const id=state.route==='evaluation'?(state.evaluationPage==='climate'?'boundary-title':'result-title'):state.route==='ending'?(state.endingPage==='epilogue'?'epilogue-title':'ending-title'):'scene-title';$(id).focus({preventScroll:true});}
+function focusHeading(){const id=state.route==='evaluation'?({climate:'boundary-title',field:'survey-title'})[state.evaluationPage]??'result-title':state.route==='ending'?(state.endingPage==='epilogue'?'epilogue-title':'ending-title'):'scene-title';$(id).focus({preventScroll:true});}
 // the first continuation performs the authored descent once, then the
 // next one opens the layers. Reduced motion and an explicit pause jump to its end.
 let descentPlay=null;
@@ -125,7 +133,7 @@ function sceneAccount(){
   const traces=state.modelView==='traces',body=traces?(q.mlLens==='error'?'How far the ML result is from the full calculation over the model day, as a weighted average error. Nine cases, each with 97 recorded values.':q.mlLens==='peak'?'The largest value in each account over the model day. The three largest values can be in different places.':'The average value of each account over the model day. Solid line: the calculation. Dashed: ML. Dotted: the simpler estimate. Faint lines show the other cases.'):q.t===0?'At 0 hours no gas has entered yet: every value is zero. The first frame with gas is at 6 hours.':state.reading==='error'?'Each point shows the ML result minus the calculation at that model cell. A filled circle means ML is higher; a hollow circle means it is lower.':state.reading==='reference'?'The simpler estimate takes one earlier calculation and scales it to the injection rate used here, without learning. It is compared with the same calculation.':'Each point is one cell of the model. The brighter the point, the higher its value: a model measure of how much of the pore space is filled with gas. Left of the divider is the full calculation; right of it, the ML result. Both use the same positions and the same brightness scale.'+(fieldLayout==='apart'?' The nine model layers are drawn apart, the deepest at the bottom; only the gap between them is added.':'');
   return{folio:'LOGOS / TEST CASE '+score.family(state).id+' / '+q.t/3600+' HOURS INTO THE MODEL DAY',phase:'logos',title:traces?({mean:'Averages over\nthe model day.',peak:'The largest\nvalues.',error:'How far ML\nis from the model.'})[q.mlLens]:state.reading==='error'?'Where do\nthey differ?':state.reading==='reference'?'A simpler\nestimate.':'The calculation\nand the ML result.',body,brief:traces?(q.mlLens==='error'?'How far ML is from the full calculation over time. Nine cases, 97 values each.':'Values over the model day. These curves are not a map of the ground.'):q.t===0?'At 0 hours every value is zero. The first frame with gas is at 6 hours.':state.reading==='error'?'ML result minus the calculation, cell by cell. ● ML higher / ○ ML lower.':state.reading==='reference'?'One earlier calculation, scaled to this injection rate, compared with the same calculation.':'One point is one model cell. Brighter means more of its pore space is filled with gas. Left of the divider: the calculation. Right: the ML result.'+(fieldLayout==='apart'?' The nine model layers are drawn apart.':''),note:'Model values without units / not checked against field measurements',action:q.t<86400?'Go to '+S.nextTime(q.t)/3600+' hours':'See the test result'};
  }
- if(state.route==='evaluation')return state.evaluationPage==='climate'?{folio:'LOGOS / THE CLIMATE ACCOUNT',phase:'logos',title:'Stored is not avoided.',body:'',action:'After closure'}:{folio:'LOGOS / THE RECORDED TEST',phase:'logos',title:'Which is closer to the calculation?',body:'',action:'Stored is not avoided'};
+ if(state.route==='evaluation')return state.evaluationPage==='climate'?{folio:'LOGOS / THE CLIMATE ACCOUNT',phase:'logos',title:'Stored is not avoided.',body:'',action:'After closure'}:state.evaluationPage==='field'?{folio:'LOGOS / THE FIELD TEST',phase:'logos',title:'The last survey is still the forecast to beat.',body:'',action:'Stored is not avoided'}:{folio:'LOGOS / THE RECORDED TEST',phase:'logos',title:'Which is closer to the calculation?',body:'',action:'Twelve years of surveys'};
  return{folio:'GRAPHIA / YOUR MAP',phase:'graphia',title:'Make a map of what you followed.',body:'',action:'Return to the opening'};
 }
 
@@ -176,7 +184,8 @@ function render(){
  const coda=openingRoute&&q.chapter===CODA_CHAPTER;setText('scene-number',openingRoute&&!coda?String(Math.max(0,OPENING_ORDER.indexOf(q.chapter))+1).padStart(2,'0'):'');
  // one numbering for the whole visit; every scene is a plate of one act.
  const plate=plateFor(state);setText('progress-index',plateIndex(plate));$('progress-index').setAttribute('title',plateIndex(plate)+'. Open the index.');$('progress-index').setAttribute('aria-label',plateIndex(plate)+'. Open the index of the visit.');
- $('evaluation').setAttribute('data-page',state.evaluationPage==='climate'?'climate':'result');renderPlate(plate);
+ $('evaluation').setAttribute('data-page',['climate','field'].includes(state.evaluationPage)?state.evaluationPage:'result');renderPlate(plate);
+ if(state.route==='evaluation'&&state.evaluationPage==='field')fieldTest?.render();
  // a small drawing carries the meaning of the first plates.
  {const figure=figureFor(plate);$('scene-figure').hidden=!figure;if($('scene-figure').getAttribute('data-plate')!==plate.key){$('scene-figure').innerHTML=figure;$('scene-figure').setAttribute('data-plate',plate.key);}$('stage').setAttribute('data-figure',String(!!figure));}
  setText('next-label',state.route==='ending'?(state.endingPage==='epilogue'?'Begin again':'Compose your map'):window.innerWidth<1000&&state.route==='atlas'&&q.thread.length<2?'Choose places':state.route==='passage'?(q.traceProgress<1?(q.traceProgress>0?'Continue down':'Follow the CO₂ down'):'See the nine outlines'):info.action);$('previous').disabled=openingRoute&&q.chapter===0;
@@ -260,7 +269,7 @@ function render(){
  const evidence=isModel?['MODEL RESULTS',traces?'Time / value / family, not a subsurface map':'Dimensionless gas-saturation targets / not field observations']:state.route==='atlas'?['ARCHIVAL LOCATORS','Dates belong to the source archive; current operation unverified']:state.route==='layers'?['INTERPRETED OUTLINES','Representative depths / vertical ×9 / no verified model alignment']:['AUTHORED PASSAGE','Drawn CO₂ symbols / no measured flow or travel time'];
  setText('evidence-kind',evidence[0]);setText('evidence-scope',evidence[1]);
  $('evaluation').hidden=state.route!=='evaluation';$('ending').hidden=state.route!=='ending'||state.endingPage==='epilogue';$('epilogue').hidden=!(state.route==='ending'&&state.endingPage==='epilogue');if(state.route==='ending'&&state.endingPage==='epilogue')renderEpilogue();$('evaluation-expectation').hidden=true;$('evaluation-result').hidden=false;$('expectation-reflection').hidden=!state.guess;
- $('evaluation').setAttribute('aria-labelledby',state.evaluationPage==='climate'?'boundary-title':'result-title');
+ $('evaluation').setAttribute('aria-labelledby',({climate:'boundary-title',field:'survey-title'})[state.evaluationPage]??'result-title');
  setText('expectation-reflection',state.guess==='learned'?'You expected machine learning to be closer. Here is the recorded comparison.':'You expected the simpler estimate to be closer. Here is the recorded comparison.');
  for(const kind of ['learned','reference'])$('guess-'+kind).setAttribute('aria-pressed',String(state.guess===kind));
  const mobileEvaluation=window.innerWidth<1000;

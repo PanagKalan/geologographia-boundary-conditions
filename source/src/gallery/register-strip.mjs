@@ -10,7 +10,7 @@ export function movementScales({A,R,D}){
   {short:A.records.length+' records · '+countries+' countries',long:A.records.length+' dated archival records in '+countries+' countries'},
   {short:fmt(Math.min(...depths))+'–'+fmt(Math.max(...depths))+' m below sea',long:'Interpreted footprints at '+Math.min(...depths).toFixed(1)+'–'+Math.max(...depths).toFixed(1)+' m below sea level'},
   {short:R.layers.length+' interpreted outlines',long:R.layers.length+' interpreted outlines at their representative depths'},
-  {short:'0–'+hours+' model hours',long:'A frozen model day of '+hours+' hours with five exported frames'},
+  {short:'0–'+hours+' h · 1999–2010',long:'A frozen model day of '+hours+' hours with five exported frames, and Layer 9 against the seismic surveys of 1999–2010'},
   {short:'No closure date',long:'An imagined closure, with no date or forecast'},
   {short:'Speculative sheet',long:'A speculative sheet you compose and keep'}
  ];
