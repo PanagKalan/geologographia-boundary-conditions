@@ -47,7 +47,7 @@ Every number on plate 10 is read from `docs/field-data.js`, written by `source/s
 | Claim | Source | Status |
 |---|---|---|
 | Layer 9 footprints picked from the 4D seismic surveys of 1999–2010; window set on 2001 only; overlap with the published Layer 9 maps 0.70–0.81 | `study/layer9/results/seismic_test.json`; `research/LAYER9_STUDY.md` §4.5 | ✓ checked |
-| Simulation calibrated on 2001, 2004 and 2006 only; 2008 and 2010 not used | `study/layer9/scripts/cem_setup.m` (`C.cal`); §4.14 | ✓ checked |
+| Simulation calibrated on 2001, 2004 and 2006 only, against the published Layer 9 maps (Chadwick & Noy 2010); 2008 and 2010 not used; all shown overlaps measured against the seismic footprints | `study/layer9/scripts/cem_setup.m` (`C.cal`), `cem_worker.m` (`S.obsH`); §1, §4.14 | ✓ corrected (the plate said "to the surveys", which could be read as the picked footprints) |
 | Overlap with the seismic footprint, reference calibration: 0.49 (2008), 0.47 (2010) | `study/layer9/results/cem_prior_summary.json` | ✓ checked |
 | Four calibrations: 0.47–0.50 (2008), 0.47–0.52 (2010) | `cem_prior_summary.json`, `cem_prior_seed1–3_summary.json` | ✓ checked |
 | The 2006 footprint unchanged: 0.69 (2008), 0.48 (2010) | recomputed from the masks in `docs/field-data.js`; §4.10 | ✓ checked |
