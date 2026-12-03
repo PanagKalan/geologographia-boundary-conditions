@@ -46,7 +46,8 @@ switch v
         C.lambda = 16; C.elite = 5; C.ngen = 18; C.useFoot = true;
     case {'path', 'prior'}
         C.folder = 'results_cem_path';
-        old = getenv('L9_CEM'); setenv('L9_CEM', 'aligned'); B = cem_setup(); setenv('L9_CEM', old);
+        old = {getenv('L9_CEM'), getenv('L9_SEED')}; setenv('L9_CEM', 'aligned'); setenv('L9_SEED', '');
+        B = cem_setup(); setenv('L9_CEM', old{1}); setenv('L9_SEED', old{2});
         p = l9_paths(); H = load(fullfile(p.base, B.folder, 'cem_history.mat'), 'mu');
         C.base = B; C.baseTh = H.mu; C.eastX = 439200; C.eastY = 6471400; nm = 0;
         C.rbfX = [B.rbfX C.eastX]; C.rbfY = [B.rbfY C.eastY]; C.rbfS = B.rbfS; C.extraF = B.extraF;
@@ -58,6 +59,8 @@ switch v
             C.penalty = @(th, simA, obsA) 0.02 * 0.5 * ((th(1) - 530) / 65)^2 + 0.1 * mean(abs(log(simA ./ obsA)));
         end
 end
+sd = getenv('L9_SEED'); C.seed = 0;                     % repeat with another random seed
+if ~isempty(sd), C.seed = str2double(sd); C.folder = sprintf('%s_seed%d', C.folder, C.seed); end
 C.nm = nm;
 C.names = [{'rho', 'logk'}, arrayfun(@(k) sprintf('a%d', k), 1:nm, 'UniformOutput', false)];
 if C.useFoot, C.names{end + 1} = 'aFoot'; end

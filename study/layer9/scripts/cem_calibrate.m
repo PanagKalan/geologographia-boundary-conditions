@@ -3,7 +3,7 @@
 % the best quarter and moves the sampling distribution towards it. The
 % 2008 and 2010 data are not used. At the end it scores the final mean and
 % the best evaluated candidate against all surveys.
-C = cem_setup(); setenv('L9_RESULTS', C.folder); p = l9_paths(); rng(20261206);
+C = cem_setup(); setenv('L9_RESULTS', C.folder); p = l9_paths(); rng(20261206 + C.seed);
 mu = C.mu0; sd = C.sd0; hist = struct('gen', {}, 'mu', {}, 'sd', {}, 'J', {}, 'best', {});
 lg = fullfile(p.results, 'cem_log.txt');
 for gi = 1:C.ngen
