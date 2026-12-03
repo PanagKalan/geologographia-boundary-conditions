@@ -2,7 +2,7 @@
 
 **A performed negative atlas.** An interactive web artwork about carbon dioxide stored beneath the North Sea at Sleipner, Norway: about the landscapes industrial life keeps out of sight, and about the limits of computed futures.
 
-Panagiotis Kalantzis · MARes Hybrid Arts, Department of Audio & Visual Arts, Ionian University · 2026
+Panagiotis Kalantzis · MARes Hybrid Arts, Department of Audio & Visual Arts, Ionian University · 2026–2027
 Exhibited at *Carmentalia: The Future of Humanity and Technology*, Poznań, 2026.
 
 **▶ Open the artwork:** https://panagkalan.github.io/geologographia-boundary-conditions/
