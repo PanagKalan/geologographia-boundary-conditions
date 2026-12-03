@@ -47,7 +47,7 @@ export class Layer9Ground{
  geometry(){
   const r=this.canvas.getBoundingClientRect(),w=Math.max(160,r.width),h=Math.max(220,r.height);
   const span=Math.hypot(CROP.ix1-CROP.ix0,CROP.iy1-CROP.iy0);
-  return{w,h,cx:(CROP.ix0+CROP.ix1)/2,cy:(CROP.iy0+CROP.iy1)/2,k:Math.min(w,h*1.15)/span*1.12*this.zoom,ox:w/2,oy:h*.54};
+  return{w,h,cx:(CROP.ix0+CROP.ix1)/2,cy:(CROP.iy0+CROP.iy1)/2,k:Math.min(w,h*1.15)/span*(w<520?.96:1.12)*this.zoom,ox:w/2,oy:h*.54};
  }
  // the height of a cell corner: the mean of the cells that share it.
  corners(surface){

@@ -480,7 +480,7 @@ function renderRead(){
   }
   if(state.route==='opening'&&state.score.chapter===4){const detail=document.createElement('p'),sources=document.createElement('p');detail.textContent=processStep(engineeringStep).title+' '+processStep(engineeringStep).caption;sources.innerHTML='Background: <a href="https://www.equinor.com/news/archive/2019-06-12-sleipner-co2-storage-data" target="_blank" rel="noopener">Sleipner: CO₂ from produced gas</a>; <a href="https://www.bgs.ac.uk/discovering-geology/climate-change/carbon-capture-and-storage/" target="_blank" rel="noopener">BGS: capture, transport and storage</a>; <a href="https://www.bgs.ac.uk/geology-projects/carbon-capture-and-storage/monitoring/" target="_blank" rel="noopener">BGS: monitoring</a>.';$('read-content').append(detail,sources);}
  }else $('read-content').innerHTML=page[1];
- $('trace-chart').hidden=readTopic!=='methods'||readPage!==2;$('access-options').hidden=readTopic!=='access';$('reduce-motion').checked=reduced;
+ $('trace-chart').hidden=true;$('access-options').hidden=readTopic!=='access';$('reduce-motion').checked=reduced;
  $('read-pagination').hidden=pages.length===1;setText('read-page',(readPage+1)+' / '+pages.length);$('read-previous').disabled=readPage===0;$('read-next').disabled=readPage===pages.length-1;requestAnimationFrame(drawTrace);
 }
 function drawTrace(){if($('trace-chart').hidden||!$('read-dialog').open)return;const canvas=$('trace-chart'),b=canvas.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,1.5);canvas.width=Math.round(b.width*d);canvas.height=Math.round(b.height*d);const c=canvas.getContext('2d');c.setTransform(d,0,0,d,0,0);drawScalarTrace(c,b.width,b.height,score.family(state),diagnostics,state.score.t);}
@@ -571,7 +571,7 @@ on('progress-index','click',()=>openDialog('index-dialog',$('progress-index')));
 on('focus-open','click',()=>focusView?.open(state.route,$('focus-open')));
 on('pore-open','click',()=>poreView?.open($('pore-open')));
 on('gesture-help','click',()=>{storageHintSeen=false;$('storage-gesture-note').setAttribute('data-dismissed','false');},false);
-on('index-conditions','click',()=>{closeDialog('index-dialog');openConditions($('index-open'));});
+
 on('presentation-mode','click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();closeDialog('index-dialog');}catch{say('Presentation mode is unavailable in this browser. The framed artwork remains available.');}});
 $('offline-copy').hidden=document.documentElement.dataset.offlineEdition==='true';
 for(const route of ['opening','atlas','passage','model'])on('go-'+route,'click',()=>{closeDialog('index-dialog');go(route);});
