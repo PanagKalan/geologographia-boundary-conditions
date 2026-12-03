@@ -17,8 +17,8 @@ The work has two parts.
 1. **Prologue: GEOLOGO–GRAPHIA.** A cartographic instrument built around the question *what sustains an inhabited place?* Visitors turn a ring of concepts and landscapes, choose a point of view and compose relations. The prologue introduces hidden landscapes, the Negative Atlas and the relation between people and the ground they depend on.
 2. **Exhibition: Boundary Conditions.** Fourteen plates in four movements:
    - **GEO, the ground:** hidden infrastructure; an archive of 54 carbon capture and storage records in 26 countries; the descent below Sleipner.
-   - **LOGOS, how we know it:** the nine interpreted outlines of the 2010 CO₂ plume; one computed model day in which machine learning is compared with a simpler estimate; and a field test in which a simulation of Layer 9, calibrated on the seismic surveys of 2001–2006, forecasts 2008 and 2010 against the simplest forecast, the 2006 map unchanged.
-   - **VOID, where evidence stops:** an imagined closure, and what the work cannot know.
+   - **LOGOS, how we know it:** the nine interpreted outlines of the 2010 CO₂ plume; the public 4D seismic surveys of Layer 9, 1994–2010; a simulation of Layer 9 calibrated on the published maps of 2001–2006, shown as a turning relief with what the calibration changed; a field test of its forecasts for 2008 and 2010 against the simplest forecast, the 2006 map unchanged; and the climate account in tonnes.
+   - **VOID, where evidence stops:** the surveys of 2013, 2016 and 2020, which exist but are not public; an imagined closure; and what the work cannot know.
    - **GRAPHIA, how we draw it:** the visitor composes and downloads a map (PNG, SVG, text, JSON evidence record).
 
 Every image carries one of six marks (archival, authored, interpreted, computed, composed, void), so a visitor can see what kind of knowledge it holds.
@@ -56,14 +56,15 @@ node scripts/seed-dist.mjs        # copies the frozen data modules from ../docs 
 node scripts/build-gallery.mjs    # builds the exhibition and the website package in site/
 ```
 
-Copy `source/site/` over `docs/` to publish. The numerical data modules (`evidence.js`, `ml-data.js`, `spatial-data.js`, `reference-data.js`) are frozen exports of the MATLAB/MRST research. MATLAB is not needed to view or rebuild the artwork.
+Copy `source/site/` over `docs/` to publish. The data modules (`field-data.js`, `reference-data.js` and others) are frozen exports of the MATLAB/MRST research; `field-data.js` is written by `source/scripts/prepare-field.py`, which checks every overlap against the study's results. MATLAB is not needed to view or rebuild the artwork.
 
 ## The science, briefly
 
 - Gas from the Sleipner Vest field contains about 9% CO₂, which must be reduced below 2.5% for sale. Since September 1996 the separated CO₂ has been injected into the Utsira Sand, about 1 km below sea level. Over 13 Mt had been stored by late 2011 (Chadwick & Eiken 2013). In 2023 the figure was 106,000 t (Norwegian Environment Agency, reported by DeSmog 2025).
 - The nine outlines are the interpreted 2010 plume in the *Sleipner 2019 Benchmark Model* (Equinor 2020, doi:10.11582/2020.00004).
+- The surveys (plate 8) are footprints of Layer 9 picked from the public 4D seismic data. The computed account (plate 9) shows the simulation and what its calibration needed: a northward tilt of about 10 m per km and a strip raised about 26 m, neither in the published depth map.
 - The field test (plate 10) compares a simulation of Layer 9 with Layer 9 footprints picked from the Sleipner 4D seismic surveys of 1999–2010 (Equinor 2020, doi:10.11582/2020.00005). Calibrated on 2001–2006 only, it overlaps the 2010 footprint about as well as the unchanged 2006 map (0.47–0.52 against 0.48) and the 2008 footprint less well (0.47–0.50 against 0.69). See [`research/LAYER9_STUDY.md`](research/LAYER9_STUDY.md).
-- The computed section is a 24-hour MRST experiment at 3–13 t CO₂ per day, hundreds of times below Sleipner's rate. It is not a forecast, a storage certificate or a safety assessment. Its machine-learning emulator is outperformed by a simpler rate-scaled estimate, and the work says so.
+- None of this is a forecast, a storage certificate or a safety assessment. An earlier edition compared machine learning with a simpler estimate on a one-day model (the simpler estimate was closer, 1.88% against 4.01%); it was replaced by the field test, and its code and results remain in `research/`.
 
 See [`research/METHODOLOGY.md`](research/METHODOLOGY.md) and [`research/FACT_CHECK.md`](research/FACT_CHECK.md).
 

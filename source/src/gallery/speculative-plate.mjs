@@ -1,3 +1,4 @@
+import {layer9Data,layer9Facts,sheetYear,LAYER9_NOTES} from './layer9-sheet.mjs';
 import {visitComposition} from './visitor-tools.mjs';
 import {cartographicPoint} from './cartographic-point.mjs';
 import {carbonMarks} from './carbon-plate.mjs';
@@ -60,7 +61,7 @@ export function paintSpeculativePlate(c,o,data,{width:w,height:full,print=false}
  draw.text(c,depthRange,g.x,g.y+g.h-2,Math.max(12,fs-3),undefined,muted);
 
  const b=l.model,list=artworkAccounts(o.modelAccount||'comparison'),head=phone?48:44,tail=phone?90:short?66:86;
- draw.text(c,'LOGOS / '+o.family+' / '+(sample.family?.role||'UNEXPORTED')+' / '+o.time/3600+' MODEL h'+(o.example?' / CURATED EXAMPLE':''),b.x,b.y+15,fs-1,undefined,muted);
+ draw.text(c,'LOGOS / '+('Layer 9 / '+sheetYear(o)+' / '+(layer9Data()?layer9Facts(layer9Data(),sheetYear(o)).role:'')),b.x,b.y+15,fs-1,undefined,muted);
  const modelBoxes=[],markReports=[],targetPoints=[],bx={x:b.x,y:b.y+head,w:b.w,h:Math.max(24,b.h-head-tail)};
  const shift=list.length>1?Math.min(9,b.w*.018):0;
  for(const [i,[kind,label]]of list.entries()){
@@ -72,7 +73,7 @@ export function paintSpeculativePlate(c,o,data,{width:w,height:full,print=false}
  const yy=b.y+b.h-tail+16;
  draw.text(c,o.modelAccount==='error'?'○ ML lower / ● ML higher':'One mark / one nonzero numerical target',b.x,yy,fs-1,undefined,muted);
  draw.text(c,'Radius & opacity / fixed log scale / floor 0.32',b.x,yy+fs+5,Math.max(10,fs-2),undefined,muted);
- draw.text(c,'0–'+(o.modelAccount==='error'?D.scales.error_absolute_maximum:D.scales.value_maximum).toExponential(3)+' / dimensionless',b.x,yy+2*(fs+5),Math.max(10,fs-2),undefined,muted);
+ draw.text(c,'Layer 9 / 50 m cells, benchmark grid',b.x,yy+2*(fs+5),Math.max(10,fs-2),undefined,muted);
  if(!short)draw.text(c,'Grey flecks / present zero at an exported position',b.x,yy+3*(fs+5),Math.max(10,fs-3),undefined,muted);
 
  const q=l.inscription;draw.line(c,m,q.y-5,w-m,q.y-5,'#53675470',.7);
@@ -87,7 +88,7 @@ export function paintSpeculativePlate(c,o,data,{width:w,height:full,print=false}
  }
  const fy=h-(phone?49:30);
  draw.text(c,'Panagiotis Kalantzis / 2026'+(phone?'':' · Authored relations, not carbon routes. Separate spatial accounts.'),m,fy,phone?Math.max(12,fs-3):fs-2,undefined,muted);
- draw.text(c,'VOID / '+(composition.has_future_request?'48 h requested. No supported image.':phone?'Beyond 24 h: no field supplied.':'Recorded fields end at 24 h. No later field supplied.'),m,fy+(phone?17:19),phone?Math.max(12,fs-3):fs-2,undefined,muted);
+ draw.text(c,'VOID / '+(LAYER9_NOTES.void),m,fy+(phone?17:19),phone?Math.max(12,fs-3):fs-2,undefined,muted);
  if(print){
   const y=h+19,gap=26,cw=(w-2*m-gap*(columns-1))/columns;
   draw.line(c,m,y-5,w-m,y-5,'#53675470',.7);draw.text(c,'ARCHIVE / PLACES, DATES AND EVIDENCE',m,y+17,fs,undefined,muted);
@@ -97,7 +98,7 @@ export function paintSpeculativePlate(c,o,data,{width:w,height:full,print=false}
   }
   if(o.response)draw.boundedLines(c,'After looking: '+o.response,m,y+50+Math.ceil(Math.max(1,composition.places.length)/columns)*72,w-2*m,3,fs,fs+6);
   draw.text(c,'The Sleipner Group, Reference Dataset 2019 · Adapted · Ground/model registration unverified.',m,full-67,fs-3,undefined,muted);
-  draw.text(c,'TEST relative L1 / simpler '+(E.metrics.test_L1_baseline*100).toFixed(2)+'% / ML '+(E.metrics.test_L1_ML*100).toFixed(2)+'% · Model agreement, not field validation.',m,full-46,fs-3,undefined,muted);
+  draw.text(c,LAYER9_NOTES.test,m,full-46,fs-3,undefined,muted);
   draw.text(c,'Terms: co2datashare.org/sleipner-2019-benchmark-model/static/license.pdf',m,full-25,fs-4,undefined,muted);
   draw.text(c,'Exact values, source hashes and the full inscription accompany the evidence JSON.',m,full-9,fs-4,undefined,muted);
  }

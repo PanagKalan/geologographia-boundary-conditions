@@ -3,14 +3,14 @@
 import {REGISTERS,REGISTER_ORDER,registersFor,registerCaption,registerIcon} from './evidence-register.mjs';
 
 export function movementScales({A,R,D}){
- const depths=R.layers.map(l=>l.mean_depth_m_bsl),countries=new Set(A.records.map(r=>r.country).filter(Boolean)).size,hours=Math.max(...D.selected_times_seconds)/3600;
+ const depths=R.layers.map(l=>l.mean_depth_m_bsl),countries=new Set(A.records.map(r=>r.country).filter(Boolean)).size,F=globalThis.window?.GG_FIELD;
  const fmt=n=>Math.round(n).toLocaleString('en-GB');
  return[
   {short:'Everyday ground',long:'An everyday surface and what supports it'},
   {short:A.records.length+' records · '+countries+' countries',long:A.records.length+' dated archival records in '+countries+' countries'},
   {short:fmt(Math.min(...depths))+'–'+fmt(Math.max(...depths))+' m below sea',long:'Interpreted footprints at '+Math.min(...depths).toFixed(1)+'–'+Math.max(...depths).toFixed(1)+' m below sea level'},
   {short:R.layers.length+' interpreted outlines',long:R.layers.length+' interpreted outlines at their representative depths'},
-  {short:'0–'+hours+' h · 1999–2010',long:'A frozen model day of '+hours+' hours with five exported frames, and Layer 9 against the seismic surveys of 1999–2010'},
+  {short:'1994–2010 · Layer 9',long:'Seven seismic surveys of Layer 9, 1994–2010, a simulation calibrated on 2001–2006 and its forecast of 2008 and 2010'},
   {short:'No closure date',long:'An imagined closure, with no date or forecast'},
   {short:'Speculative sheet',long:'A speculative sheet you compose and keep'}
  ];

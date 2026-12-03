@@ -1,3 +1,4 @@
+import {paintLayer9Plan,layer9Facts} from './layer9-sheet.mjs';
 import {HORIZON_SCOPE,HORIZON_BREAK_M,horizonSurfaceSize} from './horizon-plate.mjs';
 import {REGISTER_SCOPE} from './evidence-register.mjs';
 import {MONTAGE_SCOPE} from './cartographic-montage.mjs';
@@ -37,7 +38,7 @@ export function paintReadingWindow(reader,source,name,format='research'){
  return region;
 }
 export function mapDefaults({D,family=null,time=null,referenceCount=9}={}){
- return{family:family||'P2_R1',time:time??86400,referenceCount,spread:.55,angle:-.45,format:'hybrid',plateStyle:'horizon',paperTone:'paper',horizonTone:'night',modelSpread:.55,fieldYaw:-.55,fieldPitch:.76,artDirectionRevision:65,inkSeparation:.4,montageOverlap:.55,care:'time',inspection:null,lens:null,relationBend:.55,relationBends:{},emphasis:'model',modelAccount:'comparison',question:'Who inherits what this image leaves unanswered?',response:'',example:family===null};
+ return{family:family||'P2_R1',time:time??86400,year:2010,referenceCount,spread:.55,angle:-.45,format:'hybrid',plateStyle:'horizon',paperTone:'paper',horizonTone:'night',modelSpread:.55,fieldYaw:-.55,fieldPitch:.76,artDirectionRevision:65,inkSeparation:.4,montageOverlap:.55,care:'time',inspection:null,lens:null,relationBend:.55,relationBends:{},emphasis:'model',modelAccount:'comparison',question:'Who inherits what this image leaves unanswered?',response:'',example:family===null};
 }
 export function carryVisitIntoMap(options,previous,context,questionSource,D){
  // The preview and the reopened paper apply the same external changes. Local
@@ -62,6 +63,7 @@ export function restoreMapDraft(options,previous,context,questionSource,D){
 }
 export function validateMap(o,D){
  if(o.plateStyle!==undefined&&!['carbon','essay','landscape','archive','inscribed','relations','subsurface','counterground','fieldatlas','montage','horizon'].includes(o.plateStyle)||o.care!==undefined&&!['water','work','time'].includes(o.care))throw Error('CARTOGRAPHY_READING_CHOICE');
+ if(o.year!==undefined&&![1999,2001,2004,2006,2008,2010].includes(o.year))throw Error('CARTOGRAPHY_SURVEY_YEAR');
  if(o.montageOverlap!==undefined&&(!Number.isFinite(o.montageOverlap)||o.montageOverlap<0||o.montageOverlap>1))throw Error('CARTOGRAPHY_MONTAGE_OVERLAP');
  if(o.modelSpread!==undefined&&(!Number.isFinite(o.modelSpread)||o.modelSpread<0||o.modelSpread>1))throw Error('CARTOGRAPHY_MODEL_SPREAD');
  if(o.fieldYaw!==undefined&&(!Number.isFinite(o.fieldYaw)||Math.abs(o.fieldYaw)>Math.PI)||o.fieldPitch!==undefined&&(!Number.isFinite(o.fieldPitch)||Math.abs(o.fieldPitch)>1.3))throw Error('CARTOGRAPHY_FIELD_CAMERA');
@@ -82,34 +84,24 @@ export function validateMap(o,D){
 export function mapRecord(o,{D,R,S,E,A=null,visit=null}){
  validateMap(o,D);const sample=S.sample(D,o.family,o.time),order=R.layers.map((l,i)=>({i,d:l.mean_depth_m_bsl})).sort((a,b)=>a.d-b.d).map(l=>l.i);
  const composition=visitComposition(visit,A);
- return{schema:'gg.speculative-cartography.v2',artist:'Panagiotis Kalantzis',title:'GeoLogo-Graphia: Boundary Conditions',
-  source_family:o.family,source_time_seconds:o.time,source_role:sample.family?.role??null,example_when_opened:o.example,
+ return{schema:'gg.speculative-cartography.v3',artist:'Panagiotis Kalantzis',title:'GeoLogo-Graphia: Boundary Conditions',
+  survey_year:o.year??2010,example_when_opened:o.example,
   authored:{question:o.question,question_source:o.question_source||'CURATORIAL_DEFAULT',visitor_relation:composition.relation_text,relation_source:composition.relation_source,visitor_response:o.response||null,response_source:o.response?'VISITOR_AUTHORED_REFLECTION':null,reference_sheet_count:o.referenceCount,reference_layer_ids:order.slice(0,o.referenceCount).map(i=>R.layers[i].id),
    omitted_reference_layers_are_display_choices_not_missing_source:true,reference_unfolding:o.spread,reference_camera_angle_radians:o.angle,
    unfolded_paper_is_a_graphic_object_not_a_geological_volume:true,engineering_line:'AUTHORED_SCHEMATIC_NOT_SITE_GEOMETRY',
    composition_format:o.format||'research',plate_style:o.plateStyle||'essay',paper_tone:o.paperTone||'paper',paper_tone_scope:'GRAPHIC_PALETTE_NOT_CHANGED_SCIENTIFIC_VALUES',horizon_tone:o.plateStyle==='horizon'?(o.horizonTone||'night'):null,horizon_section:o.plateStyle==='horizon'?{depth_scale:'BROKEN_AT_'+HORIZON_BREAK_M+'_M_EXACT_REPRESENTATIVE_MEAN_DEPTHS',world_drawing:'AZIMUTHAL_EQUIDISTANT_AROUND_ARCHIVAL_SLEIPNER_MAGNIFIED_TO_KEPT_PLACES',axis_and_connector:'AUTHORED_NOT_A_WELL_PATH_OR_MEASURED_MIGRATION',numerical_account:'EXPLODED_NINE_MODEL_LAYERS_EXACT_POSITIONS_AND_VALUES_WITHIN_EACH_LAYER_GRAPHIC_SPACING',model_spread:o.modelSpread??.55,small_multiples:'ML_SIMPLER_AND_SIGNED_DIFFERENCE_SHARE_CAMERA_SCALE_AND_SPACING_RULE',layer_ladder:'LARGEST_EXPORTED_VALUE_PER_MODEL_LAYER_AT_THE_SELECTED_FRAME',distance_rings:'TRUE_DISTANCES_FROM_THE_ARCHIVAL_SLEIPNER_LOCATOR_IN_THE_AZIMUTHAL_DRAWING',void_after_seconds:86400,registers_scope:REGISTER_SCOPE}:null,montage_overlap:o.montageOverlap??.55,montage_overlap_scope:'GRAPHIC_JUXTAPOSITION_NOT_SPATIAL_REGISTRATION',field_camera:['fieldatlas','montage','horizon'].includes(o.plateStyle)?{yaw:o.fieldYaw??-.55,pitch:o.fieldPitch??.76,scope:'SHARED_DISPLAY_CAMERA_NOT_SOURCE_COORDINATE_TRANSFORM'}:null,care:careReading(o.care),care_scope:'VISITOR_CHOSEN_ATTENTION_NOT_AN_ENVIRONMENTAL_ASSESSMENT',artwork_point_inspection:o.inspection?{...o.inspection,scope:'VISITOR_CHOICE_IN_CARTOGRAPHY'}:null,composition_emphasis:o.format==='hybrid'?o.emphasis||'relation':'FIXED_RESEARCH_LAYOUT',model_account:o.format==='hybrid'?o.modelAccount||'comparison':'COMPUTED_ML_DIFFERENCE_RESEARCH_LAYOUT',reading_lens:o.lens||composition.reading_lens||'open',kept_process:composition.process_focus,geographic_projection:o.format==='hybrid'&&['landscape','archive','inscribed','relations','subsurface','counterground','fieldatlas','montage','horizon'].includes(o.plateStyle)?'SPHERICAL_AZIMUTHAL_EQUIDISTANT_CENTRED_ON_ARCHIVAL_SLEIPNER':'EQUIRECTANGULAR_GRAPHIC_SCALE',relation_curve_bend:o.relationBend??.55,ink_separation:o.inkSeparation??.4,ink_separation_scope:'GRAPHIC_PRINT_OFFSETS_NOT_PHYSICAL_DISPLACEMENT',
    geography_magnification:o.format==='hybrid'&&['inscribed','relations','subsurface','counterground','fieldatlas','montage','horizon'].includes(o.plateStyle)?selectedGeographyScale(A,composition):1,geography_magnification_scope:'GRAPHIC_FRAMING_OF_APPROXIMATE_ARCHIVE_LOCATORS_NOT_A_NEW_SURVEY',
    relation_curve_bends:{...o.relationBends},atlas_lines_are_visitor_composed_not_transport_routes:true,vector_and_PNG_share_one_authored_painter:true},
-  scientific:{spatial_available:sample.available,missing_reason:sample.missing_reason,target_quantity:D.target_kind,units:D.units,target_count:D.target_count,
-   source_present_count:D.source_present_count,source_absent_ids:[...D.source_missing_target_ids],reference_registration_verified:false,world_crs:null,vertical_datum:null,
-   reference_vertical_exaggeration:9,model_vertical_exaggeration:4,model_brightness_transform:D.scales.value_transform,
-   fixed_value_maximum:D.scales.value_maximum,fixed_error_absolute_maximum:D.scales.error_absolute_maximum,positive_mark_opacity_floor:o.format==='hybrid'?.32:.19,
-   between_frames_interpolated:false,source_values_changed:false,density_kg_m3_supplied:false,field_validation:false,external_review_completed:false,
-   experiment_domain:{start_seconds:0,end_seconds:86400,outside_domain_prediction_supplied:false},
-   future_request:composition.has_future_request?{scope:'ACTUAL_RECORDED_VISITOR_REQUEST',seconds:172800,value:null,missing_reason:'OUTSIDE_TRAINED_TIME_DOMAIN'}:null},
-  source_hashes:{spatial_payload:D.source_payload_sha256,ML_report:D.source_report_sha256,frozen_model:D.source_model_sha256,cache:D.source_cache_sha256,reference_geometry:R.source_file_sha256},
-  selected_curated_source:sample.available?{
-   t:sample.frame.t,grid_shape:[...D.grid_shape],target_id_rule:D.target_id_rule,zero_rule:D.zero_rule,
-   positions:{target_ids:[...D.positions.target_ids],local_xyz_metres:D.positions.local_xyz_metres.map(p=>[...p]),context_target_ids:[...D.positions.context_target_ids]},
-   fields:Object.fromEntries(['computed','learned','reference'].map(k=>[k,{available:sample.frame[k].available,missing_reason:sample.frame[k].missing_reason,nonzero_target_ids:[...sample.frame[k].nonzero_target_ids],nonzero_values:[...sample.frame[k].nonzero_values]}])),
-   original_corpus_public_export_allowed:false,original_cache_public_export_allowed:false,full_corpus_or_weights_included:false
-  }:null,
+  scientific:(()=>{const F=globalThis.window?.GG_FIELD||null,y=o.year??2010;return{spatial_available:!!F,layer:'Layer 9, the uppermost CO2 layer under the caprock',survey_year:y,
+   footprint_rule:F?.footprint_rule??null,model_rule:F?.model_rule??null,overlap_rule:F?.overlap_rule??null,
+   year_facts:F?layer9Facts(F,y):null,forecast_years:F?.forecast_years??null,calibration_years:F?.calibration_years??null,forecast_range:F?.forecast_range??null,
+   density_kg_m3:F?.density_kg_m3??null,source_file_sha256:F?.source_file_sha256??null,sources:F?.sources??null,limits:F?.limits??null,
+   later_surveys:{years:[2013,2016,2020],public:false,drawn:false},reference_registration_verified:false,source_values_changed:false,field_validation:'LAYER9_HINDCAST_2008_2010',external_review_completed:false};})(),
+  source_hashes:{reference_geometry:R.source_file_sha256,layer9_export:globalThis.window?.GG_FIELD?.source_file_sha256??null},
   critical_context_sources:CRITICAL_SOURCES.map(source=>({...source})),
-  artistic_encoding:o.format==='hybrid'&&['carbon','landscape','archive','inscribed','relations','subsurface','counterground','fieldatlas','montage','horizon'].includes(o.plateStyle)?{one_mark:'ONE_NONZERO_EXPORTED_TARGET',radius_and_opacity:'FIXED_LOGARITHMIC_VALUE_SCALE',positive_opacity_floor:.32,context_flecks:'PRESENT_ZERO_AT_AN_EXPORTED_POSITION',not_molecules_or_mass_or_measured_flow:true,interpolated_contours:false,print_overlaid_accounts:o.format==='hybrid'&&['landscape','archive','inscribed','relations','subsurface','counterground','fieldatlas','montage','horizon'].includes(o.plateStyle)&&o.modelAccount==='comparison',print_registration_offsets_scope:'GRAPHIC_INK_OFFSETS_NOT_PHYSICAL_DISPLACEMENTS',geography_ground_and_model_registered:false}:null,
-  analytical_drawing:['relations','fieldatlas','montage','horizon'].includes(o.plateStyle)?{archive: A?archiveAnalysis(A):null,target_distributions:Object.fromEntries((o.modelAccount==='comparison'?['computed','learned','reference']:[o.modelAccount||'computed']).map(kind=>[kind,targetDistribution(D,S,sample,kind)])),bin_scope:'COUNTS_AT_EXPORTED_POSITIONS_ONLY_NOT_MASS_OR_FULL_GRID_DENSITY',relation_scope:'ADJACENT_PLACES_IN_VISITOR_ORDER_NOT_TRANSPORT'}:null,
-  recorded_test_relative_L1:{ML:E.metrics.test_L1_ML,simpler_reference:E.metrics.test_L1_baseline},
-  kept_target:cartographicPoint(o,{D,S,visit}),
-  visitor_composition:composition,visitor_trace:visit,credit:D.source_notice,source_terms:D.source_terms};
+  artistic_encoding:{one_cell:'50_M_BENCHMARK_GRID_CELL',filled:'SEISMIC_FOOTPRINT_INTERPRETED',line:'CALIBRATED_SIMULATION_ABOVE_0_5_M',dashed:'THE_2006_FOOTPRINT_CARRIED_FORWARD',ink_offsets_are_graphic:true},
+  kept_target:{available:false,missing_reason:'NO_MODEL_TARGETS_IN_THIS_WORK'},
+  visitor_composition:composition,visitor_trace:visit,credit:'The Sleipner Group / Equinor (2020), Sleipner 4D Seismic Dataset and Sleipner 2019 Benchmark Model, CO2DataShare. Adapted; no endorsement.',source_terms:D.source_terms};
 }
 const ink='#20211f',paper='#e9e6dc',muted='#65675f';
 function line(c,x1,y1,x2,y2,color=ink,width=1){c.strokeStyle=color;c.lineWidth=width;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();}
@@ -340,7 +332,7 @@ export class CartographyComposer{
    document.getElementById(id).addEventListener(event,()=>{const value=parse(document.getElementById(id).value),next={...this.options,[key==='paperTone'&&this.options.plateStyle==='horizon'?'horizonTone':key]:value};if(key==='question')next.question_source='VISITOR_INSCRIPTION_IN_CARTOGRAPHY';if(key==='relationBend')next.relationBends={};try{validateMap(next,D);this.options=next;if(key==='format'||key==='plateStyle'){this.focusReading=false;this.editing=false;this.region='whole';this.readingView={zoom:1,panX:0,panY:0,plan:false};}this.render();}catch(e){document.getElementById('map-status').textContent=e.message;}});
   }
   for(const key of ['relation','ground','model'])document.getElementById('map-compose-'+key).addEventListener('click',()=>{this.options.emphasis=key;this.render();});
-  for(const hour of [0,6,12,18,24])document.getElementById('map-time-'+hour).addEventListener('click',()=>{this.options={...this.options,time:hour*3600};this.render();});
+  for(const year of [1999,2001,2004,2006,2008,2010])document.getElementById('map-year-'+year)?.addEventListener('click',()=>{this.options={...this.options,year};this.render();});
   document.getElementById('map-png').addEventListener('click',()=>{const file='GeoLogoGraphia_Countermap_'+this.options.family+'_'+this.options.time/3600+'h.png';this.exportCanvas().toBlob(blob=>{if(blob)this.save(file,blob,'image/png');else document.getElementById('map-status').textContent='PNG could not be created. Your composition remains open.';},'image/png');});
   this.vectorLink=new PreparedDownload(document.getElementById('map-vector-save'));this.packageLink=new PreparedDownload(document.getElementById('map-package-save'));
   this.vectorDelivery=new VectorDelivery({save:this.save,change:(state,error)=>{
@@ -437,7 +429,7 @@ export class CartographyComposer{
   }else if(model||reference||atlas){
    const d=Math.min(window.devicePixelRatio||1,2);this.reader.width=Math.round(w*d);this.reader.height=Math.round(h*d);this.reader.style.width=w+'px';this.reader.style.height=h+'px';
    const c=this.reader.getContext('2d');c.setTransform(d,0,0,d,0,0);
-   this.reader.style.transform='none';if(atlas)this.atlasDrawing=paintAtlasReading(c,{A:this.A,W:window.GG_WORLD,visit:this.getVisit(),options:this.options},{width:w,height:h},this.readingView);else if(reference)paintReferenceReading(c,this.R,this.options,{width:w,height:h},this.readingView);else paintModelReading(c,{D:this.D,S:this.S,sample:this.S.sample(this.D,this.options.family,this.options.time),kind:this.region,kept:this.record.kept_target},{width:w,height:h},{...this.readingView,pointPolicy:policy,floor:desktop?.32:.19});
+   this.reader.style.transform='none';if(atlas)this.atlasDrawing=paintAtlasReading(c,{A:this.A,W:window.GG_WORLD,visit:this.getVisit(),options:this.options},{width:w,height:h},this.readingView);else if(reference)paintReferenceReading(c,this.R,this.options,{width:w,height:h},this.readingView);else{c.save();c.fillStyle='#ece9e1';c.fillRect(0,0,w,h);c.restore();paintLayer9Plan(c,{x:0,y:0,w,h},{year:this.options.year??2010,palette:{ink:'#16191c',muted:'#4f5459',interpreted:'#2f7f74',computed:'#9b4934',authored:'#9a7a1a',paper:'#ece9e1'},pad:18});}
   }else{
    paintReadingWindow(this.reader,this.canvas,this.region,this.options.format);const scale=Math.min(w/this.reader.width,h/this.reader.height)*this.readingView.zoom;
    this.reader.style.width=this.reader.width*scale+'px';this.reader.style.height=this.reader.height*scale+'px';this.reader.style.transform='translate('+this.readingView.panX*w+'px,'+this.readingView.panY*h+'px)';
@@ -479,8 +471,8 @@ export class CartographyComposer{
   document.getElementById('map-context').textContent=this.options.family+' / '+this.options.time/3600+' model h / '+(this.record.source_role||'UNEXPORTED')+' / '+(this.options.example?'labelled example':'your selected case');
   const index=document.getElementById('map-atlas-places');index.replaceChildren(...this.record.visitor_composition.places.map(p=>{const row=document.createElement('li');row.textContent=p.ordinal+' / '+p.name+(p.country?' / '+p.country:'');row.style.borderLeft='4px solid '+p.colour;return row;}));
   const composition=visitComposition(this.getVisit(),this.A);document.getElementById('map-visit-summary').textContent=(composition.places.length?composition.places.map(p=>p.name).join(' > '):'No atlas places selected.')+' / '+this.options.question;
-  document.getElementById('map-spread-value').textContent=Math.round(this.options.spread*100)+'%';document.getElementById('map-angle-value').textContent=Math.round(this.options.angle*180/Math.PI)+'°';document.getElementById('map-lens-origin').textContent=this.options.lens&&this.options.lens!=='open'?'Reading kept with this cartography: '+this.options.lens+'. It names an attention and shapes the relation’s line. The numerical values stay fixed.':'Choose a reading to carry across the archive, ground and model.';document.getElementById('map-sheet-count').textContent=this.options.referenceCount;document.getElementById('map-current-time').textContent=this.options.time/3600+' h';document.getElementById('map-time').value=String(this.options.time);
-  for(const hour of [0,6,12,18,24])document.getElementById('map-time-'+hour).setAttribute('aria-pressed',String(this.options.time===hour*3600));
+  document.getElementById('map-spread-value').textContent=Math.round(this.options.spread*100)+'%';document.getElementById('map-angle-value').textContent=Math.round(this.options.angle*180/Math.PI)+'°';document.getElementById('map-lens-origin').textContent=this.options.lens&&this.options.lens!=='open'?'Reading kept with this cartography: '+this.options.lens+'. It names an attention and shapes the relation’s line. The numerical values stay fixed.':'Choose a reading to carry across the archive, ground and model.';document.getElementById('map-sheet-count').textContent=this.options.referenceCount;document.getElementById('map-time').value=String(this.options.time);
+  for(const year of [1999,2001,2004,2006,2008,2010])document.getElementById('map-year-'+year)?.setAttribute('aria-pressed',String((this.options.year??2010)===year));{const out=document.getElementById('map-current-time');if(out)out.textContent=String(this.options.year??2010);}
   const point=this.record.kept_target;document.getElementById('map-point').setAttribute('data-available',String(point.available));
   document.getElementById('map-point-title').textContent=point.available?'Target '+point.target_id+' / model layer '+point.model_layer+' / '+this.options.time/3600+' h':'A point to carry with you';
   document.getElementById('map-point-values').hidden=!point.available;
@@ -489,7 +481,7 @@ export class CartographyComposer{
   this.studio.sync(montage&&this.options.format==='hybrid',this.editing,()=>this.selectRegion('whole'));
   const final=this.region==='whole'||montage&&this.artworkReading(),viewTools=document.getElementById('map-view-tools'),viewHome=this.artworkReading()&&window.innerWidth>=1000?document.getElementById('map-header-actions'):this.viewToolsHome;if(viewTools.parentElement!==viewHome)viewHome.append(viewTools);document.getElementById('map-continue').hidden=true;document.getElementById('map-back-edit').hidden=!final;
   for(const [id,step]of [['map-atlas','atlas'],['map-detail','layers'],['map-model','computed'],['map-your-question','question'],['map-fit','whole']])document.getElementById(id).setAttribute('data-kept',String(this.keptSteps.has(step)));
-  const names={atlas:'Places',layers:'Ground',computed:'Model & ML',question:'Inscription',whole:'Final artwork'},nextIndex=COMPOSITION_STEPS.indexOf(compositionStep(this.region))+1;document.getElementById('map-continue').textContent=nextIndex===4?'Open final artwork →':'Next: '+names[COMPOSITION_STEPS[nextIndex]]+' →';
+  const names={atlas:'Places',layers:'Ground',computed:'Layer 9',question:'Inscription',whole:'Final artwork'},nextIndex=COMPOSITION_STEPS.indexOf(compositionStep(this.region))+1;document.getElementById('map-continue').textContent=nextIndex===4?'Open final artwork →':'Next: '+names[COMPOSITION_STEPS[nextIndex]]+' →';
   this.record.composition_workflow={mode:montage?'AUTOSAVED_DIRECT_COMPOSITION_ON_ONE_PAPER':'AUTOSAVED_COMPONENT_STUDIES_AND_FULL_PAGE_ARTWORK',automatic_saving:true,free_tab_navigation:true,sequence:[...COMPOSITION_STEPS],kept_steps:[...this.keptSteps],restored_from_validated_device_draft:!!this.restoredDraft,storage_scope:'BROWSER_LOCAL_OPTIONS_AND_ARCHIVE_IDS'};
   this.record.print_layout={logical:this.printSurfaceSize(),pixels:this.exportSize(),scope:'COMPLETE_PRINT_REFLOW_OF_THE_SAME_CHOICES'};this.paintReader();this.storeDraft();document.getElementById('map-draft-status').textContent=(this.draftPersisted?'Changes saved automatically':'Changes kept for this visit')+(final?' · artwork ready to keep.':' · '+names[compositionStep(this.region)]);
   document.getElementById('map-status').textContent=this.record.scientific.spatial_available?'Reading '+region.title+'. The PNG exports the complete sheet. Scientific source values stay unchanged.':this.record.scientific.missing_reason+' - no substitute spatial field has been supplied.';

@@ -1,3 +1,4 @@
+import {paintLayer9Plan,paintSurveyStrip,layer9Caption,layer9Facts,layer9Data,sheetYear,LAYER9_NOTES,LAYER9_SHEET_SCOPE} from './layer9-sheet.mjs';
 // Dwelling horizon. One speculative section of the visit: the world seen
 // from Sleipner, the sea surface, interpreted ground at its representative
 // depths, a separate numerical account as exploded model layers with three
@@ -76,7 +77,7 @@ export function paintDwellingHorizon(c,o,data,{width:w,height:h,print=false},dra
  const textReports=[],labels=[],sample=S.sample(D,o.family,o.time),kept=cartographicPoint(o,data),mainKind=!o.modelAccount||o.modelAccount==='comparison'?'computed':o.modelAccount,others=['computed','learned','reference','error'].filter(k=>k!==mainKind).slice(0,3),shown=[mainKind,...others],accounts=shown.map(k=>[k,ACCOUNT_NAMES[k]]),modelBoxes=[],targetPoints=[],markReports=[],registersDrawn=new Set(),capInk=t.muted,order=modelLayerOrder(D,S);
  const label=(kind,s,x,y,size,colour,align)=>{const r=smallCaps(c,d,s,x,y,size,colour,align);labels.push({kind,text:s,...r});return r;};
  // the time strip and its VOID label are located once, so other labels can keep clear of them.
- const timeGeometry=(()=>{const tl=l.time,ty=p?tl.y+cap*4.4:tl.y+tl.h*.54,x0=tl.x+(p?0:fs*7.8),x24=p?w-m-fs*7.5:Math.min(l.imageRight*.84,x0+w*.36),vx=x24+12,vy=ty-cap*1.3,text=composition.has_future_request?(small?'VOID / 48 H REQUESTED':'VOID / 48 H REQUESTED · NO EXPORTED IMAGE'):(small?'VOID / AFTER 24 H':'VOID / NO EXPORTED FIELD AFTER 24 H');c.font=cap+'px '+SANS;const tw=c.measureText(text).width,lx=p?Math.max(tl.x+cap*1.45,Math.min(vx+cap*1.45,w-m-tw)):vx+cap*1.45;return{tl,ty,x0,x24,vx,vy,text,label:{x:lx-cap*1.2,y:vy-cap,width:tw+cap*1.2,height:cap*1.25}};})();
+ const timeGeometry=(()=>{const tl=l.time,ty=p?tl.y+cap*4.4:tl.y+tl.h*.54,x0=tl.x+(p?0:fs*7.8),x24=p?w-m-fs*7.5:Math.min(l.imageRight*.84,x0+w*.36),vx=x24+12,vy=ty-cap*1.3,text=composition.has_future_request?(small?'VOID / A LATER SURVEY REQUESTED':'VOID / A LATER SURVEY REQUESTED · NOT PUBLIC'):(small?'VOID / AFTER 2010':'VOID / SURVEYED AFTER 2010, NOT PUBLIC');c.font=cap+'px '+SANS;const tw=c.measureText(text).width,lx=p?Math.max(tl.x+cap*1.45,Math.min(vx+cap*1.45,w-m-tw)):vx+cap*1.45;return{tl,ty,x0,x24,vx,vy,text,label:{x:lx-cap*1.2,y:vy-cap,width:tw+cap*1.2,height:cap*1.25}};})();
  const overlaps=(a,b,pad=2)=>a.x<b.x+b.width+pad&&b.x<a.x+a.width+pad&&a.y<b.y+b.height+pad&&b.y<a.y+a.height+pad;
  c.save();c.fillStyle=t.paper;c.fillRect(0,0,w,h);
 
@@ -158,55 +159,42 @@ export function paintDwellingHorizon(c,o,data,{width:w,height:h,print=false},dra
  {const size=Math.max(8.5,cap-2.5);c.save();c.font=size+'px '+SANS;c.globalAlpha=.9;d.text(c,'DRAWN LINK',axisX+10,bottomY+size*1.55,size,SANS,t.authored);d.text(c,'SLEIPNER → THE STORE',axisX+10,bottomY+size*2.85,size,SANS,t.authored);c.restore();}
  for(const yy of [hy,bottomY])paintRegisterGlyph(c,'authored',axisX,yy,cap*1.3,t.authored);registersDrawn.add('authored');
 
- // LOGOS / a separate numerical account, drawn as its nine model layers pulled
- // apart. Positions within a layer and all values are exact; spacing is graphic.
- // Its coordinates are the exported model positions, not registered to the outlines.
- const pose={yaw:o.fieldYaw??-.55,pitch:o.fieldPitch??.76,zoom:1,whole:false},spreadOf=b=>b.h*.085*(.35+1.3*(o.modelSpread??.55)),mb=l.model,mainFrame=stackFrame(D,S,sample,shown,mb,pose,spreadOf(mb),order);
+ // LOGOS / Layer 9 in plan: the seismic footprint, the calibrated simulation and the
+ // 2006 footprint carried forward. Its coordinates are the benchmark grid, not the outlines.
+ const year=sheetYear(o),F=layer9Data(),mb=l.model,pal={ink:t.ink,muted:capInk,interpreted:t.interpreted,computed:t.computed,authored:t.authored,paper:t.paper,void:t.void};
  c.save();c.globalAlpha=t.glow*.5;c.fillStyle=t.horizon;c.fillRect(mb.x,mb.y,mb.w,mb.h);c.restore();c.save();c.fillStyle=t.paper;c.globalAlpha=.9;c.fillRect(mb.x+1,mb.y+1,mb.w-2,mb.h-2);c.restore();
- const main=paintModelStack(c,{D,S,sample,kind:mainKind,box:mb,pose,spread:spreadOf(mb),palette:t,kept,frame:mainFrame,order},d);markReports.push(main);modelBoxes.push({...mb,kind:mainKind,role:'main'});targetPoints.push(...main.targets.filter(v=>v.x>=mb.x&&v.x<=mb.x+mb.w&&v.y>=mb.y&&v.y<=mb.y+mb.h));
- cornerBrackets(c,mb,t.horizon,{size:Math.max(8,fs*.75),width:1,alpha:.85});registersDrawn.add('computed');
- // The ladder reads each model layer's largest exported value at this frame.
- const summary=layerSummary(D,S,sample,mainKind,order),lad=l.ladder,ladderTop=mb.y+cap*2.4,ladderBottom=mb.y+mb.h-cap*1.4,stepY=order.length>1?(ladderBottom-ladderTop)/(order.length-1):0,ladderReport=[];
- label('ladder-head','LAYER · MAX'+(mainKind==='error'?' ABS':''),lad.x+6,mb.y+cap*1.05,cap,capInk);
- for(const [i,lay]of order.entries()){
-  const plane=main.planes[i],corner=plane?plane.corners.reduce((a,b)=>b.x>a.x?b:a):{x:mb.x+mb.w,y:ladderTop+i*stepY},ly=ladderTop+i*stepY,v=summary[i],strong=v.available&&v.maximum_abs===Math.max(...summary.map(x=>x.maximum_abs||0))&&v.maximum_abs>0,cx2=Math.min(corner.x,mb.x+mb.w-2),cy2=Math.max(mb.y+2,Math.min(mb.y+mb.h-2,corner.y));
-  c.save();c.globalAlpha=strong?.85:.45;c.strokeStyle=strong?t.computed:t.muted;c.lineWidth=.6;c.setLineDash([1,3]);c.beginPath();c.moveTo(cx2,cy2);c.lineTo(lad.x+2,ly-cap*.32);c.stroke();c.restore();
-  const text=String(lay.number).padStart(2,' ')+'  '+(v.available?formatValue(v.maximum_abs):'—');label('ladder',text,lad.x+6,ly,Math.max(9,cap-.5),strong?t.ink:capInk);ladderReport.push({number:lay.number,mean_z_m:lay.mean_z_m,...v});
- }
- label('ladder-foot','1 = deepest',lad.x+6,mb.y+mb.h+cap*.2,Math.max(9,cap-1),capInk);
- // The connector says the stack is another account, not the ground below.
+ const main=paintLayer9Plan(c,mb,{year,palette:pal,pad:Math.max(8,fs*.6),font:SANS});markReports.push(main);modelBoxes.push({...mb,kind:'layer9',role:'main'});
+ cornerBrackets(c,mb,t.horizon,{size:Math.max(8,fs*.75),width:1,alpha:.85});registersDrawn.add('computed');registersDrawn.add('interpreted');
+ // the ladder reads the overlap of each survey year.
+ const lad=l.ladder,ladderReport=[];
+ if(F){const ys=F.years,ladderTop=mb.y+cap*2.4,ladderBottom=mb.y+mb.h-cap*1.4,stepY=(ladderBottom-ladderTop)/(ys.length-1);label('ladder-head','YEAR · OVERLAP',lad.x+6,mb.y+cap*1.05,cap,capInk);
+  for(const [i,y]of ys.entries()){const f=layer9Facts(F,y),ly=ladderTop+i*stepY,now=y===year;label('ladder',y+'  '+f.overlap.toFixed(2)+(f.persistence!==null?' / '+f.persistence.toFixed(2):''),lad.x+6,ly,Math.max(9,cap-.5),now?t.ink:capInk);ladderReport.push(f);}
+  label('ladder-foot','simulation / 2006 map',lad.x+6,mb.y+mb.h+cap*.2,Math.max(9,cap-1),capInk);}
  {const from={x:axisX+5,y:bottomY},to=p?{x:mb.x+mb.w*.3,y:mb.y}:{x:mb.x,y:mb.y+mb.h*.78},ctrl=p?{x:axisX-mb.w*.2,y:(from.y+to.y)/2}:{x:(from.x+to.x)/2,y:Math.max(from.y,to.y)+l.ground.h*.05};c.save();c.globalAlpha=.72;c.strokeStyle=t.authored;c.lineWidth=.8;c.setLineDash([2,5]);c.beginPath();c.moveTo(from.x,from.y);c.quadraticCurveTo(ctrl.x,ctrl.y,to.x,to.y);c.stroke();c.restore();}
- {const familyRole=sample.family?.role||'UNEXPORTED',top=mb.y-cap*(p?1.2:.9),s=(l.short?'':'A SEPARATE ACCOUNT / ')+o.family+' · '+o.time/3600+' MODEL H · '+familyRole;paintRegisterGlyph(c,'computed',mb.x+cap*.55,top-cap*.36,cap*1.15,t.computed);label('model',s,mb.x+cap*1.45,top,cap,t.ink);
-  const name=mainKind==='reference'?'SIMPLER ESTIMATE':ACCOUNT_NAMES[mainKind],full=name+(l.short?'':' · NINE MODEL LAYERS DRAWN APART');c.font=cap+'px '+SANS;
-  const box=s=>({x:mb.x,y:mb.y+mb.h+cap*1.55-cap,width:c.measureText(s).width,height:cap*1.25});
-  // The full account label is kept unless it would run into the VOID label; the caption still names the nine layers.
-  const accountText=overlaps(box(full),timeGeometry.label)?name:full,accountY=overlaps(box(accountText),timeGeometry.label)?mb.y+mb.h-cap*.45:mb.y+mb.h+cap*1.55;
-  label('account',accountText,mb.x+(accountY<mb.y+mb.h?cap*.5:0),accountY,cap,t[mainKind]||t.ink);}
- // Three small multiples share the camera, the value scale and the layer spacing rule.
+ {const top=mb.y-cap*(p?1.2:.9),s=(l.short?'':'LAYER 9 / ')+year+' · '+(F?layer9Facts(F,year).role.toUpperCase():'');paintRegisterGlyph(c,'computed',mb.x+cap*.55,top-cap*.36,cap*1.15,t.computed);label('model',s,mb.x+cap*1.45,top,cap,t.ink);
+  const accountText=l.short?'FOOTPRINT · SIMULATION':'SEISMIC FOOTPRINT · CALIBRATED SIMULATION · THE 2006 MAP';c.font=cap+'px '+SANS;
+  const box=s=>({x:mb.x,y:mb.y+mb.h+cap*1.55-cap,width:c.measureText(s).width,height:cap*1.25}),txt=overlaps(box(accountText),timeGeometry.label)?'LAYER 9':accountText,accountY=overlaps(box(txt),timeGeometry.label)?mb.y+mb.h-cap*.45:mb.y+mb.h+cap*1.55;
+  label('account',txt,mb.x+(accountY<mb.y+mb.h?cap*.5:0),accountY,cap,t.ink);}
+ // three small multiples: the same year, one account each.
  const mr=regions.multiples,multiples=[];
  if(mr&&mr.h>cap*5){const gap=Math.max(8,fs*.7),bw=(mr.w-gap*2)/3,bh=mr.h-cap*(mr.h>cap*8?4.9:3.6);
-  for(const [i,kind]of others.entries()){const b={x:mr.x+i*(bw+gap),y:mr.y+cap*1.7,w:bw,h:bh},frame=stackFrame(D,S,sample,shown,b,pose,spreadOf(b),order);
-   label('multiple',ACCOUNT_NAMES[kind],b.x,mr.y+cap,cap,t[kind]||t.ink);c.save();c.globalAlpha=t.glow*.4;c.fillStyle=t.horizon;c.fillRect(b.x,b.y,b.w,b.h);c.restore();
-   const r=paintModelStack(c,{D,S,sample,kind,box:b,pose,spread:spreadOf(b),palette:t,frame,order,planes:true},d);markReports.push(r);modelBoxes.push({...b,kind,role:'multiple'});cornerBrackets(c,b,t.horizon,{size:5,width:.8,alpha:.7});
-   const all=layerSummary(D,S,sample,kind,order),mx=all.some(v=>v.available)?Math.max(...all.map(v=>v.maximum_abs||0)):null;label('multiple-max',accountAvailable(sample,kind)?'max '+(kind==='error'?'abs ':'')+formatValue(mx):'unavailable',b.x,b.y+b.h+cap*1.3,Math.max(9,cap-1),capInk);
-   // on screen the panels take the free height of the column, and each says what it is in plain words.
-   {const plain=MULTIPLE_PLAIN[kind],size=Math.max(9,cap-1.5);c.font=size+'px '+SANS;if(plain&&mr.h>cap*8&&c.measureText(plain).width<=b.w+gap*.9)label('multiple-plain',plain,b.x,b.y+b.h+cap*2.55,size,t.ink);}multiples.push({kind,maximum_abs:mx,box:b});}}
- {const b=regions.caption,maxScale=(mainKind==='error'?D.scales.error_absolute_maximum:D.scales.value_maximum).toExponential(3),deep=summary.find(v=>v.number===1),rest=summary.filter(v=>v.number!==1&&v.available),restMax=rest.length?Math.max(...rest.map(v=>v.maximum_abs)):null;
-  const finding=!accountAvailable(sample,mainKind)?'':o.time===0?' At 0 h every present target is zero.':deep&&deep.maximum_abs>0?' At this frame the largest value in model layer 1, the deepest, is '+formatValue(deep.maximum_abs)+(restMax!==null?'; in the other eight layers it does not exceed '+formatValue(restMax)+'.':'.'):'';
-  const lines=(mainKind==='error'?'The signed difference between ML and the calculation, drawn as nine model layers pulled apart. Hollow marks: ML lower; filled: ML higher.':'The calculation drawn as its nine model layers pulled apart. One mark is one nonzero exported target; grey marks a present zero.')+' Positions within each layer and every value are exact; only the spacing is graphic. Fixed log scale 0–'+maxScale+', dimensionless. Not registered to the outlines.'+finding;
-  if(!l.short)label('caption-kicker','THE MODEL LAYERS',b.x,b.y+cap,cap,capInk);
+  const views=[['SEISMIC FOOTPRINT',{footprint:true,simulation:false,persistence:false},'where the echoes changed'],['SIMULATION',{footprint:false,simulation:true,persistence:false},'calibrated on 2001–2006'],['THE 2006 MAP',{footprint:false,simulation:false,persistence:true},'the simplest forecast']];
+  for(const [i,[name,show,plain]]of views.entries()){const b={x:mr.x+i*(bw+gap),y:mr.y+cap*1.7,w:bw,h:bh};label('multiple',name,b.x,mr.y+cap,cap,i===0?t.interpreted:i===1?t.computed:t.authored);c.save();c.globalAlpha=t.glow*.4;c.fillStyle=t.horizon;c.fillRect(b.x,b.y,b.w,b.h);c.restore();
+   const r=paintLayer9Plan(c,b,{year:i===2?Math.max(2006,year):year,palette:pal,show,pad:4,scale:false,label:false,font:SANS});markReports.push(r);modelBoxes.push({...b,kind:name,role:'multiple'});cornerBrackets(c,b,t.horizon,{size:5,width:.8,alpha:.7});
+   {const size=Math.max(9,cap-1.5);c.font=size+'px '+SANS;if(mr.h>cap*8&&c.measureText(plain).width<=b.w+gap*.9)label('multiple-plain',plain,b.x,b.y+b.h+cap*1.3,size,t.ink);}multiples.push({name,box:b});}}
+ {const b=regions.caption,lines='Layer 9, the uppermost layer of CO₂ under the caprock, in plan on its 50 m grid. Filled cells: where the seismic echoes changed since 1994 (my footprint). Line: where the simulation, calibrated on 2001–2006 only, holds more than half a metre of CO₂. Dashed: the 2006 footprint, kept as it was. '+layer9Caption(year);
+  if(!l.short)label('caption-kicker','THE FIELD TEST',b.x,b.y+cap,cap,capInk);
   const note=l.short?{y:b.y-cap*.6,height:0}:fitPaperText(c,d,lines,{x:b.x,y:b.y+cap+6,w:b.w,h:Math.max(cap*2.6,b.h*.66-cap)},{size:Math.max(10.5,fs-2.5),min:9,leading:1.3,colour:capInk});if(!l.short)textReports.push({kind:'model-note',...note});
-  textReports.push({kind:'test-finding',...fitPaperText(c,d,'In the recorded test the simpler estimate stayed closer to the calculation: '+(E.metrics.test_L1_baseline*100).toFixed(2)+'% against ML '+(E.metrics.test_L1_ML*100).toFixed(2)+'% relative L1 error.',{x:b.x,y:note.y+note.height+cap*.6,w:b.w,h:Math.max(cap*2.6,Math.min(cap*5.5,b.y+b.h-(note.y+note.height+cap*.6)))},{size:Math.max(11,fs-1.5),min:9.5,face:SERIF,leading:1.22,colour:t.ink})});}
+  textReports.push({kind:'test-finding',...fitPaperText(c,d,'Calibrated, the simulation did not forecast the plume better than the last survey: level in 2010, behind in 2008.',{x:b.x,y:note.y+note.height+cap*.6,w:b.w,h:Math.max(cap*2.6,Math.min(cap*5.5,b.y+b.h-(note.y+note.height+cap*.6)))},{size:Math.max(11,fs-1.5),min:9.5,face:SERIF,leading:1.22,colour:t.ink})});}
 
- // TEMPORAL / five exported frames inside a model day, and the open time after.
- const {tl,ty,x0,x24}=timeGeometry,xh=s=>x0+(x24-x0)*s/86400,current=Math.max(0,Math.min(86400,o.time));
- if(p)label('time','MODEL DAY / FIVE EXPORTED FRAMES',tl.x,tl.y+cap*1.2,cap,t.ink);else{label('time','MODEL DAY',tl.x,ty-cap*.25,cap,t.ink);label('time','5 exported frames',tl.x,ty+cap*1.2,cap,capInk);}
- d.line(c,x0,ty,x24,ty,t.ink,1);c.save();c.globalAlpha=.55;c.strokeStyle=t.computed;c.lineWidth=2.2;c.beginPath();c.moveTo(x0,ty);c.lineTo(xh(current),ty);c.stroke();c.restore();
- for(const s of HORIZON_TIMES){const x=xh(s),now=s===o.time;c.save();c.strokeStyle=t.ink;c.fillStyle=now?t.computed:t.paper;c.lineWidth=1;c.beginPath();c.arc(x,ty,now?4.6:3.2,0,Math.PI*2);c.fill();c.stroke();c.restore();label('time',s/3600+' h',x,ty+cap*1.95,cap,now?t.ink:capInk,'center');}
- // VOID continues beyond the sheet edge. No future field is drawn.
+ // TEMPORAL / the public surveys, 1994–2010, and the surveys that exist but are not public.
+ const {tl,ty,x0,x24}=timeGeometry;
+ if(p)label('time','SEISMIC SURVEYS / 1994–2010',tl.x,tl.y+cap*1.2,cap,t.ink);else{label('time','SURVEYS',tl.x,ty-cap*.25,cap,t.ink);label('time','public, 1994–2010',tl.x,ty+cap*1.2,cap,capInk);}
+ {const xr=v=>x0+(x24-x0)*(v-1994)/16;d.line(c,x0,ty,x24,ty,t.ink,1);
+  for(const v of [1994,1999,2001,2004,2006,2008,2010]){const x=xr(v),now=v===year;c.save();c.strokeStyle=t.ink;c.fillStyle=now?t.computed:t.paper;c.lineWidth=1;c.beginPath();c.arc(x,ty,now?4.6:3.2,0,Math.PI*2);c.fill();c.stroke();c.restore();if(!small||[1994,2001,2006,2010].includes(v))label('time',String(v).slice(small?2:0),x,ty+cap*1.95,cap,now?t.ink:capInk,'center');}}
  const vx=x24+12,vEnd=w+2;c.save();c.strokeStyle=t.void;c.globalAlpha=.6;c.lineWidth=.8;c.beginPath();c.rect(vx,ty-5,vEnd-vx,10);c.stroke();c.beginPath();c.rect(vx,ty-5,vEnd-vx,10);c.clip();c.beginPath();for(let x=vx-10;x<vEnd;x+=7){c.moveTo(x,ty+5);c.lineTo(x+10,ty-5);}c.stroke();c.restore();registersDrawn.add('void');
  {const vy=timeGeometry.vy,s=timeGeometry.text;if(p){c.font=cap+'px '+SANS;const tw=c.measureText(s).width,lx=Math.max(tl.x+cap*1.45,Math.min(vx+cap*1.45,w-m-tw));paintRegisterGlyph(c,'void',lx-cap*.9,vy-cap*.36,cap*1.15,t.void);label('void',s,lx,vy,cap,t.ink);}else{paintRegisterGlyph(c,'void',vx+cap*.55,vy-cap*.36,cap*1.15,t.void);label('void',s,vx+cap*1.45,vy,cap,t.ink);}
-  if(p)label('temporal',small?'TEMPORAL · A MODEL DAY ENDS; RESPONSIBILITY DOES NOT':'TEMPORAL · A MODEL DAY ENDS. RESPONSIBILITY DOES NOT.',tl.x,ty+cap*4.1,cap,capInk);else{c.font=cap+'px '+SANS;const s='TEMPORAL · A MODEL DAY ENDS. RESPONSIBILITY DOES NOT.',tw=c.measureText(s).width,vw=c.measureText(composition.has_future_request?'VOID / 48 H REQUESTED · NO EXPORTED IMAGE':'VOID / NO EXPORTED FIELD AFTER 24 H').width;if(w-m-tw>vx+cap*1.45+vw+fs*2)label('temporal',s,w-m,vy,cap,capInk,'right');else label('temporal',s,vx+fs,ty+cap*2.1,cap,capInk);}}
+  const tt='TEMPORAL · THE PUBLIC RECORD ENDS. RESPONSIBILITY DOES NOT.';if(p)label('temporal',small?'TEMPORAL · THE RECORD ENDS; RESPONSIBILITY DOES NOT':tt,tl.x,ty+cap*4.1,cap,capInk);else{c.font=cap+'px '+SANS;const tw=c.measureText(tt).width,vw=c.measureText(s).width;if(w-m-tw>vx+cap*1.45+vw+fs*2)label('temporal',tt,w-m,vy,cap,capInk,'right');else label('temporal',tt,vx+fs,ty+cap*2.1,cap,capInk);}}
 
  // Words carried by the visitor.
  if(relationText&&regions.relation.h){const b=regions.relation;paintRegisterGlyph(c,'composed',b.x+cap*.55,b.y+cap*.64,cap*1.15,t.composed);label('relation-kicker','YOUR RELATION',b.x+cap*1.45,b.y+cap,cap,capInk);textReports.push({kind:'relation',...fitPaperText(c,d,relationText,{x:b.x,y:b.y+cap+8,w:b.w,h:b.h-cap-8},{size:p?fs+3:fs+1,min:10.5,face:SERIF,leading:1.22,colour:t.ink})});}
@@ -223,10 +211,10 @@ export function paintDwellingHorizon(c,o,data,{width:w,height:h,print=false},dra
  {const lg=p?{x:m,y:l.legend.y+cap*2.6,w:w-2*m}:{x:l.legend.x,y:f.y+(l.short?20:26),w:l.legend.w};let x=lg.x,y=lg.y;
   if(p)label('legend-kicker','HOW THIS SHEET KNOWS THE GROUND',m,l.legend.y+cap,cap,capInk);
   for(const kind of legendKinds){const name=REGISTERS[kind].short;c.font=cap+'px '+SANS;const ww=cap*1.5+c.measureText(name).width;if(x+ww>lg.x+lg.w+.1&&x>lg.x){x=lg.x;y+=cap*2.1;}paintRegisterGlyph(c,kind,x+cap*.55,y-cap*.36,cap*1.15,t[kind]);label('legend',name,x+cap*1.45,y,cap,capInk);legend.push({kind,x,y,width:ww});x+=ww+fs*1.05;}}
- const notes=[composition.has_future_request?'VOID / 48 h requested. No exported image exists.':'VOID / Five exported frames end at 24 model hours. The later life of storage remains open.','Separate coordinates: the world drawing, the interpreted footprints and the model layers are not registered to one another. The model layers are drawn apart; their spacing is graphic.','Depth scale broken at '+HORIZON_BREAK_M+' m; footprints sit at exact representative mean depths. Horizon, axis, frames, brackets and connector are authored drawing.','Relations are authored, not transport links. The mesh is a drawing pattern. One mark is one exported nonzero target.','TEST relative L1 against computed targets: simpler '+(E.metrics.test_L1_baseline*100).toFixed(2)+'% / ML '+(E.metrics.test_L1_ML*100).toFixed(2)+'%. Model agreement, not field validation.','Panagiotis Kalantzis / 2026 · The Sleipner Group, Sleipner CO₂ Reference Dataset 2019 · Adapted material.'];
- if(print){notes.push('Terms: co2datashare.org/sleipner-2019-benchmark-model/static/license.pdf · Complete values: evidence JSON');let y=f.y+(p?60:l.short?40:62);for(const s of notes){const rr=fitPaperText(c,d,s,{x:m,y,w:f.w,h:Math.max(12,h-y-4)},{size:p?Math.max(11,fs-3):Math.max(11,fs-4),min:9.5,leading:1.28,colour:capInk});textReports.push({kind:'source',...rr});y+=rr.height+4;}}
+ const notes=[LAYER9_NOTES.void,LAYER9_NOTES.coords,'Depth scale broken at '+HORIZON_BREAK_M+' m; footprints sit at exact representative mean depths. Horizon, axis, frames, brackets and connector are authored drawing.','Relations are authored, not transport links. The mesh is a drawing pattern.',LAYER9_NOTES.test,'Panagiotis Kalantzis / 2026 · '+LAYER9_NOTES.data];
+ if(print){notes.push('Terms: co2datashare.org/sleipner-2019-benchmark-model/static/license.pdf · Full study: github.com/PanagKalan/geologographia-boundary-conditions');let y=f.y+(p?60:l.short?40:62);for(const s of notes){const rr=fitPaperText(c,d,s,{x:m,y,w:f.w,h:Math.max(12,h-y-4)},{size:p?Math.max(11,fs-3):Math.max(11,fs-4),min:9.5,leading:1.28,colour:capInk});textReports.push({kind:'source',...rr});y+=rr.height+4;}}
  c.restore();
- return{layout:{...l,relation:regions.relation,caption:regions.caption,multiples:regions.multiples,reflection:regions.reflection},drawing:geography,groundPolygons:polygons,reference_depths:depths,depth_scale:{break_m:HORIZON_BREAK_M,floor_m:HORIZON_DEPTH_FLOOR_M,scope:scale.scope},modelBoxes,targetPoints,markReports,distributionReports:accounts.map(([kind])=>({kind,...targetDistribution(D,S,sample,kind)})),model_layers:{main:mainKind,multiples:others,ladder:ladderReport,spacing_scope:MODEL_STACK_SCOPE,shared_camera:{...pose}},textReports,labels,legend,registers:legendKinds,scope:HORIZON_SCOPE,revision:65,tone,
+ return{layout:{...l,relation:regions.relation,caption:regions.caption,multiples:regions.multiples,reflection:regions.reflection},drawing:geography,groundPolygons:polygons,reference_depths:depths,depth_scale:{break_m:HORIZON_BREAK_M,floor_m:HORIZON_DEPTH_FLOOR_M,scope:scale.scope},modelBoxes,targetPoints,markReports,distributionReports:[],layer9:{year,ladder:ladderReport,scope:LAYER9_SHEET_SCOPE},textReports,labels,legend,registers:legendKinds,scope:HORIZON_SCOPE,revision:65,tone,
   print_index:composition.places.map(v=>({ordinal:v.ordinal,name:v.name,country:v.country,source_label:v.source_label})),notes:print?notes:[],source_values_changed:false,
   graphic_meaning:'AUTHORED_SECTION_OF_SEPARATE_ARCHIVAL_INTERPRETED_AND_NUMERICAL_ACCOUNTS_NOT_A_REGISTERED_SUBSURFACE_MODEL'};
 }

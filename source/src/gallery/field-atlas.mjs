@@ -1,3 +1,4 @@
+import {layer9Data,layer9Facts,sheetYear,LAYER9_NOTES} from './layer9-sheet.mjs';
 import {visitComposition} from './visitor-tools.mjs';
 import {cartographicPoint} from './cartographic-point.mjs';
 import {artworkAccounts} from './artwork-accounts.mjs';
@@ -59,14 +60,15 @@ export function paintFieldGround(c,R,o,box,t,selected=null){
  }c.restore();return{polygons,depths:source.map(l=>({id:l.id,mean_depth_m_bsl:l.mean_depth_m_bsl})),scope:'EXACT_INTERPRETED_RINGS_IN_AUTHORED_SECTION_DRAWING_NOT_VOLUME'};
 }
 
-function distributions(c,{D,S,sample,accounts,box,t,fs,draw}){
- const reports=accounts.map(([kind])=>({kind,...targetDistribution(D,S,sample,kind)})),max=Math.max(1,...reports.flatMap(r=>r.counts)),gap=15,cw=(box.w-gap*(reports.length-1))/reports.length;
- for(const [j,r]of reports.entries()){
-  const x=box.x+j*(cw+gap),base=box.y+box.h-fs*1.5,barH=Math.max(8,box.h-fs*3.5);draw.text(c,accounts[j][1],x,box.y+fs,fs-1,SANS,t[r.kind]||t.ink);
-  if(!r.available){draw.text(c,'Unavailable',x,base,fs-1,SANS,t.muted);continue;}
-  const step=cw/r.counts.length;c.fillStyle=t[r.kind]||t.ink;for(const [i,n]of r.counts.entries())if(n)c.fillRect(x+i*step,base-n/max*barH,Math.max(.8,step-1),n/max*barH);
-  draw.line(c,x,base,x+cw,base,t.line,.7);draw.text(c,r.positive+' / '+r.zero,x,base+fs+3,fs-2,SANS,t.muted);
- }return{reports,shared_count_max:max,scope:'COUNTS_AT_EXPORTED_POSITIONS_IN_FIXED_LOG_VALUE_BINS_NOT_MASS'};
+function distributions(c,{box,t,fs,draw}){
+ // the overlap of each survey year: the simulation, and the 2006 map where it is a forecast.
+ const F=layer9Data();if(!F)return{reports:[],scope:'LAYER9_DATA_MISSING'};
+ const ys=F.years,gap=8,cw=(box.w-gap*(ys.length-1))/ys.length,base=box.y+box.h-fs*1.5,barH=Math.max(8,box.h-fs*3.5),reports=[];
+ for(const [j,y]of ys.entries()){const f=layer9Facts(F,y),x=box.x+j*(cw+gap),bw=f.persistence!==null?cw/2-1:cw*.6;
+  c.fillStyle=t.learned||t.ink;c.fillRect(x,base-barH*f.overlap,bw,barH*f.overlap);
+  if(f.persistence!==null){c.fillStyle=t.reference||t.muted;c.fillRect(x+bw+2,base-barH*f.persistence,bw,barH*f.persistence);}
+  draw.text(c,String(y),x,base+fs,Math.max(9,fs-3),SANS,t.muted);reports.push(f);}
+ return{reports,scope:'OVERLAP_OF_SIMULATION_AND_2006_MAP_WITH_THE_SEISMIC_FOOTPRINT'};
 }
 
 export function paintFieldAtlas(c,o,data,{width:w,height:h,print=false},draw){
@@ -81,18 +83,18 @@ export function paintFieldAtlas(c,o,data,{width:w,height:h,print=false},draw){
  const g=l.layers;d.text(c,'INTERPRETED / BENEATH SLEIPNER',g.x,g.y+fs,fs-1,SANS,t.muted);const ground=paintFieldGround(c,R,o,{x:g.x,y:g.y+fs*2,w:g.w,h:g.h-fs*4.5},t,composition.reference_layer_read);
  d.text(c,ground.depths.map(l=>l.id).join(' · '),g.x,g.y+g.h-fs,fs-2,SANS,t.muted);d.text(c,ground.depths[0].mean_depth_m_bsl.toFixed(1)+'–'+ground.depths.at(-1).mean_depth_m_bsl.toFixed(1)+(p&&w<700?' m bsl / mean depths':' m bsl / graphic unfolding'),g.x,g.y+g.h,fs-2,SANS,t.muted);
  const b=l.model,head=fs*(p&&w<700?4.2:3.1),legendH=l.short?58:p?110:print?114:63,distH=l.short?0:p?105:print?132:72,field={x:b.x+8,y:b.y+head,w:b.w-16,h:Math.max(35,b.h-head-legendH-distH)},ink=(o.inkSeparation??.4)*Math.min(25,b.w*.045),pose={yaw:o.fieldYaw??-.55,pitch:o.fieldPitch??.76,zoom:1,whole:false};
- d.text(c,'LOGOS / THE NUMERICAL IMAGE',b.x,b.y+fs,fs-1,SANS,t.muted);d.text(c,o.family+' / '+o.time/3600+' model h / '+(sample.family?.role||'UNEXPORTED')+(o.example&&!(p&&w<700)?' / CURATED EXAMPLE':''),b.x,b.y+fs*2.5,fs-1,SANS,t.muted);if(p&&w<700&&o.example)d.text(c,'CURATED EXAMPLE',b.x,b.y+fs*3.8,fs-2,SANS,t.muted);
+ d.text(c,'LOGOS / LAYER 9, IN PLAN',b.x,b.y+fs,fs-1,SANS,t.muted);d.text(c,'Layer 9 / '+sheetYear(o)+' / '+(layer9Data()?layer9Facts(layer9Data(),sheetYear(o)).role:''),b.x,b.y+fs*2.5,fs-1,SANS,t.muted);
  // Printed registration offsets are explicit graphic choices. All accounts
  // use the same camera, coordinate ordering and fixed source value scale.
  for(const [i,[kind]]of accounts.entries()){
-  const shift=accounts.length>1?(i-(accounts.length-1)/2)*ink:0,box={...field,x:field.x+shift,y:field.y-shift*.25},report=carbonMarks(c,{D,S,sample,kind,box,kept,palette:t,pose},d);report.print_registration_offset_pixels=[shift,-shift*.25];markReports.push(report);modelBoxes.push({...box,kind});targetPoints.push(...report.targets);
+  const shift=accounts.length>1?(i-(accounts.length-1)/2)*ink:0,box={...field,x:field.x+shift,y:field.y-shift*.25},report=carbonMarks(c,{D,S,sample,kind,box,kept,palette:{...t,computed:t===FIELD_ATLAS_THEMES.night?'#8fd0c4':'#2f7f74',learned:t===FIELD_ATLAS_THEMES.night?'#e4e4d3':'#9b4934',reference:t.reference},pose},d);report.print_registration_offset_pixels=[shift,-shift*.25];markReports.push(report);modelBoxes.push({...box,kind});targetPoints.push(...report.targets);
  }
- const yy=field.y+field.h+fs*1.2;d.text(c,o.modelAccount==='error'?'○ ML lower / ● ML higher':p&&w<700?'One mark / one nonzero target':'One mark / one nonzero numerical target',b.x,yy,fs-1,SANS,t.muted);
- d.text(c,p&&w<700?'Log radius & opacity / grey: zero':'Fixed log radius & opacity / grey: present zero',b.x,yy+fs*1.45,fs-2,SANS,t.muted);
- if(!l.short){d.text(c,'0–'+(o.modelAccount==='error'?D.scales.error_absolute_maximum:D.scales.value_maximum).toExponential(3)+' / dimensionless'+(!p?' · graphic ink offsets':''),b.x,yy+fs*2.8,fs-2,SANS,t.muted);if(p||print)d.text(c,accounts.length>1?(p&&w<700?'Graphic offsets / fixed coordinates.':'Ink offsets are graphic. Coordinates and values stay fixed.'):(p&&w<700?'Exact positions / no interpolation.':'Exact exported positions. No interpolated surface.'),b.x,yy+fs*4.15,fs-2,SANS,t.muted);}
+ const yy=field.y+field.h+fs*1.2;d.text(c,o.modelAccount==='error'?'Line: calibrated simulation':p&&w<700?'One cell / 50 by 50 metres':'One cell / 50 by 50 metres',b.x,yy,fs-1,SANS,t.muted);
+ d.text(c,p&&w<700?'Filled: footprint / line: simulation':'Filled: footprint / line: simulation / dashed: the 2006 map',b.x,yy+fs*1.45,fs-2,SANS,t.muted);
+ if(!l.short){d.text(c,'Layer 9 / 50 m cells, benchmark grid'+(!p?' · graphic ink offsets':''),b.x,yy+fs*2.8,fs-2,SANS,t.muted);if(p||print)d.text(c,accounts.length>1?(p&&w<700?'Graphic offsets / fixed coordinates.':'Ink offsets are graphic. Coordinates and values stay fixed.'):(p&&w<700?'Exact positions / no interpolation.':'Exact exported positions. No interpolated surface.'),b.x,yy+fs*4.15,fs-2,SANS,t.muted);}
  else for(const [i,[kind,label]]of accounts.entries())d.text(c,label,b.x+i*b.w/accounts.length,yy+fs*2.9,fs-2,SANS,t[kind]||t.ink);
- if(distH)d.text(c,p&&w<700?'Log bins / counts: nonzero · zero':'Log-value bins / counts: nonzero · zero',b.x,b.y+b.h-distH+fs*.8,fs-2,SANS,t.muted);
- const distribution=distH?distributions(c,{D,S,sample,accounts,box:{x:b.x,y:b.y+b.h-distH+fs*1.5,w:b.w,h:distH-fs*1.5-6},t,fs,draw:d}):{reports:accounts.map(([kind])=>({kind,...targetDistribution(D,S,sample,kind)})),scope:'COUNTS_AVAILABLE_IN_EVIDENCE_AND_FULL_PRINT'};
+ if(distH)d.text(c,p&&w<700?'Overlap with the footprint, by survey year':'Overlap with the footprint, by survey year',b.x,b.y+b.h-distH+fs*.8,fs-2,SANS,t.muted);
+ const distribution=distH?distributions(c,{box:{x:b.x,y:b.y+b.h-distH+fs*1.5,w:b.w,h:distH-fs*1.5-6},t,fs,draw:d}):{reports:[],scope:'OVERLAP_IN_EVIDENCE_AND_FULL_PRINT'};
  const r=l.relation;d.text(c,'YOUR RELATION',r.x,r.y+fs,fs-2,SANS,t.muted);textReports.push({kind:'relation',...fitPaperText(c,d,composition.relation_text||'No written relation has been kept.',{x:r.x,y:r.y+fs+6,w:r.w,h:r.h-fs-6},{size:p?fs+2:fs+1,min:11,face:SERIF,colour:t.ink,leading:1.25})});
  if(l.reflection){const f=l.reflection;d.text(c,'AFTER LOOKING',f.x,f.y+fs,fs-2,SANS,t.muted);textReports.push({kind:o.response?'response':'care-limit',...fitPaperText(c,d,o.response||careReading(o.care).outside,{x:f.x,y:f.y+fs+8,w:f.w,h:f.h-fs-8},{size:p?fs+1:fs-1,min:11,colour:t.muted,leading:1.4})});}
  for(const [i,place]of composition.places.entries()){
@@ -101,9 +103,9 @@ export function paintFieldAtlas(c,o,data,{width:w,height:h,print=false},draw){
  }
  if(!composition.places.length)d.text(c,'No places kept / an open geography',l.index.x,l.index.y+fs,fs,SANS,t.muted);
  const f=l.footer;d.line(c,m,f.y+3,w-m,f.y+3,t.line,.8);if(p&&w<700)textReports.push({kind:'closing-line',...fitPaperText(c,d,'What leaves our sight still occupies a place.',{x:m,y:f.y+9,w:w-2*m,h:48},{size:fs+5,min:17,face:SERIF,colour:t.ink,leading:1.1})});else d.text(c,'What leaves our sight still occupies a place.',m,f.y+fs+15,p?fs+5:l.short?18:28,SERIF,t.ink);
- const limit=composition.has_future_request?'VOID / 48 h requested. No supported image.':'VOID / Recorded fields end at 24 h. The later life of storage remains outside this experiment.';
+ const limit=LAYER9_NOTES.void;
  if(print||p){
-  const notes=[limit,'Separate coordinates: geography, interpreted ground and numerical model.','The mesh is a drawing pattern. Relations are authored, not transport links.','TEST relative L1: simpler '+(E.metrics.test_L1_baseline*100).toFixed(2)+'% / ML '+(E.metrics.test_L1_ML*100).toFixed(2)+'% · Model agreement, not field validation.','Panagiotis Kalantzis / 2026 · The Sleipner Group, Reference Dataset 2019 · Adapted material.'];
+  const notes=[limit,LAYER9_NOTES.coords,'The mesh is a drawing pattern. Relations are authored, not transport links.',LAYER9_NOTES.test,'Panagiotis Kalantzis / 2026 · The Sleipner Group, Reference Dataset 2019 · Adapted material.'];
   if(print)notes.push('Terms: co2datashare.org/sleipner-2019-benchmark-model/static/license.pdf · Complete values: evidence JSON');let y=f.y+fs*2.7+18;
   for(const note of notes){const rr=fitPaperText(c,d,note,{x:m,y,w:w-2*m,h:h-y-6},{size:p?fs-2:fs-2,min:10,leading:1.3,colour:t.muted});textReports.push({kind:'source',...rr});y+=rr.height+6;}
  }else{d.text(c,'Separate spatial accounts / visitor-authored montage',w*.62,f.y+fs+15,fs-2,SANS,t.muted);}

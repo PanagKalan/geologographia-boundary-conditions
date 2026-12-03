@@ -1,3 +1,4 @@
+import {layer9Data,layer9Facts,sheetYear,LAYER9_NOTES} from './layer9-sheet.mjs';
 import {paintRelationChain,paintTargetDistributions} from './atlas-analysis.mjs';
 import {visitComposition} from './visitor-tools.mjs';
 import {cartographicPoint} from './cartographic-point.mjs';
@@ -76,7 +77,7 @@ export function paintInscribedAtlas(c,o,data,{width:w,height:h,print=false},draw
 
  const b=l.model,accounts=artworkAccounts(o.modelAccount||'comparison'),modelBoxes=[],markReports=[],targetPoints=[],minor=b.w<260,compactModel=short||minor||b.h<300,tail=compactModel?56:98;
  const modelTitle=write(c,draw,'LOGOS / NUMERICAL EXPERIMENT',{x:b.x,y:b.y,w:b.w,h:35},Math.max(11,fs-1),10,sans,muted);
- const modelMeta=write(c,draw,o.family+' / '+(sample.family?.role||'UNEXPORTED')+' / '+o.time/3600+' h'+(o.example?' / CURATED EXAMPLE':''),{x:b.x,y:b.y+modelTitle.height+6,w:b.w,h:30},Math.max(11,fs-2),10,sans,muted);
+ const modelMeta=write(c,draw,('Layer 9 / '+sheetYear(o)+' / '+(layer9Data()?layer9Facts(layer9Data(),sheetYear(o)).role:'')),{x:b.x,y:b.y+modelTitle.height+6,w:b.w,h:30},Math.max(11,fs-2),10,sans,muted);
  const head=modelTitle.height+modelMeta.height+30;
  const histogramHeight=analytical&&b.h>360&&b.w>260?100:0;
  const box={x:b.x,y:b.y+head+12,w:b.w,h:Math.max(24,b.h-head-tail-12-histogramHeight)},shift=accounts.length>1?Math.min(9,b.w*.018):0;
@@ -89,7 +90,7 @@ export function paintInscribedAtlas(c,o,data,{width:w,height:h,print=false},draw
  const legendY=b.y+b.h-tail+14;
  draw.text(c,o.modelAccount==='error'?'○ ML lower / ● ML higher':minor?'C computed / ML learned / S simpler':'One mark / one nonzero numerical target',b.x,legendY,Math.max(10,fs-2),sans,muted);
  draw.text(c,minor?'Exact targets / fixed log scale':'Fixed log radius & opacity / floor 0.32',b.x,legendY+fs+5,Math.max(10,fs-2),sans,muted);
- if(!compactModel){draw.text(c,'0–'+(o.modelAccount==='error'?D.scales.error_absolute_maximum:D.scales.value_maximum).toExponential(3)+' / dimensionless',b.x,legendY+2*(fs+5),Math.max(10,fs-2),sans,muted);draw.text(c,'Grey flecks / present zero at an exported position',b.x,legendY+3*(fs+5),Math.max(10,fs-3),sans,muted);}
+ if(!compactModel){draw.text(c,'Layer 9 / 50 m cells, benchmark grid',b.x,legendY+2*(fs+5),Math.max(10,fs-2),sans,muted);draw.text(c,'Grey flecks / present zero at an exported position',b.x,legendY+3*(fs+5),Math.max(10,fs-3),sans,muted);}
  if(portrait){
   const y=h-(print?230:175),r=write(c,draw,o.response||care.outside,{x:m,y,w:w-2*m,h:print?110:80},print?fs+2:fs,Math.max(12,fs-2),sans,muted);textReports.push({kind:o.response?'response':'limit',...r});
  }
@@ -98,11 +99,11 @@ export function paintInscribedAtlas(c,o,data,{width:w,height:h,print=false},draw
  draw.text(c,'What leaves our sight still occupies a place.',m,endY,portrait?Math.max(15,fs):short?18:24,serif,ink);
  const credit='Panagiotis Kalantzis / 2026 · '+care.label;
  if(portrait){const t=write(c,draw,credit,{x:m,y:endY+7,w:w-2*m,h:34},Math.max(11,fs-2),11,sans,muted);textReports.push({kind:'credit',...t});}else draw.text(c,credit,m,endY+23,Math.max(11,fs-2),sans,muted);
- const absence=composition.has_future_request?'VOID / 48 h requested. No supported image.':'VOID / Recorded fields end at 24 h.';
+ const absence=LAYER9_NOTES.void;
  if(!portrait){draw.text(c,absence,w*.60,endY+3,Math.max(11,fs-2),sans,muted);draw.text(c,'Separate spatial accounts / authored relations, not carbon routes.',w*.60,endY+22,Math.max(10,fs-3),sans,muted);}else if(print)draw.text(c,absence,m,endY+40,Math.max(11,fs-2),sans,muted);
  if(print){
   draw.text(c,'The Sleipner Group, Reference Dataset 2019 · Adapted. Ground/model alignment unverified.',m,h-46,Math.max(11,fs-3),sans,muted);
-  draw.text(c,'TEST relative L1 / simpler '+(E.metrics.test_L1_baseline*100).toFixed(2)+'% / ML '+(E.metrics.test_L1_ML*100).toFixed(2)+'% · Model agreement, not field validation.',m,h-27,Math.max(11,fs-3),sans,muted);
+  draw.text(c,LAYER9_NOTES.test,m,h-27,Math.max(11,fs-3),sans,muted);
   draw.text(c,'Terms: co2datashare.org/sleipner-2019-benchmark-model/static/license.pdf',m,h-9,Math.max(10,fs-4),sans,muted);
  }
  c.restore();return{layout:l,drawing,modelBoxes,targetPoints,markReports,reference_depths:depths,print_index:printedPlaces,textReports,relationDiagram,distribution,scope:analytical?'VISITOR_ANALYTICAL_ATLAS_OF_SEPARATE_ACCOUNTS':'VISITOR_INSCRIBED_ATLAS_OF_SEPARATE_ACCOUNTS',revision:analytical?56:53,emphasis:o.emphasis,model_account:o.modelAccount,source_values_changed:false,graphic_meaning:'QUESTION_AND_AUTHORED_RELATION_WITH_EXACT_SOURCE_MARKS_NOT_MASS_FLOW_OR_A_REGISTERED_FIELD'};

@@ -1,3 +1,4 @@
+import {layer9Data,layer9Facts,sheetYear,LAYER9_NOTES} from './layer9-sheet.mjs';
 import {visitComposition} from './visitor-tools.mjs';
 import {cartographicPoint} from './cartographic-point.mjs';
 import {careReading} from './critical-reading.mjs';
@@ -6,7 +7,7 @@ import {carbonMarks} from './carbon-plate.mjs';
 import {printGeography,selectedGeographyScale} from './landscape-plate.mjs';
 
 const PAPER='#eeeadd',INK='#233e38',MUTED='#52685a',SERIF='Instrument, Georgia, serif',SANS='Manrope, Arial, sans-serif';
-const INKS={computed:'#97533a',learned:'#356e67',reference:'#8c7f43',error:'#416574'};
+const INKS={computed:'#356e67',learned:'#97533a',reference:'#8c7f43',error:'#97533a'};
 export const COUNTERGROUND_SCOPE='VISITOR_COUNTERGROUND_OF_SEPARATE_SPATIAL_ACCOUNTS';
 
 // These are paper coordinates. Different source registers never acquire a
@@ -60,16 +61,16 @@ export function paintCounterground(c,o,data,{width:w,height:h,print=false},draw)
  draw.text(c,'INTERPRETED / '+ground.depths.map(x=>x.id).join(' · '),g.x,g.y+g.h-12,Math.max(10,fs-2),SANS,MUTED);
  draw.text(c,ground.depths.at(0).mean_depth_m_bsl.toFixed(1)+'–'+ground.depths.at(-1).mean_depth_m_bsl.toFixed(1)+' m below sea level',g.x,g.y+g.h+3,Math.max(10,fs-2),SANS,MUTED);
  const b=l.model,head=fs*3.6,tail=p?108:l.short?88:115,spread=accounts.length>1?Math.min(48,b.w*.12)*(o.inkSeparation??.4):0,field={x:b.x+spread,y:b.y+head,w:b.w-2*spread,h:Math.max(40,b.h-head-tail)};
- draw.text(c,'LOGOS / THE NUMERICAL IMPRINT',b.x,b.y+fs,Math.max(10,fs-2),SANS,MUTED);
- draw.text(c,o.family+' / '+o.time/3600+' h / '+(sample.family?.role||'UNEXPORTED')+(o.example?' / CURATED EXAMPLE':''),b.x,b.y+fs*2.5,Math.max(10,fs-2),SANS,MUTED);
+ draw.text(c,'LOGOS / LAYER 9, IN PLAN',b.x,b.y+fs,Math.max(10,fs-2),SANS,MUTED);
+ draw.text(c,'Layer 9 / '+sheetYear(o)+' / '+(layer9Data()?layer9Facts(layer9Data(),sheetYear(o)).role:''),b.x,b.y+fs*2.5,Math.max(10,fs-2),SANS,MUTED);
  for(const [i,[kind,label]]of accounts.entries()){
-  const offset=accounts.length>1?(i-1)*spread:0,box={...field,x:field.x+offset,y:field.y-offset*.25},report=carbonMarks(c,{D,S,sample,kind,box,kept},draw);report.print_registration_offset_pixels=[offset,-offset*.25];markReports.push(report);targetPoints.push(...report.targets);modelBoxes.push({...box,kind});
+  const offset=accounts.length>1?(i-1)*spread:0,box={...field,x:field.x+offset,y:field.y-offset*.25},report=carbonMarks(c,{D,S,sample,kind,box,kept,palette:INKS},draw);report.print_registration_offset_pixels=[offset,-offset*.25];markReports.push(report);targetPoints.push(...report.targets);modelBoxes.push({...box,kind});
   const xx=b.x+i*b.w/accounts.length,yy=b.y+b.h-tail+12;draw.line(c,xx,yy,xx+20,yy,INKS[kind],2);draw.text(c,label,xx,yy+fs+2,Math.max(10,fs-2),SANS,INKS[kind]);
  }
  const legendY=b.y+b.h-tail+fs*2+20;
- draw.text(c,o.modelAccount==='error'?'○ ML lower / ● ML higher':'One coloured mark / one nonzero target',b.x,legendY,Math.max(10,fs-2),SANS,MUTED);
- draw.text(c,'Log radius & opacity · floor .32; grey = zero',b.x,legendY+fs+4,Math.max(10,fs-2),SANS,MUTED);
- if(!l.short)draw.text(c,'0–'+(o.modelAccount==='error'?D.scales.error_absolute_maximum:D.scales.value_maximum).toExponential(3)+' / dimensionless',b.x,legendY+2*(fs+4),Math.max(10,fs-2),SANS,MUTED);
+ draw.text(c,o.modelAccount==='error'?'Line: calibrated simulation':'One cell / 50 by 50 metres',b.x,legendY,Math.max(10,fs-2),SANS,MUTED);
+ draw.text(c,'Filled: footprint / line: simulation / dashed: the 2006 map',b.x,legendY+fs+4,Math.max(10,fs-2),SANS,MUTED);
+ if(!l.short)draw.text(c,'Layer 9 / 50 m cells, benchmark grid',b.x,legendY+2*(fs+4),Math.max(10,fs-2),SANS,MUTED);
  const relation=composition.relation_text||'A relation between these places remains open.',r=l.relation;
  textReports.push({kind:'relation',...fitPaperText(c,draw,l.short&&!print?'Your relation accompanies the places.':relation,r,{size:p?fs+2:fs+3,min:10,face:SERIF,leading:1.3})});
  if(p){const f=l.reflection;draw.line(c,m,f.y-12,w-m,f.y-12,'#4f665344',.7);draw.text(c,'AFTER LOOKING',m,f.y+fs,fs-2,SANS,MUTED);textReports.push({kind:o.response?'response':'limit',...fitPaperText(c,draw,o.response||careReading(o.care).outside,{x:m,y:f.y+fs+12,w:f.w,h:f.h-fs-20},{size:fs+1,min:12,leading:1.4,colour:MUTED})});}
@@ -82,13 +83,13 @@ export function paintCounterground(c,o,data,{width:w,height:h,print=false},draw)
  }
  if(!composition.places.length)draw.text(c,'No places kept / an open geography',ix.x,ix.y+fs,fs,SANS,MUTED);
  const f=l.footer;draw.line(c,m,f.y+2,w-m,f.y+2,'#4f665344',.7);fitPaperText(c,draw,'What leaves our sight still occupies a place.',{x:m,y:f.y+8,w:f.w,h:38},{size:p?fs+5:l.short?22:29,min:15,face:SERIF,leading:1.1});
- const limit=composition.has_future_request?'VOID / 48 h requested; no supported image.':'VOID / The recorded model day ends at 24 h.';
+ const limit=LAYER9_NOTES.void;
  draw.text(c,limit,m,f.y+fs+43,Math.max(10,fs-2),SANS,MUTED);
  if(!p&&!print)draw.text(c,'Authored montage / separate coordinates',w*.62,f.y+fs+43,Math.max(10,fs-2),SANS,MUTED);
  if(!p&&(!l.short||print)&&o.response)textReports.push({kind:'response',...fitPaperText(c,draw,o.response,l.reflection,{size:fs-1,min:9,colour:MUTED})});
  if(print)textReports.push({kind:'care-limit',...fitPaperText(c,draw,careReading(o.care).outside,{x:m,y:f.y+76,w:f.w,h:45},{size:fs-3,min:11,colour:MUTED})});
  if(print||p){
-  const notes=['Panagiotis Kalantzis / 2026 · Authored relations, not CO₂ routes.','Separate coordinates: geography, interpreted ground and model.','The Sleipner Group, Reference Dataset 2019 · Adapted.','TEST L1: simpler '+(E.metrics.test_L1_baseline*100).toFixed(2)+'% / ML '+(E.metrics.test_L1_ML*100).toFixed(2)+'% · Model agreement.'];
+  const notes=['Panagiotis Kalantzis / 2026 · Authored relations, not CO₂ routes.',LAYER9_NOTES.coords,LAYER9_NOTES.data,LAYER9_NOTES.test];
   if(print)notes.push('Terms: co2datashare.org/sleipner-2019-benchmark-model/static/license.pdf · Complete values: evidence JSON');
   let y=f.y+(print?138:100);for(const note of notes){const report=fitPaperText(c,draw,note,{x:m,y,w:f.w,h:h-y-8},{size:print?Math.max(11,Math.min(15,fs-3)):Math.max(10,fs-3),min:10,colour:MUTED,leading:1.3});textReports.push({kind:'source',...report});y+=report.height+4;}
  }

@@ -1,6 +1,6 @@
 """Write docs/field-data.js, the Layer 9 field test shown on plate 10.
 
-Usage: python3 scripts/prepare-field.py <field_export.json> <study results folder>
+Usage: python3 scripts/prepare-field.py <field_export.json> <study results folder> [field3d_export.json]
 
 field_export.json comes from study/layer9/scripts/l9_export_field.m. The scores are
 recomputed here from the exported masks and checked against the study's summaries
@@ -33,6 +33,22 @@ seeds = [S0] + [json.loads((results / f'cem_prior_seed{k}_summary.json').read_te
 rng = lambda y: [round(min(s['mean_seismic'][years.index(y)] for s in seeds), 2), round(max(s['mean_seismic'][years.index(y)] for s in seeds), 2)]
 rho = [round(s['mean_params']['rho']) for s in seeds]
 
+# the yearly simulation and the top of Layer 9, for the plates that show the computed account
+if len(sys.argv) > 3:
+    raw3 = Path(sys.argv[3]).read_bytes(); G = json.loads(raw3)
+    assert G['grid']['nx'] == g['nx'] and G['grid']['ny'] == g['ny'] and abs(G['grid']['x0'] - g['x0']) < 1e-6 and abs(G['grid']['y0'] - g['y0']) < 1e-6
+    hj = [dec(s) for s in G['calibrated_h']]
+    for y in years:  # the yearly fields reproduce the scored footprints to within the 0.1 m rounding
+        a = hj[G['years'].index(y)]; m = masks['calibrated_mask'][years.index(y)]
+        assert sum(1 for v, w in zip(a, m) if (v > 5) != bool(w)) <= 8, y
+    yearly = {'source_file_sha256': hashlib.sha256(raw3).hexdigest(), 'years': G['years'], 'h': G['calibrated_h'], 'h_scale': 0.1,
+              'area_km2': [round(v, 3) for v in G['calibrated_km2']], 'inflow_Mt': [round(v, 4) for v in G['inflow_Mt']],
+              'top_benchmark': G['top_benchmark'], 'top_calibrated': G['top_calibrated'], 'top_scale': 0.1, 'z_ref_m': round(G['z_ref'], 2),
+              'top_rule': 'Depth of the top of Layer 9 below sea level: z_ref_m + value x top_scale (uint16, little-endian)',
+              'uplift_range_m': [round(-G['dz_range'][1], 1), round(-G['dz_range'][0], 1)]}
+else:
+    yearly = None
+
 field = {
     'schema': 'gg.layer9-field-test.v1',
     'source_file_sha256': hashlib.sha256(raw).hexdigest(),
@@ -58,6 +74,7 @@ field = {
         'simulator': 'MATLAB Reservoir Simulation Toolbox (MRST) co2lab, SINTEF',
         'study': 'research/LAYER9_STUDY.md, sections 4.10 and 4.14',
     },
+    'yearly': yearly,
     'limits': ['The 2008 and 2010 surveys were not used to calibrate the simulation.',
                'Part of the south-western footprint is probably signal from Layer 8 below.',
                'A footprint is an area, not an amount of CO2.'],

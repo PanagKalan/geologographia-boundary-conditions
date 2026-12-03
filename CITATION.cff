@@ -6,7 +6,8 @@ abstract: >-
   An interactive web artwork and practice-based research work about CO2 stored
   beneath the North Sea at Sleipner, Norway: a performed negative atlas combining
   archival records, interpreted plume outlines from the Sleipner 2019 Benchmark Model,
-  a conditional MRST model compared with machine learning and a simpler estimate,
+  the public 4D seismic surveys of its uppermost CO2 layer (1994-2010), a simulation
+  calibrated on them and tested on 2008 and 2010,
   and a visitor-composed map.
 authors:
   - family-names: Kalantzis

@@ -1,3 +1,4 @@
+import {paintLayer9Plan,layer9Data,layer9Facts,sheetYear,LAYER9_NOTES} from './layer9-sheet.mjs';
 import {visitComposition} from './visitor-tools.mjs';
 import {cartographicPoint} from './cartographic-point.mjs';
 import {artworkAccounts} from './artwork-accounts.mjs';
@@ -45,10 +46,11 @@ export function paintCartographicMontage(c,o,data,{width:w,height:h,print=false}
  const a=l.atlas;const geography=paintFieldGeography(c,{A,W,composition,o,box:a,fs,draw:d,theme:{...t,coast:o.paperTone==='night'?'#a5c9bdb0':'#355c49b0',land:o.paperTone==='night'?'#7da5a023':'#788c732a'}});
  const ground=paintFieldGround(c,R,o,l.layers,{...t,coast:o.paperTone==='night'?'#a5c9bdb0':'#466f58bb'},composition.reference_layer_read);
  const ink=(o.inkSeparation??.4)*Math.min(28,l.model.w*.05),pose={yaw:o.fieldYaw??-.55,pitch:o.fieldPitch??.76,zoom:1,whole:false};
- for(const [i,[kind]]of accounts.entries()){
-  const shift=accounts.length>1?(i-(accounts.length-1)/2)*ink:0,box={...l.model,x:l.model.x+shift,y:l.model.y-shift*.25};
-  const r=carbonMarks(c,{D,S,sample,kind,box,kept,palette:{...t,computed:o.paperTone==='night'?'#eeeadd':'#853d2b',learned:o.paperTone==='night'?'#6bd5cf':'#126e68',reference:o.paperTone==='night'?'#dfba6d':'#8a7020'},pose},d);r.print_registration_offset_pixels=[shift,-shift*.25];markReports.push(r);targetPoints.push(...r.targets);modelBoxes.push({...box,kind});
- }
+ // LOGOS / Layer 9: three inks of one survey year, drawn slightly apart.
+ {const year=sheetYear(o),night=o.paperTone==='night',pal={ink:t.ink,muted:t.muted,interpreted:night?'#8fd0c4':'#1f6f67',computed:night?'#eeeadd':'#853d2b',authored:night?'#dfba6d':'#8a7020',paper:t.paper};
+  const inks=[['footprint',{footprint:true,simulation:false,persistence:false}],['simulation',{footprint:false,simulation:true,persistence:false}],['persistence',{footprint:false,simulation:false,persistence:true}]].filter(([k])=>k!=='persistence'||year>2006);
+  for(const [i,[kind,show]]of inks.entries()){const shift=inks.length>1?(i-(inks.length-1)/2)*ink:0,box={...l.model,x:l.model.x+shift,y:l.model.y-shift*.25};
+   const r=paintLayer9Plan(c,box,{year,palette:pal,show,pad:8,scale:i===0,label:i===0});r.print_registration_offset_pixels=[shift,-shift*.25];markReports.push(r);modelBoxes.push({...box,kind});}}
  // A visitor-authored bridge joins drawings on paper, never sites or carbon flows.
  const bridges=[];if(geography.points.length>1){
   const start=geography.points.at(-1),g={x:l.layers.x+l.layers.w*.42,y:l.layers.y+l.layers.h*.55},end={x:l.model.x+l.model.w*.62,y:l.model.y+l.model.h*.76},colour=start.colour;
@@ -59,7 +61,7 @@ export function paintCartographicMontage(c,o,data,{width:w,height:h,print=false}
  const selected=ground.depths.find(v=>v.id===composition.reference_layer_read),sourceCaptions=[
   {title:'01 / GEO',text:composition.places.length+' archival '+(composition.places.length===1?'place':'places')+' / authored relations'},
   {title:'02 / INTERPRETED',text:(selected?selected.id+' · '+selected.mean_depth_m_bsl.toFixed(1)+' m bsl / ':o.referenceCount+' outlines / ')+'representative depths'},
-  {title:'03 / LOGOS',text:o.family+' / '+o.time/3600+' model h / '+(sample.family?.role||'UNEXPORTED')+(o.example?' / supplied example':'')}
+  {title:'03 / LOGOS',text:'Layer 9 / '+sheetYear(o)+' / '+(layer9Data()?layer9Facts(layer9Data(),sheetYear(o)).role:'')}
  ];
  const legend=l.legend,cw=p?legend.w:legend.w/3;
  for(const [i,v]of sourceCaptions.entries()){
@@ -67,9 +69,9 @@ export function paintCartographicMontage(c,o,data,{width:w,height:h,print=false}
   reports.push({kind:'account-caption',...fitPaperText(c,d,v.text,{x,y:y+fs+5,w:cw-(p?0:22),h:p?28:30},{size:fs-2,min:11,leading:1.2,colour:t.muted})});
  }
  const ky=legend.y+(p?Math.max(142,fs*10.8+8):l.short?48:59),font=small?12:fs-2;
- label(c,d,o.modelAccount==='error'?'Hollow blue: ML lower. Filled warm: ML higher.':l.short?'Fixed log radius & opacity / grey: zero':'Radius & opacity: fixed log value. Grey: present zero.',legend.x,ky,font,t);
- const scale=(o.modelAccount==='error'?D.scales.error_absolute_maximum:D.scales.value_maximum).toExponential(3);label(c,d,'0–'+scale+' / dimensionless',legend.x,ky+font*1.5,font,t);
- {let x=p?legend.x:legend.x+legend.w*.57;const yy=p?ky+font*3:ky;for(const [kind,name]of accounts){label(c,d,name,x,yy,font,t,t[kind]||t.ink);x+=p?legend.w/accounts.length:legend.w*.14;}}
+ label(c,d,l.short?'Cells: seismic footprint / line: simulation':'Filled cells: seismic footprint. Line: calibrated simulation. Dashed: the 2006 map.',legend.x,ky,font,t);
+ label(c,d,'50 m cells / benchmark grid',legend.x,ky+font*1.5,font,t);
+ 
  if(relation){label(c,d,'YOUR RELATION',l.relation.x,l.relation.y+fs,fs-2,t);reports.push({kind:'relation',...fitPaperText(c,d,relation,{x:l.relation.x,y:l.relation.y+fs+10,w:l.relation.w,h:l.relation.h-fs-10},{size:p?fs+2:fs+1,min:11,face:SERIF,leading:1.22,colour:t.ink})});}
  if(l.reflection){const b=l.reflection,text=response||careReading(o.care).outside;label(c,d,response?'AFTER LOOKING':'WHAT THE IMAGE LEAVES OPEN',b.x,b.y+fs,fs-2,t);reports.push({kind:response?'response':'care-limit',...fitPaperText(c,d,text,{x:b.x,y:b.y+fs+9,w:b.w,h:b.h-fs-9},{size:p?fs:fs-2,min:11,leading:1.32,colour:t.muted})});}
  for(const [i,place]of composition.places.entries()){
@@ -79,9 +81,9 @@ export function paintCartographicMontage(c,o,data,{width:w,height:h,print=false}
  const f=l.footer;c.strokeStyle=t.line;c.lineWidth=.8;c.beginPath();c.moveTo(m,f.y);c.lineTo(w-m,f.y);c.stroke();
  reports.push({kind:'closing-line',...fitPaperText(c,d,'What leaves our sight still occupies a place.',{x:m,y:f.y+10,w:p?f.w:f.w*.60,h:p?50:42},{size:small?22:p?30:29,min:small?18:22,face:SERIF,leading:1.1,colour:t.ink})});
  if(print||p){
-  const notes=[composition.has_future_request?'VOID / 48 h requested. No exported image.':'VOID / Five exported frames end at 24 h. The later life of storage remains open.','Graphic montage / separate geographic, interpreted and numerical coordinates.','Mesh: drawing pattern. Lines: authored relations, not transport links.','TEST relative L1: simpler '+(E.metrics.test_L1_baseline*100).toFixed(2)+'% / ML '+(E.metrics.test_L1_ML*100).toFixed(2)+'% / agreement with a calculation.','Panagiotis Kalantzis / 2026 · The Sleipner Group, Reference Dataset 2019 · Adapted material.'];
+  const notes=[LAYER9_NOTES.void,'Graphic montage / separate geographic, interpreted and benchmark-grid coordinates.','Mesh: drawing pattern. Lines: authored relations, not transport links.',LAYER9_NOTES.test,'Panagiotis Kalantzis / 2026 · '+LAYER9_NOTES.data];
   if(print)notes.push('Terms: co2datashare.org/sleipner-2019-benchmark-model/static/license.pdf · Complete values: evidence JSON');let y=f.y+(small?68:66);
   for(const s of notes){const rr=fitPaperText(c,d,s,{x:m,y,w:f.w,h:h-y-5},{size:small?12:p?fs-2:fs-3,min:10,leading:1.25,colour:t.muted});reports.push({kind:'source',...rr});y+=rr.height+6;}
  }else{if(l.short)label(c,d,'PANAGIOTIS KALANTZIS / 2026',w*.65,f.y+14,fs-3,t);label(c,d,'Graphic montage / separate coordinates',w*.65,f.y+32,fs-2,t);}
- c.restore();return{layout:l,drawing:geography,groundPolygons:ground.polygons,reference_depths:ground.depths,modelBoxes,targetPoints,markReports,distributionReports:accounts.map(([kind])=>({kind,...targetDistribution(D,S,sample,kind)})),textReports:reports,bridges,bridge_scope:'VISITOR_AUTHORED_CONNECTION_BETWEEN_DRAWINGS_NOT_GEOLOGICAL_REGISTRATION_OR_TRANSPORT',scope:MONTAGE_SCOPE,revision:62,paper_tone:o.paperTone||'paper',print_index:composition.places.map(v=>({ordinal:v.ordinal,name:v.name,country:v.country,source_label:v.source_label})),source_values_changed:false};
+ c.restore();return{layout:l,drawing:geography,groundPolygons:ground.polygons,reference_depths:ground.depths,modelBoxes,targetPoints,markReports,distributionReports:[],textReports:reports,bridges,bridge_scope:'VISITOR_AUTHORED_CONNECTION_BETWEEN_DRAWINGS_NOT_GEOLOGICAL_REGISTRATION_OR_TRANSPORT',scope:MONTAGE_SCOPE,revision:62,paper_tone:o.paperTone||'paper',print_index:composition.places.map(v=>({ordinal:v.ordinal,name:v.name,country:v.country,source_label:v.source_label})),source_values_changed:false};
 }

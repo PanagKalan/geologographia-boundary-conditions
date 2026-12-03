@@ -10,6 +10,14 @@ export const RELATION_STARTS=Object.freeze({
  labour:'I connect these places through the work of building, maintaining and keeping watch.',
  residue:'I connect these places through materials and obligations that outlast their first use.'
 });
+// sentence beginnings from the theory the work reads with; the visitor finishes them.
+export const RELATION_LENSES=Object.freeze([
+ {key:'lefebvre',who:'Lefebvre',idea:'produced space',gloss:'Space is made by practices, plans and lived meanings, not simply found.',start:'These places produce a space where ',cite:'Lefebvre, Henri. The Production of Space. Translated by Donald Nicholson-Smith. Oxford: Blackwell, 1991.'},
+ {key:'parikka',who:'Parikka',idea:'the geology of media',gloss:'Every screen and network rests on minerals, energy and labour.',start:'Behind these places are the minerals, energy and work of ',cite:'Parikka, Jussi. A Geology of Media. Minneapolis: University of Minnesota Press, 2015.'},
+ {key:'barad',who:'Barad',idea:'the apparatus',gloss:'How we observe helps decide what becomes visible.',start:'What I can know of these places depends on ',cite:'Barad, Karen. Meeting the Universe Halfway. Durham: Duke University Press, 2007.'},
+ {key:'nixon',who:'Nixon',idea:'slow violence',gloss:'Harm that is gradual and out of sight is easily left out of the account.',start:'The harm here is slow and out of sight: ',cite:'Nixon, Rob. Slow Violence and the Environmentalism of the Poor. Cambridge, MA: Harvard University Press, 2011.'},
+ {key:'haraway',who:'Haraway',idea:'staying with the trouble',gloss:'Living well means staying with damaged places, not escaping them.',start:'Someone will have to stay with ',cite:'Haraway, Donna J. Staying with the Trouble: Making Kin in the Chthulucene. Durham: Duke University Press, 2016.'}
+]);
 // the closure readings, literal and sourced.
 export const CLOSURE_READINGS=Object.freeze([
  {title:'Injecting: the installation works.',body:'CO₂ separated from the gas goes down the well into the porous rock. Platform, well and rock form one installation.',scope:'An imagined scene, with no closure date or forecast.'},
@@ -41,6 +49,9 @@ export class SpatialEssay{
   this.$=id=>document.getElementById(id);this.relation=relation;
   this.$('visitor-relation').addEventListener('input',()=>relation(this.$('visitor-relation').value,'VISITOR_AUTHORED_TEXT'));
   for(const key of Object.keys(RELATION_STARTS)){this.$('relation-'+key).setAttribute('aria-label','Use a starting point about '+key);this.$('relation-'+key).addEventListener('click',()=>relation(RELATION_STARTS[key],'VISITOR_KEPT_CURATORIAL_RELATION',key));}
+  const box=this.$('relation-lenses');if(box){box.innerHTML=RELATION_LENSES.map(l=>'<button type="button" data-lens="'+l.key+'"><strong>'+l.who+'</strong> · '+l.idea+'<small>'+l.gloss+'</small></button>').join('');
+   this.$('relation-lens-refs').innerHTML=RELATION_LENSES.map(l=>'<li>'+l.cite+'</li>').join('');
+   for(const b of box.querySelectorAll('button[data-lens]'))b.addEventListener('click',()=>{const l=RELATION_LENSES.find(x=>x.key===b.dataset.lens),t=this.$('visitor-relation'),now=t.value.trim(),text=(now?now+' ':'')+l.start;if([...text].length>180)return;t.value=text;relation(text,'VISITOR_KEPT_CURATORIAL_RELATION');t.focus();t.setSelectionRange(text.length,text.length);});}
   this.$('spatial-memory-return').addEventListener('click',returnToAtlas);
  }
  render(s,display,A){

@@ -17,13 +17,13 @@ export function validateField(F){
  return true;
 }
 export class FieldTest{
- constructor(F,{canvas,years,layers,readout,figure}){
-  validateField(F);this.F=F;this.canvas=canvas;this.readout=readout;this.figure=figure;this.year=2008;this.show={model:true,first:false,persist:true};this.hover=null;
+ constructor(F,{canvas,years,layers=null,readout,figure,surveysOnly=false,year=2008}){
+  validateField(F);this.F=F;this.canvas=canvas;this.readout=readout;this.figure=figure;this.year=year;this.surveysOnly=surveysOnly;this.show=surveysOnly?{model:false,first:false,persist:false}:{model:true,first:false,persist:true};this.hover=null;
   const d=k=>F[k].map(decode);this.seis=d('footprint');this.amp=d('amplitude');this.cal=d('calibrated_mask');this.ref=d('reference_mask');this.calH=d('calibrated_h');
   this.j06=F.years.indexOf(2006);
   // the overlaps shown are recomputed from the masks and must equal the export.
   F.years.forEach((y,j)=>{if(Math.abs(fieldOverlap(this.cal[j],this.seis[j])-F.overlap.calibrated[j])>.0015)throw Error('FIELD_TEST_OVERLAP_MISMATCH');});
-  this.yearButtons=[...years.querySelectorAll('button[data-year]')];this.layerButtons=[...layers.querySelectorAll('button[data-layer]')];
+  this.yearButtons=[...years.querySelectorAll('button[data-year]')];this.layerButtons=layers?[...layers.querySelectorAll('button[data-layer]')]:[];
   for(const b of this.yearButtons)b.addEventListener('click',()=>{this.year=Number(b.dataset.year);this.render();});
   for(const b of this.layerButtons)b.addEventListener('click',()=>{const k=b.dataset.layer;if(b.disabled)return;this.show[k]=!this.show[k];this.render();});
   canvas.addEventListener('pointermove',e=>{this.hover=this.cellAt(e);this.render(false);});
@@ -79,7 +79,7 @@ export class FieldTest{
   c.fillStyle=COLOURS.ink;c.font='11px Manrope, Arial, sans-serif';c.textAlign='left';
   const bx=G.X(VIEW.x0)+8,by=G.Y(VIEW.y0)-10;c.fillRect(bx,by,500*G.k,1.5);c.fillText('500 m',bx,by-5);
   c.textAlign='center';c.fillText('N',G.X(VIEW.x1)-12,G.Y(VIEW.y1)+16);c.beginPath();c.moveTo(G.X(VIEW.x1)-12,G.Y(VIEW.y1)+20);c.lineTo(G.X(VIEW.x1)-12,G.Y(VIEW.y1)+34);c.stroke();
-  c.textAlign='left';c.fillStyle=COLOURS.quiet;c.font='10px Manrope, Arial, sans-serif';c.fillText(String(this.year)+(forecast?' · forecast year':this.year>=2001&&this.year<=2006?' · calibration year':' · first survey'),G.X(VIEW.x0)+8,G.Y(VIEW.y1)+16);
+  c.textAlign='left';c.fillStyle=COLOURS.quiet;c.font='10px Manrope, Arial, sans-serif';c.fillText(String(this.year)+(this.surveysOnly?' · change since 1994':forecast?' · forecast year':this.year>=2001&&this.year<=2006?' · calibration year':' · first survey'),G.X(VIEW.x0)+8,G.Y(VIEW.y1)+16);
   // hover readout
   if(this.hover!==null){const i=this.hover,ix=i%g.nx,iy=Math.floor(i/g.nx),x=g.x0+ix*g.dx,y=g.y0+iy*g.dx;c.strokeStyle='#fff';c.lineWidth=1;c.strokeRect(G.X(x-g.dx/2),G.Y(y+g.dx/2),s,s);}
   // controls and words
@@ -87,8 +87,11 @@ export class FieldTest{
   for(const b of this.layerButtons){const k=b.dataset.layer;b.disabled=k==='persist'&&!canPersist;b.setAttribute('aria-pressed',String(!!this.show[k]&&!b.disabled));}
   const A=F.area_km2,o=F.overlap.calibrated[j];
   let text=this.year+': seismic footprint '+fmt(A.seismic[j])+' km², calibrated simulation '+fmt(A.calibrated[j])+' km². Overlap '+fmt(o)+(forecast?' (not used in calibration; the 2006 map, unchanged: '+fmt(F.overlap.persistence[String(this.year)])+').':this.year===1999?'.':' (used in calibration).');
-  if(this.hover!==null){const i=this.hover,h=this.calH[j][i]*F.h_scale;text='Cell at '+((g.x0+(i%g.nx)*g.dx)/1000).toFixed(2)+' km E, '+((g.y0+Math.floor(i/g.nx)*g.dx)/1000).toFixed(2)+' km N · seismic change '+(this.seis[j][i]?'×'+(this.amp[j][i]*F.amplitude_scale).toFixed(1)+' its typical level':'below the footprint threshold')+' · simulated CO₂ column '+(h>0?h.toFixed(1)+' m':'none');}
+  if(this.surveysOnly)text=this.year+': the seismic footprint of Layer 9 covers '+fmt(A.seismic[j])+' km². Brighter cells: a stronger change in the echoes since 1994.';
+  if(this.hover!==null&&this.surveysOnly){const i=this.hover;text='Cell at '+((g.x0+(i%g.nx)*g.dx)/1000).toFixed(2)+' km E, '+((g.y0+Math.floor(i/g.nx)*g.dx)/1000).toFixed(2)+' km N · change in the echoes since 1994: '+(this.seis[j][i]?'×'+(this.amp[j][i]*F.amplitude_scale).toFixed(1)+' its typical level':'below the threshold');}
+  else if(this.hover!==null){const i=this.hover,h=this.calH[j][i]*F.h_scale;text='Cell at '+((g.x0+(i%g.nx)*g.dx)/1000).toFixed(2)+' km E, '+((g.y0+Math.floor(i/g.nx)*g.dx)/1000).toFixed(2)+' km N · seismic change '+(this.seis[j][i]?'×'+(this.amp[j][i]*F.amplitude_scale).toFixed(1)+' its typical level':'below the footprint threshold')+' · simulated CO₂ column '+(h>0?h.toFixed(1)+' m':'none');}
   if(this.readout.textContent!==text)this.readout.textContent=text;
-  if(announce)this.canvas.setAttribute('aria-label','Layer 9, '+this.year+'. Filled: the seismic footprint. Solid line: the calibrated simulation. '+(canPersist&&this.show.persist?'Dashed amber: the 2006 footprint carried forward. ':'')+'Overlap of the simulation with the seismic footprint: '+fmt(o)+'. Arrow keys change the year.');
+  if(announce&&this.surveysOnly)this.canvas.setAttribute('aria-label','Layer 9, '+this.year+'. Filled: the seismic footprint, '+fmt(A.seismic[j])+' km². Arrow keys change the year.');
+  else if(announce)this.canvas.setAttribute('aria-label','Layer 9, '+this.year+'. Filled: the seismic footprint. Solid line: the calibrated simulation. '+(canPersist&&this.show.persist?'Dashed amber: the 2006 footprint carried forward. ':'')+'Overlap of the simulation with the seismic footprint: '+fmt(o)+'. Arrow keys change the year.');
  }
 }

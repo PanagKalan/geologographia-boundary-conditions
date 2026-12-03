@@ -1,6 +1,6 @@
 # Fact-check ledger
 
-Every factual claim shown to visitors, its source and its status. Last full pass: 2 December 2026.
+Every factual claim shown to visitors, its source and its status. Last full pass: 2 December 2026; LOGOS rework checked 3 December 2026.
 
 Status:
 - **✓ checked** means the claim was compared with the named source on 2 Dec 2026.
@@ -32,17 +32,18 @@ Status:
 | A 2013 review found no systematic leakage monitoring beyond repeated seismic surveys | Chadwick & Eiken 2013, §10.5.1 | ✓ checked |
 | Seismic mass bounds consistent with the injected CO₂ | Bergmann & Chadwick 2015 | source record |
 
-## B. Exhibition: the computed model
+## B. Earlier edition: the one-day model (no longer shown)
+
+The one-day model and its machine-learning comparison were removed from the exhibition on 3 Dec 2026. Only the summary in *Read & sources → Why there is no machine learning here* and in the README remains.
 
 | Claim | Source | Status |
 |---|---|---|
-| Model rates about 3.3, 6.6 and 13.1 t CO₂ per day; the longest model day ends with 13 t | `docs/evidence.js` (gas mass at 86,400 s) | ✓ checked |
-| ML 4.01%, rate-scaled reference 1.88% on the two test cases; P2_R1 3.13%, P3_R3 4.24% | `research/ml_model_card.json` | ✓ checked |
-| Withheld interior-time block: 12.39% vs 1.17% | `research/ml_model_card.json` | ✓ checked |
+| ML 4.01%, rate-scaled reference 1.88% on the two test cases | `research/ml_model_card.json` | ✓ checked |
+| Layer 9 surrogate (GP) trained to 2006 forecasts the simulator's own 2010 map at overlap 0.30; the 2006 map scaled by mass 0.39, unchanged 0.36 (median over held-out runs) | `research/LAYER9_STUDY.md` §4.3 | ✓ corrected (first drafted as if against the observed map) |
 
-## B2. Exhibition: the field test (plate 10)
+## B2. Exhibition: the surveys, the computed account and the field test (plates 8–10)
 
-Every number on plate 10 is read from `docs/field-data.js`, written by `source/scripts/prepare-field.py`, which recomputes the overlaps from the exported masks and stops if they differ from the study's summaries. The artwork recomputes the shown overlaps again at load time.
+Every number on plates 8–10 is read from `docs/field-data.js`, written by `source/scripts/prepare-field.py`, which recomputes the overlaps from the exported masks and stops if they differ from the study's summaries. The artwork recomputes the shown overlaps again at load time.
 
 | Claim | Source | Status |
 |---|---|---|
@@ -55,7 +56,22 @@ Every number on plate 10 is read from `docs/field-data.js`, written by `source/s
 | CO₂ density 450–497 kg/m³ across the four calibrations | `cem_prior*_summary.json` (`mean_params.rho`) | ✓ checked |
 | Seafloor gravity: 530 ± 65 kg/m³ | Nooner et al. 2007, *Int. J. Greenhouse Gas Control* 1, 198–214 | ✓ checked |
 | Top surface raised by about 26 m along a strip roughly 200 m across, where the 2019 depth map has a saddle | `chan_summary.json` posterior median `chanA` 25.9 m, `chanW` 81 m (Gaussian σ; full width at half height ≈ 190 m); §4.1, §4.7 | ✓ checked |
+| Seven public surveys: 1994 baseline and 1999, 2001, 2004, 2006, 2008, 2010; a 2002 survey also exists | CO2DataShare 4D dataset; Kennett & Eiken (2015) | ✓ checked |
+| Monitoring continued: ten monitor surveys to 2020 (2013, 2016, 2020 after 2010); only 1999–2010 openly released | Viridien, EAGE special-topic article (June 2025); arXiv:2105.11622, “Connect the Dots: In Situ 4D Seismic Monitoring of CO₂ Storage with Spatio-temporal CNNs” (2021) | ✓ checked |
+| The calibration tilted the top surface up to the north by about 10 m per km | `cem_setup.m` `C.fixed.tiltN` = 10.54 m/km (posterior median of the ridge ensemble); §4.7 | ✓ checked |
+| In the 3D view, the calibration raises or lowers the surface by up to about 30 m within the shown area | `field3d_export.json` (top_benchmark − top_calibrated: +28.0 / −27.0 m in the shown crop) | ✓ checked |
+| Yearly inflow into Layer 9 in the model, e.g. 0.27 Mt in 2008 | `field3d_export.json` (`inflow_Mt`, from MRST co2lab Sleipner data) | ✓ checked |
 | South-western footprint probably Layer 8; leaving it out does not change the ranking | `window_test.json`, `window_scores.json`, `layer8_test.json`; §4.11–4.12 | ✓ checked |
+
+
+## B3. Exhibition: the climate account (plate 11)
+
+| Claim | Source | Status |
+|---|---|---|
+| Jan 2017–Mar 2021 figure revised from 2.70 to 2.12 Mt (22% lower) | DeSmog, 28 Oct 2024 | ✓ checked (2.115/2.700 = 0.783) |
+| About 50 Mt a year of capture in operation in early 2025 ≈ 0.13% of 38.1 Gt | IEA 2025 (F14); Global Carbon Budget 2025 (F21) | ✓ checked (50/38,100) |
+| Jevons quotation, *The Coal Question* (1865), ch. 7 | Library of Economics and Liberty text of the 2nd edition (1866), public domain | ✓ checked |
+| Theory notes: Barad 2007, Lefebvre 1991 (1974), Haraway 1988, Haraway 2016, Parikka 2015, Nixon 2011 | publisher records; `source/prologue/src/data/sources.json` | ✓ bibliographic record checked |
 
 ## C. Exhibition: archive (status checks)
 

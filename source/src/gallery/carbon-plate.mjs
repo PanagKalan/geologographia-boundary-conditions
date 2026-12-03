@@ -1,3 +1,4 @@
+import {paintLayer9Plan,currentSheetYear} from './layer9-sheet.mjs';
 import {paintAtlasReading} from './composition-reading.mjs';
 import {visitComposition} from './visitor-tools.mjs';
 import {cartographicPoint} from './cartographic-point.mjs';
@@ -13,7 +14,16 @@ export function carbonLayout(w,h,emphasis='model'){
  return{width:w,height:h,margin:m,portrait,...regions,inscription:{x:m,y:h-foot+8,w:w-2*m,h:foot-65}};
 }
 const accounts=kind=>kind==='comparison'?[['computed','COMPUTED'],['learned','ML'],['reference','SIMPLER']]:[[kind==='learned'?'learned':kind==='reference'?'reference':kind==='error'?'error':'computed',({computed:'COMPUTED',learned:'ML',reference:'SIMPLER ESTIMATE',error:'ML − COMPUTED'})[kind]||'COMPUTED']];
-export function carbonMarks(c,{D,S,sample,kind,box,kept=null,palette=null,pose={yaw:-.55,pitch:.42,zoom:1,whole:false}},draw){
+// Layer 9 replaces the numerical model day on every sheet: one account per ink.
+// computed → the seismic footprint, learned → the calibrated simulation, reference → the 2006 map.
+const LAYER9_INK={computed:'#2f8f82',learned:'#c45a3c',reference:'#c9a23a',error:'#c45a3c'};
+export function carbonMarks(c,{kind,box,palette=null},draw){
+ const show=kind==='computed'?{footprint:true,simulation:false,persistence:false}:kind==='reference'?{footprint:false,simulation:false,persistence:true}:{footprint:false,simulation:true,persistence:false};
+ const ink=palette?.[kind]||LAYER9_INK[kind]||LAYER9_INK.computed,pal={ink:palette?.ink||ink,muted:palette?.muted||'#7d8287',interpreted:ink,computed:ink,authored:ink,paper:palette?.paper||'#ece9e1'};
+ const year=currentSheetYear(),r=paintLayer9Plan(c,box,{year:kind==='reference'?Math.max(2008,year):year,palette:pal,show,pad:6,scale:kind==='computed',label:false});
+ return{...r,kind,marks:[],targets:[]};
+}
+export function carbonMarksModelDay(c,{D,S,sample,kind,box,kept=null,palette=null,pose={yaw:-.55,pitch:.42,zoom:1,whole:false}},draw){
  const fieldAvailable=sample.available&&(kind==='error'?sample.frame.computed.available&&sample.frame.learned.available:sample.frame[kind]?.available);if(!fieldAvailable){draw.text(c,'No spatial field supplied',box.x+12,box.y+box.h/2,16);return{marks:[],targets:[],available:false,missing_reason:sample.missing_reason||'ACCOUNT_NOT_EXPORTED'};}
  const positions=S.positionMap(D),projection=S.frameProjection(D,box.w,box.h,pose),points=S.pointsFor(D,sample.frame,kind),nonzero=new Set(points.map(p=>p.id)),maximum=kind==='error'?D.scales.error_absolute_maximum:D.scales.value_maximum;
  const targets=[],marks=[],radius=Math.max(1.15,Math.min(1.8,Math.min(box.w,box.h)/200));
@@ -40,7 +50,7 @@ export function paintCarbonPlate(c,o,data,{width:w,height:fullHeight,print=false
  boundedLines(c,composition.places.map(p=>p.ordinal+' '+p.name+' / '+p.country).join(' · ')||'No places selected. A relation is still open.',a.x,a.y+a.h-11,a.w,small?2:compact?1:2,fs,fs+5);
  const g=l.layers;line(c,g.x,g.y,g.x+g.w,g.y,'#60746655',.7);text(c,'GEO / INTERPRETED GROUND',g.x,g.y+20,fs,undefined,muted);referenceSheets(c,R,o,{x:g.x,y:g.y+30,w:g.w,h:Math.max(35,g.h-57)},true,'artwork');text(c,o.referenceCount+' outlines · '+Math.min(...R.layers.map(p=>p.mean_depth_m_bsl)).toFixed(1)+'–'+Math.max(...R.layers.map(p=>p.mean_depth_m_bsl)).toFixed(1)+' m bsl',g.x,g.y+g.h-6,small?12:fs,undefined,muted);
  const b=l.model;line(c,b.x,b.y,b.x+b.w,b.y,'#60746655',.7);text(c,'GRAPHIA / A PRINT OF MODEL TARGETS',b.x,b.y+20,fs,undefined,muted);
- text(c,o.family+' / '+(sample.family?.role||'UNEXPORTED')+' / '+o.time/3600+' model h'+(o.example?' / CURATED EXAMPLE':''),b.x,b.y+41,fs,undefined,muted);
+ text(c,('Layer 9 / '+sheetYear(o)+' / '+(layer9Data()?layer9Facts(layer9Data(),sheetYear(o)).role:'')),b.x,b.y+41,fs,undefined,muted);
  const list=accounts(o.modelAccount||'computed'),modelBoxes=[],targetPoints=[],markReports=[];
  const footer=small?91:compact?41:84,stack=small&&list.length>1;
  for(const [i,[kind,label]] of list.entries()){
@@ -49,14 +59,14 @@ export function paintCarbonPlate(c,o,data,{width:w,height:fullHeight,print=false
  }
  const yy=b.y+b.h-footer+15; text(c,compact&&o.modelAccount==='error'?'Hollow blue: ML lower · filled rust: ML higher':'One mark = one nonzero PV-weighted target.',b.x,yy,small?12:compact?12:fs,undefined,muted);
  text(c,compact?'Value / fixed log radius & opacity · '+(o.modelAccount==='error'?D.scales.error_absolute_maximum:D.scales.value_maximum).toExponential(2):'Value / radius & opacity / fixed logarithmic scale',b.x,yy+(small?18:compact?17:21),small?12:compact?11:fs,undefined,muted);
- if(!compact){text(c,(o.modelAccount==='error'?'|ML − computed|':'PV-weighted target')+': 0–'+(o.modelAccount==='error'?D.scales.error_absolute_maximum:D.scales.value_maximum).toExponential(3)+' / dimensionless',b.x,yy+(small?36:42),small?12:fs,undefined,muted);if(o.modelAccount==='error')text(c,'Hollow blue: ML lower · filled rust: ML higher',b.x,yy+(small?54:63),small?12:fs,undefined,muted);else text(c,'Grey flecks: present zero at an exported position.',b.x,yy+(small?54:63),small?12:fs,undefined,muted);}
+ if(!compact){text(c,'Layer 9 / 50 m cells, benchmark grid',b.x,yy+(small?36:42),small?12:fs,undefined,muted);if(o.modelAccount==='error')text(c,'Hollow blue: ML lower · filled rust: ML higher',b.x,yy+(small?54:63),small?12:fs,undefined,muted);else text(c,'Grey flecks: present zero at an exported position.',b.x,yy+(small?54:63),small?12:fs,undefined,muted);}
  const q=l.inscription;line(c,q.x,q.y-4,w-m,q.y-4,'#60746666',.7);text(c,'LOGOS / WHAT I KEEP IN VIEW',q.x,q.y+17,small?11:12,undefined,muted);
  const qw=small?q.w:q.w*.53,qs=small?25:compact?21:30;boundedLines(c,o.question||care.question,q.x,q.y+(compact?43:48),qw,compact?1:2,qs,qs+3,serif);
  const xx=small?q.x:q.x+q.w*.58,yy2=small?q.y+112:q.y+18,ww=small?q.w:q.w*.42;
  if(o.response)boundedLines(c,o.response,xx,yy2+17,ww,small?4:compact?1:4,fs,fs+5);
  else boundedLines(c,care.outside,xx,yy2+17,ww,small?3:compact?2:2,fs,fs+5);
- const end=small?q.y+q.h-12:q.y+q.h+5; text(c,'VOID / '+(composition.has_future_request?'48 h requested. No image supplied.':'The experiment ends at 24 h.'),xx,end,small?12:fs,undefined,muted);
- text(c,'TEST L1 / simpler '+(E.metrics.test_L1_baseline*100).toFixed(2)+'% · ML '+(E.metrics.test_L1_ML*100).toFixed(2)+'% / lower is better',q.x,q.y+q.h+(small?8:compact?21:23),small?10.5:12,undefined,muted);
+ const end=small?q.y+q.h-12:q.y+q.h+5; text(c,'VOID / '+(LAYER9_NOTES.void),xx,end,small?12:fs,undefined,muted);
+ text(c,LAYER9_NOTES.test,q.x,q.y+q.h+(small?8:compact?21:23),small?10.5:12,undefined,muted);
  text(c,small?'Panagiotis Kalantzis / 2026 · Visitor-authored relations.':'Panagiotis Kalantzis / 2026 · Relations are visitor-authored, not carbon routes.',m,h-(small?40:23),small?9:11,undefined,muted);
  text(c,small?'The Sleipner Group, Reference Dataset 2019 · Adapted.':'The Sleipner Group, Reference Dataset 2019 · Adapted · Ground/model alignment unverified.',m,h-(small?25:8),small?8.5:10,undefined,muted);
  text(c,(small?'':'Terms: ')+'co2datashare.org/sleipner-2019-benchmark-model/static/license.pdf',small?m:w*.58,h-(small?9:23),small?8:compact?9:10,undefined,muted);

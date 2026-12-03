@@ -28,9 +28,12 @@ export function createScore({T,C,S,E,A,R,M,D}){
   const native=a=>{s.score=T.step(s.score,a,A);};
   switch(action.type){
    case'route':{
-    if(!routes.includes(action.value))throw Error('UNKNOWN_EXHIBITION_PASSAGE');s.route=action.value;
+    if(!routes.includes(action.value))throw Error('UNKNOWN_EXHIBITION_PASSAGE');
+    // the numerical model day has left the work: the LOGOS passage now begins with the surveys.
+    if(action.value==='model')return reduce(s,{type:'route',value:'evaluation',page:'surveys'});
+    s.route=action.value;
     if(action.value==='layers')s.layerRead=true;
-    if(action.value==='evaluation'){s.evaluationSeen=true;s.evaluationPage=['field','climate'].includes(action.page)?action.page:'result';if(action.page==='field')s.fieldSeen=true;}
+    if(action.value==='evaluation'){s.evaluationPage=['surveys','field','climate'].includes(action.page)?action.page:'result';if(s.evaluationPage==='result')s.evaluationSeen=true;if(action.page==='field')s.fieldSeen=true;}
     if(action.value==='ending')s.endingPage=action.page==='epilogue'?'epilogue':'map';
     if(action.value==='opening')native({type:'chapter',value:0});
     else if(action.value==='atlas')native({type:'view',value:'atlas'});
@@ -46,14 +49,11 @@ export function createScore({T,C,S,E,A,R,M,D}){
     }else if(s.route==='atlas')s=reduce(s,{type:'route',value:'passage'});
     else if(s.route==='passage'){
      if(s.score.traceProgress<1)native({type:'trace',value:s.score.traceProgress+.25});else s=reduce(s,{type:'route',value:'layers'});
-    }else if(s.route==='layers')s=reduce(s,{type:'route',value:'model'});
-    else if(s.route==='model'){
-     if(!s.score.committed)s=reduce(s,{type:'begin'});
-     else if(s.score.t<86400)native({type:'time',value:S.nextTime(s.score.t)});
-     else s=reduce(s,{type:'route',value:'evaluation'});
-    }else if(s.route==='evaluation'){
-     // the recorded test, the field test, then its own plate for the climate account, then the coda.
-     if(s.evaluationPage==='result'){s.evaluationPage='field';s.fieldSeen=true;}
+    }else if(s.route==='layers')s=reduce(s,{type:'route',value:'evaluation',page:'surveys'});
+    else if(s.route==='evaluation'){
+     // the surveys, the computed account, the field test, the climate account, then the coda.
+     if(s.evaluationPage==='surveys'){s.evaluationPage='result';s.evaluationSeen=true;}
+     else if(s.evaluationPage==='result'){s.evaluationPage='field';s.fieldSeen=true;}
      else if(s.evaluationPage==='field')s.evaluationPage='climate';
      else{s=reduce(s,{type:'route',value:'opening'});native({type:'chapter',value:CODA_CHAPTER});}
     }
@@ -64,6 +64,8 @@ export function createScore({T,C,S,E,A,R,M,D}){
     if(s.route==='opening'&&s.score.chapter===CODA_CHAPTER)s=reduce(s,{type:'route',value:'evaluation',page:'climate'});
     else if(s.route==='evaluation'&&s.evaluationPage==='climate')s.evaluationPage='field';
     else if(s.route==='evaluation'&&s.evaluationPage==='field')s.evaluationPage='result';
+    else if(s.route==='evaluation'&&s.evaluationPage==='result')s.evaluationPage='surveys';
+    else if(s.route==='evaluation')s=reduce(s,{type:'route',value:'layers'});
     else if(s.route==='ending'&&s.endingPage==='epilogue')s.endingPage='map';
     else if(s.route==='ending'){s=reduce(s,{type:'route',value:'opening'});native({type:'chapter',value:CODA_CHAPTER});}
     else if(s.route==='opening'&&openingStep(s.score.chapter,-1)!==null)native({type:'chapter',value:openingStep(s.score.chapter,-1)});
@@ -118,7 +120,11 @@ export function createScore({T,C,S,E,A,R,M,D}){
    case'target':
     if(!Number.isInteger(action.value)||action.value<1||action.value>67968)throw Error('TARGET_OUTSIDE_GRID');s.target=action.value;s.targetSelection='VISITOR_POINT_INSPECTION';s.targetSelectionTime=s.score.committed?s.score.t:null;s.comparisonSeen=true;break;
    case'guess':
-    if(!['learned','reference'].includes(action.value))throw Error('UNKNOWN_VISITOR_EXPECTATION');s.guess=action.value;break;
+    if(!['simulation','persistence'].includes(action.value))throw Error('UNKNOWN_VISITOR_EXPECTATION');s.guess=action.value;break;
+   case'after-2010':{
+    if(![2013,2016,2020].includes(action.value))throw Error('UNKNOWN_LATER_SURVEY');
+    const event={reason:'SURVEY_NOT_PUBLIC',requested_year:action.value,last_public_survey:2010};s.limits=[...s.limits.filter(x=>x.reason!==event.reason),event];break;
+   }
    case'reveal-evaluation':s.evaluationSeen=true;break;
    case'future':case'mass':{
     const type=action.type==='mass'?'weigh':'future';native({type});
@@ -133,27 +139,16 @@ export function createScore({T,C,S,E,A,R,M,D}){
  function family(s){return C.family(E,s.score.profile,s.score.rate,trace);}
  function spatial(s){return s.score.committed?S.sample(D,family(s).id,s.score.t):{available:false,missing_reason:'MODEL_DAY_NOT_BEGUN',frame:null,family:null};}
  function record(s){
-  const f=family(s),sample=spatial(s),frame=s.score.committed?f.frames[C.frameIndex(s.score.t)]:null;
-  return{schema:'gg.exhibition-performed-trace.v3',artwork:E.artwork,artist:E.author,
+  return{schema:'gg.exhibition-performed-trace.v4',artwork:E.artwork,artist:E.author,
    visitor_question:s.question||null,question_source:s.questionSource,question_focus:s.questionFocus,visitor_response:s.response||null,visitor_response_scope:'VISITOR_AUTHORED_REFLECTION_NOT_MODEL_OUTPUT',question_scope:s.questionSource==='VISITOR_KEPT_CURATORIAL_PROMPT'?'VISITOR_KEPT_CURATORIAL_PROMPT_NOT_MODEL_INPUT':'VISITOR_AUTHORED_CURATORIAL_NOT_MODEL_INPUT',
    attention:s.attention,attention_scope:'CURATORIAL_NOT_MODEL_INPUT',care:s.care||'time',care_scope:'VISITOR_CHOSEN_ATTENTION_NOT_MODEL_INPUT',
    atlas_places:[...s.score.thread],atlas_relations:T.edges(s.score.thread),relation_scope:'VISITOR_COMPOSED_NOT_PIPELINES_OR_CARBON_FLOWS',
    visitor_relation:s.relation||null,relation_source:s.relationSource,relation_text_scope:'VISITOR_READING_NOT_VERIFIED_LINK_OR_MODEL_INPUT',
    reference_layer_id:s.layerRead?R.layers[s.score.layer].id:null,reference_layer_mean_depth_m_bsl:s.layerRead?R.layers[s.score.layer].mean_depth_m_bsl:null,
-   conditions_committed:s.score.committed,model_family:s.score.committed?f.id:null,model_role:s.score.committed?f.role:null,
-   thermal_profile:s.score.committed?s.score.profile:null,diagnostic_reference_rate_m3_s:s.score.committed?s.score.rate:null,
-   last_supported_model_seconds:s.score.committed?s.score.t:null,last_supported_spatial_seconds:sample.available?sample.frame.t:null,
-   spatial_missing_reason:sample.available?null:sample.missing_reason,reading:s.reading,model_presentation:s.modelView,scalar_trace_metric:s.score.mlLens,comparison_boundary_fraction:s.modelView==='spatial'&&s.reading==='reveal'?s.boundary:null,
-   comparison_encountered:s.comparisonSeen,target_selection_origin:s.targetSelection,target_selection_time_seconds:s.targetSelectionTime,inspected_target:s.target,inspected_target_values:sample.available&&s.target?S.targetReadout(D,sample.frame,s.target):null,
-   last_supported_learned_mean:frame?.learned_mean??null,
-   requested_time:s.score.requestedTime,requested_answer:s.score.voidReason?null:frame?.learned_mean??null,
-   request_missing_reason:s.score.voidReason||(!s.score.committed?'MODEL_DAY_NOT_BEGUN':null),encountered_limits:s.limits,
-   visitor_expectation:s.guess,expectation_scope:'ARTISTIC_REFLECTION_NOT_MODEL_ASSESSMENT_DATA',evaluation_seen:s.evaluationSeen,field_test_seen:!!s.fieldSeen,field_test_scope:'LAYER9_SEISMIC_FOOTPRINTS_1999_2010_AND_A_SIMULATION_CALIBRATED_ON_2001_2006',
-   source_report_sha256:E.report_sha256,source_spatial_payload_sha256:D.source_payload_sha256,
-   source_trace_sha256:D.source_trace_sha256,source_scalar_presentation_sha256:E.exhibition_trace_sha256,source_model_sha256:D.source_model_sha256,source_cache_sha256:D.source_cache_sha256,reference_geometry_sha256:R.source_file_sha256,
-   reference_survey_date:R.survey_date,reference_registration_verified:false,spatial_world_crs:null,spatial_vertical_datum:null,
-   between_spatial_frames_interpolated:false,field_validation:false,external_review_completed:false,
-   held_out_relative_L1:{learned:E.metrics.test_L1_ML,reference:E.metrics.test_L1_baseline},source_terms:D.source_terms};
+   encountered_limits:s.limits,
+   visitor_expectation:s.guess,expectation_scope:'ARTISTIC_REFLECTION_NOT_MODEL_ASSESSMENT_DATA',computed_account_seen:s.evaluationSeen,field_test_seen:!!s.fieldSeen,field_test_scope:'LAYER9_SEISMIC_FOOTPRINTS_1999_2010_AND_A_SIMULATION_CALIBRATED_ON_2001_2006',
+   reference_geometry_sha256:R.source_file_sha256,reference_survey_date:R.survey_date,reference_registration_verified:false,
+   field_validation:'LAYER9_HINDCAST_2008_2010_AGAINST_PUBLIC_SEISMIC_FOOTPRINTS',external_review_completed:false};
  }
  return{initial,reduce,family,spatial,record};
 }
