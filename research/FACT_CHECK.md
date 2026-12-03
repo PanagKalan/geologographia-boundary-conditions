@@ -78,6 +78,11 @@ Every number on plates 8–10 is read from `docs/field-data.js`, written by `sou
 | Theory notes: Barad 2007, Lefebvre 1991 (1974), Haraway 1988, Haraway 2016, Parikka 2015, Nixon 2011 | publisher records; `source/prologue/src/data/sources.json` | ✓ bibliographic record checked |
 | Plate 11 notes: Equinor withdrew the ~1 Mt/yr storage claim in late 2024 | DeSmog, 14 Jan 2025 | ✓ checked |
 | Plate 11: "no evidence of CO₂ leaving the storage reservoir in the years it examines" | Chadwick & Eiken 2013 | ✓ checked (paraphrase) |
+| Plates 6–7 layer cards: thin mudstone layers inside the Utsira Sand stop the rising CO₂, which spreads beneath them; L9 lies under the caprock | Chadwick & Eiken 2013, §10.3–10.4 | ✓ checked |
+| Plates 6–7: height above the injection point = 1,012 m − mean depth | Section A (injection point 1,012 m) and the benchmark mean depths | ✓ arithmetic |
+| Plate 11: one day of world fossil CO₂ ≈ 104 Mt (38.1 Gt ÷ 365); 13 Mt ≈ 3 hours; 106,000 t ≈ 1.5 minutes | Global Carbon Budget 2025 | ✓ arithmetic |
+| Plate 11: turbines emitted 6.2 × what was stored in 2023 (658,000 ÷ 106,000) | Section A rows | ✓ arithmetic |
+| Plate 14: Heidegger, "Building Dwelling Thinking" (lecture 1951): dwelling as sparing and preserving | Heidegger 1971, *Poetry, Language, Thought*, trans. Hofstadter | ✓ bibliographic record checked |
 | Slide 15: "the geological agency that human beings were acquiring" | Chakrabarty, *Critical Inquiry* 35 (2), 2009, p. 208 | ✓ wording corrected 3 Dec 2026 |
 
 ## C. Exhibition: archive (status checks)
