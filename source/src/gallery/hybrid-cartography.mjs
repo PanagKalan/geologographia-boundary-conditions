@@ -17,7 +17,7 @@ export function paintHybrid(c,o,data,{line,text,lines,boundedLines,referenceShee
  // Sparse construction lines are part of the print, not a simulation or data texture.
  for(let x=95;x<=2305;x+=110.5)line(c,x,270,x,785,'#7d87731a',.7);
  for(const [x,y]of [[49,49],[2351,49],[49,1651],[2351,1651]]){line(c,x-10,y,x+10,y,muted,.7);line(c,x,y-10,x,y+10,muted,.7);}
- text(c,'GEOLOGO-GRAPHIA / BOUNDARY CONDITIONS',95,85,16,undefined,ink);
+ text(c,'GEOLOGOGRAPHIA / BOUNDARY CONDITIONS',95,85,16,undefined,ink);
  text(c,'A VISITOR-COMPOSED SPECULATIVE CARTOGRAPHY',1510,85,16,undefined,ink);
  text(c,'Elsewhere is part of here.',90,195,103,serif,ink);
  text(c,lens==='open'?'An open reading.':({energy:'Energy / its material trace.',labour:'Labour / those who keep looking.',residue:'Residue / a later life.'})[lens],1570,165,35,serif,muted);
@@ -85,7 +85,7 @@ export function paintHybrid(c,o,data,{line,text,lines,boundedLines,referenceShee
  text(c,process?'A reading focus, not a model parameter.':'No future request recorded.',1720,1527,14,undefined,paper);
  // The process focus is a trace in the key, not an invented transported quantity.
  line(c,95,1576,2305,1576,ink,1);
- text(c,'Panagiotis Kalantzis / GeoLogo-Graphia: Boundary Conditions / 2026',95,1608,15,undefined,ink);
+ text(c,'Panagiotis Kalantzis / GeoLogoGraphia: Boundary Conditions / 2026',95,1608,15,undefined,ink);
  text(c,'Conditional experiment / not a field forecast, risk map or storage certificate',1200,1608,14,undefined,muted);
  text(c,'The Sleipner Group / Equinor, Sleipner 2019 Benchmark Model, doi:10.11582/2020.00004. Adapted; no endorsement.',95,1636,13,undefined,muted);
  text(c,'Model '+D.source_model_sha256.slice(0,16)+'… / reference '+R.source_file_sha256.slice(0,16)+'…',1200,1636,13,'monospace',muted);

@@ -83,7 +83,10 @@ export function paintGlobeGeography(c,{A,W,composition,o,box,fs,draw,theme:t,vie
  const points=composition.places.map(p=>{const q=project(p);return{...p,x:q.x,y:q.y,front:q.front,selected:true};}),curves=[],labels=[];
  for(const edge of composition.relations){const a=points.find(p=>p.id===edge.from),b=points.find(p=>p.id===edge.to);if(!a||!b)continue;const key=edge.from+'>'+edge.to,curve=relationCurve(a,b,o.relationBends?.[key]??o.relationBend??.55);c.beginPath();c.moveTo(a.x,a.y);c.quadraticCurveTo(curve.control.x,curve.control.y,b.x,b.y);c.strokeStyle=a.colour;c.globalAlpha=a.front&&b.front?1:.45;c.lineWidth=1.6;c.stroke();c.globalAlpha=1;curves.push({...curve,key,from:a.id,to:b.id});}
  for(const p of points){c.globalAlpha=p.front?1:.45;c.fillStyle=p.colour;c.strokeStyle=p.colour;c.beginPath();c.arc(p.x,p.y,3.5,0,Math.PI*2);if(p.front)c.fill();else{c.lineWidth=1.2;c.stroke();}c.globalAlpha=1;
-  let a=p.ordinal*2.4,q;for(let i=0;i<18;i++){q={x:p.x+Math.cos(a)*(12+i*.8),y:p.y+Math.sin(a)*(12+i*.8)};if(labels.every(v=>Math.hypot(v.x-q.x,v.y-q.y)>fs*1.6))break;a+=.6;}labels.push(q);draw.line(c,p.x,p.y,q.x,q.y,t.coast,.6);c.fillStyle=t.paper;c.beginPath();c.arc(q.x,q.y,fs*.64,0,Math.PI*2);c.fill();draw.text(c,String(p.ordinal),q.x-fs*.24,q.y+fs*.32,fs*.85,SANS,t.ink);}
+  let a=p.ordinal*2.4,q;for(let i=0;i<18;i++){q={x:p.x+Math.cos(a)*(12+i*.8),y:p.y+Math.sin(a)*(12+i*.8)};if(labels.every(v=>Math.hypot(v.x-q.x,v.y-q.y)>fs*1.6))break;a+=.6;}labels.push(q);draw.line(c,p.x,p.y,q.x,q.y,t.coast,.6);c.fillStyle=t.paper;c.beginPath();c.arc(q.x,q.y,fs*.64,0,Math.PI*2);c.fill();draw.text(c,String(p.ordinal),q.x-fs*.24,q.y+fs*.32,fs*.85,SANS,t.ink);
+  // the place's name beside its number, on the side away from the globe's centre.
+  if(o.names!==false){const name=p.name.length>22?p.name.slice(0,21)+'…':p.name,size=Math.max(9,fs*.78);c.save();c.font=size+'px '+SANS;const tw=c.measureText(name).width,right=q.x>=cx,nx=right?q.x+fs*.9:q.x-fs*.9-tw,ny=q.y+size*.35;
+   c.globalAlpha=p.front?1:.6;c.lineWidth=3;c.strokeStyle=t.paper;c.lineJoin='round';c.strokeText(name,nx,ny);c.fillStyle=t.ink;c.fillText(name,nx,ny);c.restore();labels.push({x:nx+tw/2,y:q.y});}}
  const sl=project(centre);
  return{points,curves,centre:sl,project,radius:r,cx,cy,scope:'APPROXIMATE_ARCHIVE_LOCATORS_ON_A_TURNABLE_GLOBE_WITH_VISITOR_AUTHORED_RELATIONS_NOT_CO2_FLOW'};
 }
@@ -110,7 +113,7 @@ export function paintFieldAtlas(c,o,data,{width:w,height:h,print=false},draw){
  if(![w,h].every(n=>Number.isFinite(n)&&n>0))throw Error('INVALID_FIELD_ATLAS_VIEWPORT');
  const {A,W,R,D,S,E,visit}=data,t=FIELD_ATLAS_THEMES[o.paperTone||'paper'],d=themeDrawing(draw,t),composition=visitComposition(visit,A),l=fieldAtlasLayout(w,h,{print,count:composition.places.length,emphasis:o.emphasis}),{margin:m,fs,portrait:p}=l,sample=S.sample(D,o.family,o.time),kept=cartographicPoint(o,data),accounts=artworkAccounts(o.modelAccount||'comparison'),textReports=[],modelBoxes=[],targetPoints=[],markReports=[];
  c.save();c.fillStyle=t.paper;c.fillRect(0,0,w,h);
- if(p&&w<700){d.text(c,'GEOLOGO-GRAPHIA',m,24,fs-2,SANS,t.ink);d.text(c,'BOUNDARY CONDITIONS',m,42,fs-3,SANS,t.muted);}else d.text(c,'GEOLOGO-GRAPHIA / BOUNDARY CONDITIONS',m,p?27:28,Math.max(11,fs-1),SANS,t.ink);
+ if(p&&w<700){d.text(c,'GEOLOGOGRAPHIA',m,24,fs-2,SANS,t.ink);d.text(c,'BOUNDARY CONDITIONS',m,42,fs-3,SANS,t.muted);}else d.text(c,'GEOLOGOGRAPHIA / BOUNDARY CONDITIONS',m,p?27:28,Math.max(11,fs-1),SANS,t.ink);
  if(!p)d.text(c,'PANAGIOTIS KALANTZIS / 2026',w-m-260,28,Math.max(10,fs-2),SANS,t.muted);
  const q=l.inscription;d.text(c,'GRAPHIA / '+(o.lens||composition.reading_lens||'open').toUpperCase()+(composition.process_focus?' · '+composition.process_focus.toUpperCase():''),q.x,q.y+fs,fs-2,SANS,t.muted);
  textReports.push({kind:'question',...fitPaperText(c,d,o.question||composition.question,{x:q.x,y:q.y+fs+14,w:q.w,h:q.h-fs-14},{size:p?(w<700?32:54):l.short?29:print?49:37,min:p?24:l.short?17:23,leading:1.09,face:SERIF,colour:t.ink})});

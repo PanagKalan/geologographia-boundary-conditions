@@ -33,7 +33,7 @@ export function paintArtworkSurface(c,o,data,{width,height,print=false},{text,li
  if(o.plateStyle==='archive')return paintLandscapePlate(c,o,data,{width,height,print},{text,line,boundedLines,referenceSheets,field});
  if(o.plateStyle==='carbon')return paintCarbonPlate(c,o,data,{width,height,print},{text,line,boundedLines,referenceSheets,field});
  const layout=artworkLayout(width,height,o.emphasis||'relation'),{D,R,S,E,A,W,visit}=data,composition=visitComposition(visit,A),sample=S.sample(D,o.family,o.time),kept=cartographicPoint(o,{D,S,visit}),ink='#27332e',muted='#697361';
- c.save();c.fillStyle='#eeeadd';c.fillRect(0,0,width,height);text(c,'GEOLOGO-GRAPHIA / BOUNDARY CONDITIONS',layout.margin,25,13,undefined,muted);
+ c.save();c.fillStyle='#eeeadd';c.fillRect(0,0,width,height);text(c,'GEOLOGOGRAPHIA / BOUNDARY CONDITIONS',layout.margin,25,13,undefined,muted);
  const titleSize=Math.min(54,width*.035,layout.atlas.y*.32),titleY=layout.atlas.y*.57;text(c,'What leaves our sight',layout.margin,titleY,titleSize,'Instrument, Georgia, serif',ink);text(c,'still occupies a place.',layout.margin,titleY+titleSize*.94,titleSize,'Instrument, Georgia, serif',ink);
  const lens=o.lens||composition.reading_lens||'open',side=width*.58;text(c,lens==='open'?'An open reading.':lens.charAt(0).toUpperCase()+lens.slice(1)+' / a way of looking.',side,titleY,Math.min(29,width*.019),'Instrument, Georgia, serif',muted);if(composition.process_focus)text(c,'KEPT PROCESS / '+composition.process_focus.toUpperCase(),side,titleY+31,13,undefined,muted);
  const a=layout.atlas;line(c,a.x,a.y,a.x+a.w,a.y,'#87907f55',.7);text(c,'01 / YOUR RELATION',a.x,a.y+23,15,undefined,muted);const mapBox={x:a.x,y:a.y+35,w:a.w,h:Math.max(45,a.h-96)};

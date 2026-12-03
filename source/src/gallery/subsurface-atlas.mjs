@@ -30,7 +30,7 @@ function wrapped(c,draw,s,x,y,w,maxRows,size,leading,face=sans,colour=ink){
 export function paintSubsurfaceAtlas(c,o,data,{width:w,height:h,print=false},draw){
  const {A,W,R,D,S,E,visit}=data,composition=visitComposition(visit,A),l=subsurfaceLayout(w,h,{print,count:composition.places.length,emphasis:o.emphasis}),m=l.margin,p=l.portrait,fs=p?(w<700?13:19):l.short?12:Math.max(13,Math.min(17,w/100)),sample=S.sample(D,o.family,o.time),kept=cartographicPoint(o,data),care=careReading(o.care),modelBoxes=[],targetPoints=[],markReports=[],textReports=[];
  c.save();c.fillStyle=paper;c.fillRect(0,0,w,h);
- draw.text(c,'GEOLOGO-GRAPHIA',m,p?25:29,fs+2,sans,ink);if(!p)draw.text(c,'BOUNDARY CONDITIONS / PANAGIOTIS KALANTZIS / 2026',w*.46,29,fs-2,sans,muted);
+ draw.text(c,'GEOLOGOGRAPHIA',m,p?25:29,fs+2,sans,ink);if(!p)draw.text(c,'BOUNDARY CONDITIONS / PANAGIOTIS KALANTZIS / 2026',w*.46,29,fs-2,sans,muted);
  const a=l.atlas;
  // A geographic plate with generous open paper, not a card or report cell.
  const relation=composition.relation_text||'The relation between these places remains open.',relationHeight=p?Math.min(112,a.h*.26):0;

@@ -84,7 +84,7 @@ export function validateMap(o,D){
 export function mapRecord(o,{D,R,S,E,A=null,visit=null}){
  validateMap(o,D);const sample=S.sample(D,o.family,o.time),order=R.layers.map((l,i)=>({i,d:l.mean_depth_m_bsl})).sort((a,b)=>a.d-b.d).map(l=>l.i);
  const composition=visitComposition(visit,A);
- return{schema:'gg.speculative-cartography.v3',artist:'Panagiotis Kalantzis',title:'GeoLogo-Graphia: Boundary Conditions',
+ return{schema:'gg.speculative-cartography.v3',artist:'Panagiotis Kalantzis',title:'GeoLogoGraphia: Boundary Conditions',
   survey_year:o.year??2010,example_when_opened:o.example,
   authored:{question:o.question,question_source:o.question_source||'CURATORIAL_DEFAULT',visitor_relation:composition.relation_text,relation_source:composition.relation_source,visitor_response:o.response||null,response_source:o.response?'VISITOR_AUTHORED_REFLECTION':null,reference_sheet_count:o.referenceCount,reference_layer_ids:order.slice(0,o.referenceCount).map(i=>R.layers[i].id),
    omitted_reference_layers_are_display_choices_not_missing_source:true,reference_unfolding:o.spread,reference_camera_angle_radians:o.angle,
@@ -214,7 +214,7 @@ export function paintCartography(c,o,{D,R,S,E,A=null,visit=null,W:world=null},si
  c.fillStyle=ink;c.fillRect(1695,1333,610,194);
  if(composition.has_future_request){text(c,'YOUR 48 h REQUEST / NO SUPPORTED IMAGE',1722,1374,16,'Manrope, Arial, sans-serif',paper);lines(c,'OUTSIDE_TRAINED_TIME_DOMAIN',1722,1420,550,17,28,'monospace',paper);text(c,'Absence is not zero.',1722,1488,24,'Instrument, Georgia, serif',paper);}
  else{text(c,'24 h / THE EXPERIMENT ENDS HERE',1722,1374,17,'Manrope, Arial, sans-serif',paper);lines(c,'No later prediction supplied.',1722,1420,550,18,28,'Manrope, Arial, sans-serif',paper);text(c,'No future request recorded.',1722,1488,19,'Instrument, Georgia, serif',paper);}
- line(c,95,1561,2305,1561,ink,1);text(c,'Panagiotis Kalantzis / GeoLogo-Graphia: Boundary Conditions / 2026',95,1598,16,'Manrope, Arial, sans-serif');
+ line(c,95,1561,2305,1561,ink,1);text(c,'Panagiotis Kalantzis / GeoLogoGraphia: Boundary Conditions / 2026',95,1598,16,'Manrope, Arial, sans-serif');
  text(c,'Conditional experiment / not a field forecast, risk map or storage certificate',1240,1598,15,'Manrope, Arial, sans-serif',muted);
  text(c,'The Sleipner Group / Equinor, Sleipner 2019 Benchmark Model, doi:10.11582/2020.00004. Adapted; no endorsement.',95,1631,14,'Manrope, Arial, sans-serif',muted);
  text(c,'Model source '+D.source_model_sha256.slice(0,16)+'… / ' +R.source_file_sha256.slice(0,16)+'… reference',1240,1631,14,'monospace',muted);
@@ -297,7 +297,7 @@ export class CartographyComposer{
    if(!this.pan)return;const b=preview.getBoundingClientRect(),dx=e.clientX-this.pan.x,dy=e.clientY-this.pan.y,desktop=window.innerWidth>=1000;
    if(this.pan.kind==='art-field'){this.turnArtworkField(-dx/Math.max(1,b.height)*Math.PI*2,dy/Math.max(1,b.height)*Math.PI*2);
    }else if(this.pan.kind==='art-ink'){this.options.inkSeparation=Math.max(0,Math.min(1,(this.options.inkSeparation??.4)+dx/Math.max(1,b.width)*3));this.render();
-   }else if(this.pan.kind==='art-ground'){this.options.angle=Math.max(-Math.PI/2,Math.min(Math.PI/2,this.options.angle+dx/Math.max(1,b.width)*Math.PI));this.options.spread=Math.max(0,Math.min(1,this.options.spread-dy/Math.max(1,b.height)*2));this.render();
+   }else if(this.pan.kind==='art-ground'){this.options.angle=(((this.options.angle+dx/Math.max(1,b.width)*Math.PI*1.6)+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI;this.options.spread=Math.max(0,Math.min(1,this.options.spread+dy*1.6/Math.max(1,b.height)*2));this.render();
    }else if(this.pan.kind==='layers'&&e.shiftKey){
     this.options.spread=Math.max(0,Math.min(1,this.options.spread-dy/Math.max(1,b.height)*2));document.getElementById('map-spread').value=Math.round(this.options.spread*100);this.render();
    }else if(this.pan.kind==='layers'){
@@ -365,7 +365,7 @@ export class CartographyComposer{
   const name='GeoLogoGraphia_Cartography_'+this.options.family+'_'+this.options.time/3600+'h.svg',surface=this.options.format==='hybrid',size=surface?this.exportSize():MAP_SIZE,logical=this.printSurfaceSize(),vector=new SvgCanvas(size.width,size.height,this.canvas.getContext('2d'));
   if(surface){vector.save();vector.scale(size.width/logical.width,size.width/logical.width);paintFinalArtwork(vector,this.options,this.artworkData(),logical);vector.restore();}else paintCartography(vector,this.options,this.artworkData());
   const description=cartographyReading(mapRecord(this.options,this.artworkData()),this.R).text,[fontCss,terms]=await Promise.all([svgFontCss(),cartographyTerms()]);
-  return{name,text:vector.toSVG({title:'GeoLogo-Graphia / Your hybrid cartography',description,fontCss,terms}),terms};
+  return{name,text:vector.toSVG({title:'GeoLogoGraphia / Your hybrid cartography',description,fontCss,terms}),terms};
  }
  open({family=null,time=null,opener=null}={}){
   this.opener=opener;const composition=visitComposition(this.getVisit(),this.A),context={family,time,question:composition.question,response:composition.visitor_response||'',lens:composition.reading_lens||'open',care:this.getVisit()?.care||'time'},previous=this.openContext;

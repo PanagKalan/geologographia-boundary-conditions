@@ -35,7 +35,7 @@ function plateMeta(st) {
   const l = st.land;
   const layerTxt = l ? (st.layers.length ? st.layers.map(k => T('layer_' + k)).join(' + ') : T('plate_standard')) : '—';
   return [
-    `GEOLOGO—GRAPHIA · ${T('brand_sub')} · ${stamp()}`,
+    `GEOLOGOGRAPHIA · ${T('brand_sub')} · ${stamp()}`,
     l ? `${l.code} ${L(l.title)} — ${L(M.status[l.status])} — ${l.requires.map(id => tokById[id].code + ' ' + tokById[id][lang]).join(' + ')}` : S.unsupported ? `OPEN QUESTION — ${S.selected.map(id=>tokById[id].code+' '+tokById[id].en).join(' + ')}` : T('no_reading'),
     l ? `${T('m_counter')}: ${layerTxt}${st.negative ? ' · ' + T('negative') : ''} · ${T('m_dwelling')}: ${T('view_' + st.view)}` : '',
     T('foot_status'),
@@ -58,7 +58,7 @@ function exportPlatePng() {
   const st = { land: S.land, layers: [...S.layers], negative: S.negative, view: S.view };
   withHiResBase(() => withState({ nodePos: S.land ? JSON.parse(JSON.stringify(layoutFor(S.land, S.view))) : {}, compare: false }, () => renderRegion(c, x0, x1, k)));
   drawFooter(c, 0, 840, W, plateMeta(st), k);
-  cv.toBlob(b => download(b, `GEOLOGO-GRAPHIA_plate_${S.land ? S.land.code + '_' + S.land.id : 'field'}_${stamp()}.png`), 'image/png');
+  cv.toBlob(b => download(b, `GEOLOGOGRAPHIA_plate_${S.land ? S.land.code + '_' + S.land.id : 'field'}_${stamp()}.png`), 'image/png');
 }
 function exportAtlasSheet() {
   input(); if (!S.atlas.length) return;
@@ -66,7 +66,7 @@ function exportAtlasSheet() {
   const x0 = -160, x1 = 1460, k = 0.75, cw = (x1 - x0) * k, ch = 840 * k, cap = 64, head = 150, pad = 24;
   const cv = document.createElement('canvas'); cv.width = Math.round(cols * cw + (cols + 1) * pad); cv.height = Math.round(head + rows * (ch + cap + pad) + pad);
   const c = cv.getContext('2d'); c.fillStyle = C.paper; c.fillRect(0, 0, cv.width, cv.height);
-  c.fillStyle = C.ink; c.font = `700 30px ${C.fMono}`; c.fillText('GEOLOGO—GRAPHIA · ' + (lang === 'el' ? 'Ο ΑΡΝΗΤΙΚΟΣ ΑΤΛΑΝΤΑΣ ΜΟΥ' : 'MY NEGATIVE ATLAS'), pad, 56);
+  c.fillStyle = C.ink; c.font = `700 30px ${C.fMono}`; c.fillText('GEOLOGOGRAPHIA · ' + (lang === 'el' ? 'Ο ΑΡΝΗΤΙΚΟΣ ΑΤΛΑΝΤΑΣ ΜΟΥ' : 'MY NEGATIVE ATLAS'), pad, 56);
   c.font = `15px ${C.fMono}`; c.fillText(`${stamp()} · ${plates.length} · ${T('foot_status')}`, pad, 88);
   c.font = `14px ${C.fBody}`; c.fillText(T('method_line'), pad, 116);
   withHiResBase(() => {
@@ -81,7 +81,7 @@ function exportAtlasSheet() {
       c.font = `12px ${C.fMono}`; c.fillText(`${L(M.status[l.status])} · ${(p.layers.length ? p.layers.map(k2 => T('layer_' + k2)).join('+') : T('plate_standard'))}${p.negative ? ' · ' + T('negative') : ''} · ${T('view_' + (p.view || 'human'))}`, ox, oy + ch + 42);
     });
   });
-  cv.toBlob(b => download(b, `GEOLOGO-GRAPHIA_atlas_${stamp()}.png`), 'image/png');
+  cv.toBlob(b => download(b, `GEOLOGOGRAPHIA_atlas_${stamp()}.png`), 'image/png');
 }
 function exportJson() {
   input();
@@ -93,7 +93,7 @@ function exportJson() {
     concepts: l.concepts.map(id => ({ id, term: conceptById[id].term, who: conceptById[id].who, origin: conceptById[id].origin }))
   });
   const data = {
-    title: 'GEOLOGO-GRAPHIA · Field Instrument 008', version: CFG.version, exportedAt: new Date().toISOString(), language: lang,
+    title: 'GEOLOGOGRAPHIA · Field Instrument 008', version: CFG.version, exportedAt: new Date().toISOString(), language: lang,
     statement: 'Interpretive typologies derived from the thesis documents. All drawings are synthetic. No coordinates, site measurements or causal claims. Context facts are global or sector-level, checked on ' + SRC.accessed + '.',
     session: sessionSummary(),
     current: S.land ? landRec(S.land) : S.unsupported ? {status:'OPEN QUESTION / NOT IN AUTHORED TYPOLOGIES',selectedTokens:S.selected,relationshipEstablished:false,siteData:false} : null,
@@ -101,5 +101,5 @@ function exportJson() {
     atlas: S.atlas,
     thesisDocuments: SRC.docs
   };
-  download(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }), `GEOLOGO-GRAPHIA_session_${stamp()}.json`);
+  download(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }), `GEOLOGOGRAPHIA_session_${stamp()}.json`);
 }

@@ -1,4 +1,4 @@
-# GEOLOGO–GRAPHIA prologue
+# GEOLOGOGRAPHIA prologue
 
 A self-contained, single-file cartographic instrument. Build with `python3 build.py`. The result is `dist/index.html`, which opens directly in a browser with no server or network.
 

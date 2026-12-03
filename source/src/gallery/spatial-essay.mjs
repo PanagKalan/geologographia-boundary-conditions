@@ -50,18 +50,26 @@ export class SpatialEssay{
   this.$=id=>document.getElementById(id);this.relation=relation;
   this.$('visitor-relation').addEventListener('input',()=>relation(this.$('visitor-relation').value,'VISITOR_AUTHORED_TEXT'));
   for(const key of Object.keys(RELATION_STARTS)){this.$('relation-'+key).setAttribute('aria-label','Use a starting point about '+key);this.$('relation-'+key).addEventListener('click',()=>relation(RELATION_STARTS[key],'VISITOR_KEPT_CURATORIAL_RELATION',key));}
-  const box=this.$('relation-lenses');if(box){let lens=null,obj=RELATION_OBJECTS[0];
-   const objs=this.$('relation-objects'),preview=this.$('relation-preview'),use=this.$('relation-use'),gloss=this.$('relation-gloss');
+  const box=this.$('relation-lenses');if(box){let lens=null,obj=RELATION_OBJECTS[0],place=null,auto='';
+   const objs=this.$('relation-objects'),use=this.$('relation-use'),gloss=this.$('relation-gloss'),t=this.$('visitor-relation');
+   const starts=new Set(Object.values(RELATION_STARTS));
    box.innerHTML=RELATION_LENSES.map(l=>'<button type="button" data-lens="'+l.key+'" aria-pressed="false"><strong>'+l.idea+'</strong><span>'+l.who+'</span></button>').join('');
-   objs.innerHTML=RELATION_OBJECTS.map((o,i)=>'<button type="button" data-obj="'+i+'" aria-pressed="'+(i===0)+'">'+o+'</button>').join('');
+   const objButtons=()=>{objs.innerHTML=[...(place?[place]:[]),...RELATION_OBJECTS].map(o=>'<button type="button" data-obj="'+o.replace(/"/g,'&quot;')+'" aria-pressed="false">'+o+'</button>').join('');for(const b of objs.querySelectorAll('button'))b.addEventListener('click',()=>{obj=b.dataset.obj;write();});};
    this.$('relation-lens-refs').innerHTML=RELATION_LENSES.map(l=>'<li><strong>'+l.who+'</strong>: '+l.gloss+' '+l.cite+'</li>').join('');
    const sentence=()=>lens?lens.template.replace('{obj}',obj):'';
-   const show=()=>{for(const b of box.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.lens===lens?.key));for(const b of objs.querySelectorAll('button'))b.setAttribute('aria-pressed',String(RELATION_OBJECTS[Number(b.dataset.obj)]===obj));
-    gloss.textContent=lens?lens.who+': '+lens.gloss:'Choose a way of looking.';preview.textContent=lens?sentence()+'…':'';use.disabled=!lens;};
-   for(const b of box.querySelectorAll('button[data-lens]'))b.addEventListener('click',()=>{lens=RELATION_LENSES.find(x=>x.key===b.dataset.lens);show();});
-   for(const b of objs.querySelectorAll('button[data-obj]'))b.addEventListener('click',()=>{obj=RELATION_OBJECTS[Number(b.dataset.obj)];show();});
-   use.addEventListener('click',()=>{if(!lens)return;const t=this.$('visitor-relation'),text=sentence();if([...text].length>180)return;t.value=text;relation(text,'VISITOR_KEPT_CURATORIAL_RELATION');t.focus();t.setSelectionRange(text.length,text.length);});
-   show();}
+   // the sentence goes straight into the box above, unless the visitor has written their own words there.
+   const mine=()=>{const v=t.value.trim();return v&&v!==auto.trim()&&!starts.has(v);};
+   const show=()=>{for(const b of box.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.lens===lens?.key));for(const b of objs.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.obj===obj));
+    gloss.innerHTML='';if(lens){const h=document.createElement('strong'),p=document.createElement('span'),c=document.createElement('cite');h.textContent=lens.idea+' · '+lens.who;p.textContent=lens.gloss;c.textContent=lens.cite;gloss.append(h,p,c);}else gloss.textContent='Choose a way of looking: its idea appears here, and the sentence appears in the box above.';
+    use.hidden=!(lens&&mine());};
+   const put=()=>{const text=sentence();if(!text||[...text].length>180)return;auto=text;t.value=text;relation(text,'VISITOR_KEPT_CURATORIAL_RELATION');t.classList.remove('relation-flash');void t.offsetWidth;t.classList.add('relation-flash');};
+   const write=()=>{if(lens&&!mine())put();show();};
+   for(const b of box.querySelectorAll('button[data-lens]'))b.addEventListener('click',()=>{lens=RELATION_LENSES.find(x=>x.key===b.dataset.lens);write();});
+   use.addEventListener('click',()=>{put();show();t.focus();t.setSelectionRange(t.value.length,t.value.length);});
+   t.addEventListener('input',show);
+   // a place's record can seed the builder with that place and a way of looking.
+   window.addEventListener('gg:relation-seed',e=>{const d=e.detail||{};if(d.place){place=d.place;objButtons();obj=d.place;}if(d.lens)lens=RELATION_LENSES.find(x=>x.key===d.lens)||lens;write();});
+   objButtons();show();}
   this.$('spatial-memory-return').addEventListener('click',returnToAtlas);
  }
  render(s,display,A){

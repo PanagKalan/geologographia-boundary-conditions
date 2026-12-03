@@ -2,7 +2,7 @@
 
 ## The work
 
-*GeoLogo-Graphia: Boundary Conditions* © 2026 Panagiotis Kalantzis, MARes Hybrid Arts, Department of Audio & Visual Arts, Ionian University.
+*GeoLogoGraphia: Boundary Conditions* © 2026 Panagiotis Kalantzis, MARes Hybrid Arts, Department of Audio & Visual Arts, Ionian University.
 
 Concept, research, design and all artistic and editorial decisions: Panagiotis Kalantzis. Programming was assisted by AI coding tools. Simulations: MATLAB with the MATLAB Reservoir Simulation Toolbox (MRST, SINTEF; GPL-3.0). MRST itself is not distributed in this repository.
 

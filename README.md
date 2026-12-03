@@ -1,4 +1,4 @@
-# GeoLogo-Graphia: Boundary Conditions
+# GeoLogoGraphia: Boundary Conditions
 
 **A performed negative atlas.** An interactive web artwork about carbon dioxide stored beneath the North Sea at Sleipner, Norway: about the landscapes industrial life keeps out of sight, and about the limits of computed futures.
 
@@ -14,7 +14,7 @@ Go straight to the exhibition: [`exhibition.html`](https://panagkalan.github.io/
 
 The work has two parts.
 
-1. **Prologue: GEOLOGO–GRAPHIA.** A cartographic instrument built around the question *what sustains an inhabited place?* Visitors turn a ring of concepts and landscapes, choose a point of view and compose relations. The prologue introduces hidden landscapes, the Negative Atlas and the relation between people and the ground they depend on.
+1. **Prologue: GEOLOGOGRAPHIA.** A cartographic instrument built around the question *what sustains an inhabited place?* Visitors turn a ring of concepts and landscapes, choose a point of view and compose relations. The prologue introduces hidden landscapes, the Negative Atlas and the relation between people and the ground they depend on.
 2. **Exhibition: Boundary Conditions.** Fourteen plates in four movements:
    - **GEO, the ground:** hidden infrastructure; an archive of 54 carbon capture and storage records in 26 countries; the descent below Sleipner.
    - **LOGOS, how we know it:** the nine interpreted outlines of the 2010 CO₂ plume; the public 4D seismic surveys of Layer 9, 1994–2010; a simulation of Layer 9 calibrated on the published maps of 2001–2006, shown as a turning relief with what the calibration changed; a field test of its forecasts for 2008 and 2010 against the simplest forecast, the 2006 map unchanged; and the climate account in tonnes.

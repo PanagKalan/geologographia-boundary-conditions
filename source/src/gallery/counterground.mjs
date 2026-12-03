@@ -49,7 +49,7 @@ export function pointInPaperPolygon(p,ring){let inside=false;for(let i=0,j=ring.
 export function paintCounterground(c,o,data,{width:w,height:h,print=false},draw){
  const {A,W,R,D,S,E,visit}=data,composition=visitComposition(visit,A),l=countergroundLayout(w,h,{print,count:composition.places.length,emphasis:o.emphasis}),m=l.margin,fs=l.fs,p=l.portrait,sample=S.sample(D,o.family,o.time),kept=cartographicPoint(o,data),accounts=artworkAccounts(o.modelAccount||'comparison'),textReports=[],markReports=[],modelBoxes=[],targetPoints=[];
  c.save();c.fillStyle=PAPER;c.fillRect(0,0,w,h);
- draw.text(c,'GEOLOGO-GRAPHIA',m,27,fs+1,SANS,INK);
+ draw.text(c,'GEOLOGOGRAPHIA',m,27,fs+1,SANS,INK);
  if(!p)draw.text(c,'BOUNDARY CONDITIONS / PANAGIOTIS KALANTZIS / 2026',w*.50,27,Math.max(10,fs-2),SANS,MUTED);
  const q=l.inscription,lens=o.lens||composition.reading_lens||'open';
  draw.text(c,'GRAPHIA / '+lens.toUpperCase()+(composition.process_focus?' · '+composition.process_focus.toUpperCase():''),q.x,q.y+fs,fs-2,SANS,MUTED);

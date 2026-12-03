@@ -42,7 +42,7 @@ export function paintCarbonPlate(c,o,data,{width:w,height:fullHeight,print=false
  const indexHeight=print?(w<1000?430:280):0,h=fullHeight-indexHeight;
  const {D,R,S,E,A,W,visit}=data,{text,line,boundedLines,referenceSheets}=draw,l=carbonLayout(w,h,o.emphasis||'model'),small=l.portrait,compact=!small&&h<600,composition=visitComposition(visit,A),sample=S.sample(D,o.family,o.time),kept=cartographicPoint(o,data),care=careReading(o.care),m=l.margin;
  const fs=small?13:compact?13:15,serif='Instrument, Georgia, serif';c.save();c.fillStyle=paper;c.fillRect(0,0,w,fullHeight);
- text(c,'GEOLOGO-GRAPHIA / BOUNDARY CONDITIONS',m,small?20:24,small?10:12,undefined,muted);
+ text(c,'GEOLOGOGRAPHIA / BOUNDARY CONDITIONS',m,small?20:24,small?10:12,undefined,muted);
  const title=small?30:compact?31:44;if(compact)text(c,'What leaves our sight still occupies a place.',m,55,title,serif,ink);else{text(c,'What leaves our sight',m,small?56:68,title,serif,ink);text(c,'still occupies a place.',m,small?88:110,title,serif,ink);}
  if(!small&&!compact){text(c,'A CARBON IMPRESSION',w*.62,45,12,undefined,muted);text(c,care.title,w*.62,78,26,serif,ink);}
  const a=l.atlas;line(c,a.x,a.y,a.x+a.w,a.y,'#60746655',.7);text(c,'GEO / PLACES HELD IN RELATION',a.x,a.y+20,fs,undefined,muted);

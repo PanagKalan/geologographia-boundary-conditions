@@ -38,7 +38,7 @@ export function paintCartographicMontage(c,o,data,{width:w,height:h,print=false}
  const {D,S,R,E,A,W,visit}=data,composition=visitComposition(visit,A),t=FIELD_ATLAS_THEMES[o.paperTone||'paper'],relation=composition.relation_text||'',response=o.response||'',l=montageLayout(w,h,{print,count:composition.places.length,emphasis:o.emphasis,overlap:o.montageOverlap??.55,words:!!relation,response:!!response}),{margin:m,fs,portrait:p,small}=l;
  const d={...draw,text:(ctx,s,x,y,size,face,colour)=>draw.text(ctx,s,x,y,size,face,colour||t.ink)},reports=[],kept=cartographicPoint(o,data),sample=S.sample(D,o.family,o.time),accounts=artworkAccounts(o.modelAccount||'comparison'),modelBoxes=[],targetPoints=[],markReports=[];
  c.save();c.fillStyle=t.paper;c.fillRect(0,0,w,h);
- if(small){label(c,d,'GEOLOGO-GRAPHIA',m,24,12,t,t.ink);label(c,d,'BOUNDARY CONDITIONS',m,42,11,t);}else{label(c,d,'GEOLOGO-GRAPHIA / BOUNDARY CONDITIONS',m,26,fs-2,t,t.ink);if(!l.short)label(c,d,'PANAGIOTIS KALANTZIS / 2026',w-m-238,26,fs-3,t);}
+ if(small){label(c,d,'GEOLOGOGRAPHIA',m,24,12,t,t.ink);label(c,d,'BOUNDARY CONDITIONS',m,42,11,t);}else{label(c,d,'GEOLOGOGRAPHIA / BOUNDARY CONDITIONS',m,26,fs-2,t,t.ink);if(!l.short)label(c,d,'PANAGIOTIS KALANTZIS / 2026',w-m-238,26,fs-3,t);}
  label(c,d,(o.lens||composition.reading_lens||'open').toUpperCase()+' / A CARTOGRAPHY OF THE VISIT',l.inscription.x,l.inscription.y+fs,fs-2,t);
  reports.push({kind:'question',...fitPaperText(c,d,o.question||composition.question,{x:l.inscription.x,y:l.inscription.y+fs+12,w:l.inscription.w,h:l.inscription.h-fs-12},{size:small?31:p?48:l.short?30:print?48:39,min:small?22:p?26:l.short?16:24,face:SERIF,leading:1.08,colour:t.ink})});
 

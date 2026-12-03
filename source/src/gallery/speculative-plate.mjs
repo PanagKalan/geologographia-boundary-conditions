@@ -41,7 +41,7 @@ export function paintSpeculativePlate(c,o,data,{width:w,height:full,print=false}
  const fs=phone?(w<700?14:17):short?12:Math.max(13,Math.min(17,w/95));
  const sample=S.sample(D,o.family,o.time),kept=cartographicPoint(o,data),lens=o.lens||composition.reading_lens||'open',care=careReading(o.care);
  c.save();c.fillStyle=paper;c.fillRect(0,0,w,full);
- draw.text(c,'GEOLOGO-GRAPHIA / BOUNDARY CONDITIONS',m,phone?23:26,phone?Math.max(10,fs-3):fs-2,undefined,muted);
+ draw.text(c,'GEOLOGOGRAPHIA / BOUNDARY CONDITIONS',m,phone?23:26,phone?Math.max(10,fs-3):fs-2,undefined,muted);
  const title=phone?(w<700?32:47):short?Math.min(31,w*.032):Math.min(49,w*.034);
  if(phone){draw.text(c,'What leaves our sight',m,phone&&w<700?67:82,title,serif,ink);draw.text(c,'still occupies a place.',m,phone&&w<700?100:128,title,serif,ink);}
  else draw.text(c,'What leaves our sight still occupies a place.',m,short?65:81,title,serif,ink);

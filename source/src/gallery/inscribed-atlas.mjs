@@ -41,7 +41,7 @@ export function paintInscribedAtlas(c,o,data,{width:w,height:h,print=false},draw
  const analytical=o.plateStyle==='relations';let relationDiagram=null,distribution=null;
  const textReports=[],printedPlaces=[],sample=S.sample(D,o.family,o.time),kept=cartographicPoint(o,data);
  c.save();c.fillStyle=paper;c.fillRect(0,0,w,h);
- draw.text(c,'GEOLOGO-GRAPHIA / BOUNDARY CONDITIONS',m,portrait?23:24,Math.max(10,fs-2),sans,muted);
+ draw.text(c,'GEOLOGOGRAPHIA / BOUNDARY CONDITIONS',m,portrait?23:24,Math.max(10,fs-2),sans,muted);
  const left=l.inscription;
  let y=left.y;
  const q=write(c,draw,question,{x:left.x,y,w:left.w,h:portrait?170:short?l.inscription.h*.40:l.inscription.h*.32},portrait?(w<700?37:55):short?34:Math.min(57,w*.043),portrait?26:short?23:32);textReports.push({kind:'question',...q});y+=q.height+(portrait?24:short?15:27);

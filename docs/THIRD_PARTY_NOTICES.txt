@@ -1,4 +1,4 @@
-GeoLogo-Graphia: Boundary Conditions / Panagiotis Kalantzis, 2026.
+GeoLogoGraphia: Boundary Conditions / Panagiotis Kalantzis, 2026.
 Original artistic and research contributions retain their author's rights.
 Programming was assisted by AI coding tools. Simulations: MATLAB with MRST.
 No proprietary reference-site code, recordings or images are included.
@@ -9,7 +9,7 @@ No endorsement is claimed. No blanket licence for the MASTER system or original 
 
 North Sea contextual satellite image: NASA Earth Observatory / Jesse Allen, Aqua–MODIS, 27 October 2006. Regional context. Source: https://science.nasa.gov/earth/earth-observatory/stormy-weather-in-the-north-sea-7084/
 Natural Earth outlines: public domain.
-The prologue (GEOLOGO–GRAPHIA) is the author's own interactive instrument; it uses no third-party code, and its references are cited inside it.
+The prologue (GEOLOGOGRAPHIA) is the author's own interactive instrument; it uses no third-party code, and its references are cited inside it.
 The author's earlier studies (Carbon Atlas; Carbon Recursion reference geometry) are reused in the exhibition.
 
 Three.js 0.180.0 / Three.js authors / MIT

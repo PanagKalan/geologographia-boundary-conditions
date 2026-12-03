@@ -35,7 +35,7 @@ export class SvgCanvas{
  clearRect(){}
  measureText(s){this.measure.font=this.font;return this.measure.measureText(s);}
  fillText(s,x,y){const a=this.attrs(this.fillStyle),match=this.font.match(/([\d.]+)px\s+(.+)/),size=match?.[1]||'10',family=match?.[2]||'sans-serif',anchor=this.textAlign==='center'?'middle':['right','end'].includes(this.textAlign)?'end':'start';this.put(`<text x="${n(x)}" y="${n(y)}" font-size="${size}" font-family="${esc(family)}" text-anchor="${anchor}" fill="${esc(a.colour)}" opacity="${a.opacity}"${this.matrixAttr()}>${esc(s)}</text>`);}
- toSVG({title='GeoLogo-Graphia: Boundary Conditions',description='',fontCss='',terms=''}={}){return`<svg xmlns="http://www.w3.org/2000/svg" width="${this.width}" height="${this.height}" viewBox="0 0 ${this.width} ${this.height}" role="img" aria-labelledby="art-title" aria-describedby="art-desc"><title id="art-title">${esc(title)}</title><desc id="art-desc">${esc(description)}</desc>${terms?'<metadata id="art-source-terms">'+esc(terms)+'</metadata>':''}<defs><style>${fontCss}</style>${this.defs.join('')}</defs>${this.items.join('')}</svg>`;}
+ toSVG({title='GeoLogoGraphia: Boundary Conditions',description='',fontCss='',terms=''}={}){return`<svg xmlns="http://www.w3.org/2000/svg" width="${this.width}" height="${this.height}" viewBox="0 0 ${this.width} ${this.height}" role="img" aria-labelledby="art-title" aria-describedby="art-desc"><title id="art-title">${esc(title)}</title><desc id="art-desc">${esc(description)}</desc>${terms?'<metadata id="art-source-terms">'+esc(terms)+'</metadata>':''}<defs><style>${fontCss}</style>${this.defs.join('')}</defs>${this.items.join('')}</svg>`;}
 }
 
 export async function svgFontCss(doc=globalThis.document){

@@ -23,7 +23,7 @@ import {PoreView} from './pore-view.mjs';
 import {ImagePreview} from './exploration.mjs';
 import {TraceReader} from './trace-reading.mjs';
 import {MobileWorkspace} from './mobile-workspace.mjs';
-import {AtlasAnalysis} from './atlas-analysis.mjs';
+import {AtlasAnalysis,ARCHIVE_SECTIONS} from './atlas-analysis.mjs';
 import {AtlasInterface} from './atlas-interface.mjs';
 import {atlasPlaces} from './atlas-design.mjs';
 import {controlIcon,controlLabel} from './control-graphics.mjs';
@@ -66,7 +66,9 @@ const placeContext=new PlaceContext(A,window.GG_WORLD);
 // the field test (plate 10): Layer 9 against the seismic surveys, from its own frozen export.
 const fieldTest=(()=>{try{const F=window.GG_FIELD,t=new FieldTest(F,{canvas:$('survey-canvas'),years:$('survey-years'),layers:$('survey-layers'),readout:$('survey-readout')});
  const f=v=>v.toFixed(2),R=F.forecast_range,o=F.overlap,j=y=>F.years.indexOf(y);
- for(const y of [2008,2010]){const m=o.calibrated[j(y)],p=o.persistence[String(y)];$('survey-'+y+'-model').innerHTML=f(m)+'<small>'+F.calibrations+' calibrations: '+f(R[String(y)][0])+'–'+f(R[String(y)][1])+'</small>';$('survey-'+y+'-persist').innerHTML=f(p)+'<small>'+(p>R[String(y)][1]?'closer than every calibration':'within the range of the calibrations')+'</small>';$('survey-'+y+'-persist').setAttribute('data-lead',String(p>R[String(y)][1]));}
+ for(const y of [2008,2010]){const m=o.calibrated[j(y)],p=o.persistence[String(y)];$('survey-'+y+'-model').innerHTML=f(m)+'<small>'+F.calibrations+' calibrations: '+f(R[String(y)][0])+'–'+f(R[String(y)][1])+'</small>';$('survey-'+y+'-persist').innerHTML=f(p)+'<small>'+(p>R[String(y)][1]?'closer than every calibration':'within the range of the calibrations')+'</small>';$('survey-'+y+'-persist').setAttribute('data-lead',String(p>R[String(y)][1]));const mm=$('survey-'+y+'-model'),pp=$('survey-'+y+'-persist');mm.tabIndex=0;pp.tabIndex=0;
+ mm.dataset.tip=y+', calibrated simulation: '+f(m)+'. The area where both the simulation (more than half a metre of CO₂) and the '+y+' seismic footprint have CO₂, divided by the area where either has it. 1 would be a perfect match. The simulation never saw '+y+'; '+F.calibrations+' calibrations gave '+f(R[String(y)][0])+'–'+f(R[String(y)][1])+'.';
+ pp.dataset.tip=y+', the 2006 map unchanged: '+f(p)+'. The same overlap, using the 2006 seismic footprint as if nothing had moved. '+(p>R[String(y)][1]?'Higher than every calibration: the last survey was the better forecast.':'Within the range of the calibrations: the two forecasts are level.');}
  $('survey-density').textContent=F.density_kg_m3.range[0]+'–'+F.density_kg_m3.range[1];$('survey-first').textContent=f(o.reference[j(2008)])+' in 2008 and '+f(o.reference[j(2010)])+' in 2010';
  return t;}catch(error){console.error(error);$('survey-reading').setAttribute('data-unavailable','true');return null;}})();
 // plate 8: the surveys, footprint only; plate 9: the computed account, a turned relief of Layer 9.
@@ -77,12 +79,21 @@ const surveysView=(()=>{try{return new FieldTest(window.GG_FIELD,{canvas:$('surv
  for(const b of host.querySelectorAll('button')){b.addEventListener('click',()=>{surveysView.year=Number(b.dataset.year);surveysView.render();});b.addEventListener('mouseenter',()=>{$('surveys-note').textContent=b.dataset.year+': the seismic footprint covers '+b.title.split(': ')[1]+'. Click to show that year.';});}
  surveysView.onRender=v=>{for(const b of host.querySelectorAll('button'))b.setAttribute('aria-pressed',String(v.year==='all'||Number(b.dataset.year)===v.year));};
 })();
+// any element with data-tip explains itself in a small panel near the pointer.
+{const tip=document.createElement('div');tip.className='ui-tip';tip.setAttribute('role','tooltip');tip.hidden=true;document.body.append(tip);let cur=null;
+ const place=(x,y)=>{const w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.max(8,Math.min(innerWidth-w-8,x+14))+'px';tip.style.top=(y+18+h>innerHeight?y-h-12:y+18)+'px';};
+ const show=(el,x,y)=>{cur=el;tip.textContent=el.dataset.tip;tip.hidden=false;place(x,y);};
+ document.addEventListener('pointerover',e=>{const el=e.target.closest?.('[data-tip]');if(el)show(el,e.clientX,e.clientY);else if(cur){cur=null;tip.hidden=true;}});
+ document.addEventListener('pointermove',e=>{if(cur&&!tip.hidden)place(e.clientX,e.clientY);},{passive:true});
+ document.addEventListener('focusin',e=>{const el=e.target.closest?.('[data-tip]');if(!el)return;const r=el.getBoundingClientRect();show(el,r.left,r.bottom);});
+ document.addEventListener('focusout',()=>{cur=null;tip.hidden=true;});
+ addEventListener('scroll',()=>{cur=null;tip.hidden=true;},{passive:true,capture:true});}
 // keys and table rows that explain themselves on hover, focus or tap.
 for(const el of document.querySelectorAll('[data-note]')){const box=el.closest('[data-note-target]'),target=box&&$(box.dataset.noteTarget);if(!target)continue;if(!target.dataset.rest)target.dataset.rest=target.textContent;
  const show=()=>{target.textContent=el.dataset.note;for(const o of box.querySelectorAll('[data-note]'))o.toggleAttribute('data-active',o===el);};
  el.addEventListener('mouseenter',show);el.addEventListener('focus',show);el.addEventListener('click',show);if(!el.title)el.title=el.dataset.note;}
 const groundView=(()=>{try{const g=new Layer9Ground(window.GG_FIELD,{canvas:$('ground-canvas'),readout:$('ground-readout'),onChange:g=>syncGround(g)});$('ground-density').textContent=window.GG_FIELD.density_kg_m3.range[0]+'–'+window.GG_FIELD.density_kg_m3.range[1];return g;}catch(error){console.error(error);$('ground-page').setAttribute('data-unavailable','true');return null;}})();
-function syncGround(g=groundView){if(!g)return;$('ground-year').value=String(g.year);$('ground-year-value').textContent=String(g.year);for(const [id,on] of [['ground-co2',g.showCO2],['ground-survey',g.showSurvey],['ground-change',g.showChange]])$(id).setAttribute('aria-pressed',String(on));$('ground-benchmark').setAttribute('aria-checked',String(g.surface==='benchmark'));$('ground-calibrated').setAttribute('aria-checked',String(g.surface==='calibrated'));$('ground-survey').title=window.GG_FIELD.years.includes(g.year)?'The seismic footprint of '+g.year:'No survey in '+g.year+': the footprint appears in 1999, 2001, 2004, 2006, 2008 and 2010';}
+function syncGround(g=groundView){if(!g)return;$('ground-year').value=String(g.year);$('ground-year-value').textContent=String(g.year);for(const [id,on] of [['ground-co2',g.showCO2],['ground-survey',g.showSurvey],['ground-change',g.showChange]])$(id).setAttribute('aria-pressed',String(on));$('ground-benchmark').setAttribute('aria-checked',String(g.surface==='benchmark'));$('ground-calibrated').setAttribute('aria-checked',String(g.surface==='calibrated'));$('ground-survey').dataset.tip='Show or hide the seismic footprint (interpreted from the surveys). '+(window.GG_FIELD.years.includes(g.year)?'Now: the survey of '+g.year+'.':'There was no survey in '+g.year+'; the footprint appears in 1999, 2001, 2004, 2006, 2008 and 2010.');}
 const players=new Map();
 function play(id,view,years){if(!view)return;const b=$(id);if(players.has(id)){clearInterval(players.get(id));players.delete(id);b.setAttribute('aria-pressed','false');b.textContent='Play';return;}
  b.setAttribute('aria-pressed','true');b.textContent='Pause';let k=view.year===years.at(-1)?0:Math.max(0,years.indexOf(view.year)+1);const step=()=>{if(k>=years.length){clearInterval(players.get(id));players.delete(id);b.setAttribute('aria-pressed','false');b.textContent='Play';return;}view.year=years[k++];view.render();if(view===groundView)syncGround();};step();players.set(id,setInterval(step,reduced?1600:900));}
@@ -108,6 +119,14 @@ const setText=(id,text)=>{
  }else node.textContent=value;
 };
 function say(text){setText('live-status',text);}
+// a card for the chosen outline: what the benchmark gives for it, and where it sits.
+function renderLayerCard(){const el=$('layer-card');if(!el)return;const show=['passage','layers'].includes(state.route)&&state.layerRead;el.hidden=!show;if(!show)return;
+ const L=R.layers[state.score.layer];if(!L)return;const order=[...R.layers].sort((a,b)=>a.mean_depth_m_bsl-b.mean_depth_m_bsl),rank=order.indexOf(L)+1,d=L.mean_depth_m_bsl;
+ const above=L.id==='L9'?'Directly under the caprock: the mudstone seal, 50–100 m thick, that holds the whole store.':'A thin layer of mudstone inside the sand. The CO₂ rises until such a layer stops it, and spreads out beneath it.';
+ el.innerHTML='';const h=document.createElement('p');h.className='layer-card-title';h.textContent=L.id+' · '+d.toFixed(1)+' m below sea level';
+ const dl=document.createElement('dl');for(const [k,v] of [['Position',rank===1?'the shallowest of nine':rank===9?'the deepest of nine':rank+' of 9, counted from the top'],['Above the injection point','about '+Math.round(1012-d)+' m'],['Drawn as',L.rings.length+(L.rings.length===1?' outline':' separate outlines')],['What holds it',above]]){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k;dd.textContent=v;dl.append(dt,dd);}
+ const src=document.createElement('p');src.className='layer-card-source';src.textContent='Outline and mean depth: Sleipner 2019 Benchmark Model (Equinor 2020), the 2010 plume. An outline shows where the CO₂ is, not how much.';
+ el.append(h,dl,src);}
 function title(text){$('scene-title').replaceChildren(...plainHeading(document,text));}
 function openDialog(id,opener){dialogOpeners.set(id,opener||document.activeElement);$(id).showModal();const first=$(id).querySelector('button,input,select');first?.focus();}
 function closeDialog(id){$(id).close();dialogOpeners.get(id)?.focus({preventScroll:true});}
@@ -180,8 +199,8 @@ function placePlate(){
 }
 // the epilogue gathers what the visitor kept.
 function renderEpilogue(){
- const names=state.score.thread.map(id=>A.records.find(p=>p.id===id)).filter(Boolean).map(p=>p.name+' ('+p.country+')');
- setText('epilogue-places',names.length?names.join(' · '):'None: an open map.');
+ const kept=state.score.thread.map(id=>A.records.find(p=>p.id===id)).filter(Boolean),host=$('epilogue-places');
+ if(!kept.length)host.textContent='None: an open map.';else host.replaceChildren(...kept.map((p,i)=>{const li=document.createElement('span');li.className='kept-chip';const n=document.createElement('i'),b=document.createElement('b'),c=document.createElement('small');n.textContent=String(i+1).padStart(2,'0');b.textContent=p.name;c.textContent=p.country;li.append(n,b,c);return li;}));
  setText('epilogue-question',state.question||ATTENTION[state.attention||'energy']?.question||'What will these places leave for others to inherit?');
  const answer=(state.response||'').trim();setText('epilogue-response',answer||'Not written yet.');
 }
@@ -199,7 +218,7 @@ function render(){
  $('exhibit').setAttribute('data-context',sleipner?'sleipner':state.route);$('passage-nav').hidden=!sleipner;
  for(const [id,route]of [['passage-follow','passage'],['passage-layers','layers'],['passage-model','model']])$(id).setAttribute('aria-current',state.route===route?'page':'false');
  $('scene-copy').hidden=endRoute;$('art-column').hidden=endRoute;$('work-art-slot').hidden=endRoute||isModel&&!traces;
- setText('scene-folio',info.folio||'SLEIPNER / AN AUTHORED PASSAGE');title(info.title);setText('scene-body',info.body);setText('scene-brief',info.brief||info.body);setText('scene-note',info.note||'');$('scene-note').hidden=!info.note;
+ setText('scene-folio',info.folio||'SLEIPNER / AN AUTHORED PASSAGE');renderLayerCard();title(info.title);setText('scene-body',info.body);setText('scene-brief',info.brief||info.body);setText('scene-note',info.note||'');$('scene-note').hidden=!info.note;
  const coda=openingRoute&&q.chapter===CODA_CHAPTER;setText('scene-number',openingRoute&&!coda?String(Math.max(0,OPENING_ORDER.indexOf(q.chapter))+1).padStart(2,'0'):'');
  // one numbering for the whole visit; every scene is a plate of one act.
  const plate=plateFor(state);setText('progress-index',plateIndex(plate));$('progress-index').setAttribute('title',plateIndex(plate)+'. Open the index.');$('progress-index').setAttribute('aria-label',plateIndex(plate)+'. Open the index of the visit.');
@@ -481,10 +500,22 @@ function renderPlaces(){
  else if(buttons.length!==host.children.length||buttons.some((b,i)=>b!==host.children[i]))host.replaceChildren(...buttons);
  setText('places-page',list.length+' '+(list.length===1?'record':'records')+' · '+(listPage+1)+' / '+pages);$('places-previous').disabled=listPage===0;$('places-next').disabled=listPage===pages-1;
 }
+// a place's record: the archive's own facts, what can be derived from them, and questions to carry into the relation.
+const PLACE_PROMPTS=[['lefebvre','Who made this place, and for whom?'],['parikka','What minerals, energy and work does it depend on?'],['barad','What can be observed here, and by whom?'],['nixon','What harm here could be slow and out of sight?'],['haraway','Who stays with it after it closes?']];
 function recordAccount(){
- const p=A.records.find(p=>p.id===state.score.selected),body=document.createElement('div');
- const status={'reported-operational':'The source lists the project as operational','reported-planned':'The source lists the project as planned',historical:'This is a historical entry in the source archive',trial:'The source describes a trial'}[p.archive_status]||'This entry belongs to the source archive';
- for(const text of [p.country+' / '+p.archive_technology,p.archive_description||'An archival place in the artist’s research index.',status+' ('+p.reported+'). Its present operation has not been verified here.','The marker locates the place approximately. It does not trace a well, storage footprint or impact zone.']){const el=document.createElement('p');el.textContent=text;body.append(el);}
+ const p=A.records.find(p=>p.id===state.score.selected),body=document.createElement('div');body.className='record-account';
+ const status={'reported-operational':'Listed as operational','reported-planned':'Listed as planned',historical:'Historical entry',trial:'Trial'}[p.archive_status]||'Archive entry';
+ const s=A.records.find(r=>/sleipner/i.test(r.name)),rad=Math.PI/180,km=s&&s.id!==p.id?Math.round(6371*2*Math.asin(Math.sqrt(Math.sin((p.lat-s.lat)*rad/2)**2+Math.cos(p.lat*rad)*Math.cos(s.lat*rad)*Math.sin((p.lon-s.lon)*rad/2)**2))):0;
+ const same=A.records.filter(r=>r.country===p.country).length,kind=A.records.filter(r=>r.archive_group===p.archive_group).length;
+ const lead=document.createElement('p');lead.textContent=A.curated?.[p.id]?.description||p.archive_description||'An archival place in the artist’s research index.';body.append(lead);
+ const dl=document.createElement('dl');dl.className='record-facts';
+ for(const [k,v,tip] of [['Country',p.country+(p.region?' · '+p.region:''),''],['What it is',p.archive_technology,'As the source archive describes it.'],['Archive section',(ARCHIVE_SECTIONS[p.archive_group]||p.archive_group)+' · '+kind+' of 54 records',''],['Status in the source',status+' ('+p.reported+')','The date of the source entry. Its present operation has not been verified here unless the description says so.'],['Distance from Sleipner',km?km.toLocaleString('en-GB')+' km, great circle':'this is Sleipner','Computed from the approximate coordinates.'],['Records in '+p.country,String(same),''],['Location precision',p.coordinate_precision==='representative'?'approximate: a representative point':p.coordinate_precision||'approximate','The marker does not trace a well, a storage footprint or an impact zone.']]){
+  const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k;dd.textContent=v;if(tip)dd.title=tip;dl.append(dt,dd);}
+ body.append(dl);
+ const h=document.createElement('p');h.className='record-prompts-title';h.textContent='Carry this place into your relation';body.append(h);
+ const list=document.createElement('div');list.className='record-prompts';
+ for(const [lens,q] of PLACE_PROMPTS){const b=document.createElement('button');b.type='button';b.textContent=q;b.addEventListener('click',()=>{if($('read-dialog').open)closeDialog('read-dialog');$('atlas-view-relation')?.click();window.dispatchEvent(new CustomEvent('gg:relation-seed',{detail:{place:p.name,lens}}));requestAnimationFrame(()=>$('relation-writing')?.scrollIntoView({block:'center',behavior:'smooth'}));});list.append(b);}
+ body.append(list);
  const link=document.createElement('a');link.href=p.source_url;link.target='_blank';link.rel='noopener';link.textContent='Read the archive source ↗︎';body.append(link);return body;
 }
 function showRead(topic='work',opener=$('read-work')){readTopic=topic;readPage=0;$('read-topic').value=topic;renderRead();openDialog('read-dialog',opener);requestAnimationFrame(drawTrace);}
@@ -535,7 +566,7 @@ function saveFile(name,text,type){
  host?.append(a);a.click();
  setTimeout(()=>{a.remove?.();URL.revokeObjectURL(url);},30000);
 }
-function readableRecord(){const r=visitRecord(),composition=visitComposition(r,A),places=r.atlas_places.map(id=>A.records.find(p=>p.id===id).name);return['GEOLOGO-GRAPHIA: BOUNDARY CONDITIONS','THE TRACE YOU LEAVE','Panagiotis Kalantzis / 2026','','YOUR ATLAS',...(places.length?places:['No places selected.']),(r.visitor_question?'Your kept question: ':'Question to keep: ')+composition.question,'Question origin: '+composition.question_source,'READING AGAINST YOUR QUESTION',r.question_reading.returning,r.question_reading.encountered,r.question_reading.limit,r.visitor_response?'YOUR RESPONSE: '+r.visitor_response:'No visitor response written.','Relations are authored connections, not pipelines or carbon flows.','','YOUR MODEL DAY',r.conditions_committed?r.model_family+' / '+r.model_role+' / '+r.last_supported_model_seconds/3600+' h':'No model day was begun. No model result is assigned.',r.last_supported_spatial_seconds===null?'Spatial answer unavailable: '+r.spatial_missing_reason:'Exact spatial sample: '+r.last_supported_spatial_seconds/3600+' h','Reading: '+r.reading,r.comparison_boundary_fraction===null?'':'Comparison boundary: '+Math.round(r.comparison_boundary_fraction*100)+'% computed.',r.inspected_target?'Inspected target: '+r.inspected_target:'No target inspected.','','THE LIMITS YOU ENCOUNTERED',...(r.encountered_limits.length?r.encountered_limits.map(x=>x.reason):['No unsupported request recorded.']),'','THE RECORDED COMPARISON','Held-out relative L1: ML '+(E.metrics.test_L1_ML*100).toFixed(2)+'%; simpler reference '+(E.metrics.test_L1_baseline*100).toFixed(2)+'%. Lower is better. These are errors against computed targets, not field observations.','','Who inherits what this image leaves unanswered?','','Visitor choices do not change the site, simulation or trained model. Missing is not zero.','The Sleipner Group, Sleipner CO2 Reference Dataset 2019. Adapted material: '+D.source_terms,'Original artistic contributions: Panagiotis Kalantzis. Third-party rights remain applicable.'].filter(x=>x!=='').join('\n');}
+function readableRecord(){const r=visitRecord(),composition=visitComposition(r,A),places=r.atlas_places.map(id=>A.records.find(p=>p.id===id).name);return['GEOLOGOGRAPHIA: BOUNDARY CONDITIONS','THE TRACE YOU LEAVE','Panagiotis Kalantzis / 2026','','YOUR ATLAS',...(places.length?places:['No places selected.']),(r.visitor_question?'Your kept question: ':'Question to keep: ')+composition.question,'Question origin: '+composition.question_source,'READING AGAINST YOUR QUESTION',r.question_reading.returning,r.question_reading.encountered,r.question_reading.limit,r.visitor_response?'YOUR RESPONSE: '+r.visitor_response:'No visitor response written.','Relations are authored connections, not pipelines or carbon flows.','','YOUR MODEL DAY',r.conditions_committed?r.model_family+' / '+r.model_role+' / '+r.last_supported_model_seconds/3600+' h':'No model day was begun. No model result is assigned.',r.last_supported_spatial_seconds===null?'Spatial answer unavailable: '+r.spatial_missing_reason:'Exact spatial sample: '+r.last_supported_spatial_seconds/3600+' h','Reading: '+r.reading,r.comparison_boundary_fraction===null?'':'Comparison boundary: '+Math.round(r.comparison_boundary_fraction*100)+'% computed.',r.inspected_target?'Inspected target: '+r.inspected_target:'No target inspected.','','THE LIMITS YOU ENCOUNTERED',...(r.encountered_limits.length?r.encountered_limits.map(x=>x.reason):['No unsupported request recorded.']),'','THE RECORDED COMPARISON','Held-out relative L1: ML '+(E.metrics.test_L1_ML*100).toFixed(2)+'%; simpler reference '+(E.metrics.test_L1_baseline*100).toFixed(2)+'%. Lower is better. These are errors against computed targets, not field observations.','','Who inherits what this image leaves unanswered?','','Visitor choices do not change the site, simulation or trained model. Missing is not zero.','The Sleipner Group, Sleipner CO2 Reference Dataset 2019. Adapted material: '+D.source_terms,'Original artistic contributions: Panagiotis Kalantzis. Third-party rights remain applicable.'].filter(x=>x!=='').join('\n');}
 
 on('begin-model-day','click',()=>{if(!state.score.committed){act({type:'begin'});focusHeading();}});
 on('thread-review','click',()=>{
@@ -612,7 +643,7 @@ for(const [id,delta]of [['descent-back',-.25],['descent-forward',.25]])on(id,'cl
 on('descent','input',()=>act({type:'trace',value:Number($('descent').value)/100},false));
 on('depth','input',()=>act({type:'layer',value:depthOrder[Number($('depth').value)]}));on('layer-fit','click',()=>engine?.focusLayer(state.score.layer));
 for(const [id,delta]of [['layer-shallower',-1],['layer-deeper',1]])on(id,'click',()=>act({type:'layer',value:depthOrder[Math.max(0,Math.min(8,depthOrder.indexOf(state.score.layer)+delta))]}));
-on('mass-request','click',()=>requestLimit('mass',$('mass-request')));
+on('mass-request','click',()=>{const b=$('mass-request'),open=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(open));$('mass-answer').hidden=!open;});
 for(const k of ['reveal','error','reference'])on('reading-'+k,'click',()=>act({type:'reading',value:k}));
 on('reading-traces','click',()=>act({type:'model-view',value:'traces'}));for(const k of ['mean','peak','error'])on('metric-'+k,'click',()=>act({type:'metric',value:k}));
 on('boundary','input',()=>act({type:'boundary',value:Number($('boundary').value)/100},false));on('model-time','input',()=>act({type:'time',value:S.TIMES[Number($('model-time').value)]}));
@@ -679,7 +710,7 @@ window.addEventListener('resize',()=>{visibleHeight();});
 window.addEventListener('resize',()=>{render();if($('places-dialog').open)renderPlaces();drawTrace();});
 document.addEventListener('keydown',e=>{if(e.defaultPrevented||hasNavigationModifier(e)||document.querySelector('dialog[open]')||['INPUT','SELECT','TEXTAREA'].includes(document.activeElement?.tagName))return;if(document.activeElement===$('field-canvas'))return;if(state.route==='opening'&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();$(e.key==='ArrowRight'?'next':'previous').click();}});
 
-try{engine=new GalleryEngine($('world-gl'),$('world-fallback'),id=>act({type:'select',id}),i=>{go('layers');act({type:'layer',value:i});},progress=>{beginSound();act({type:'trace',value:progress},false);});}catch(e){initializationFailure('scene',e);say('The 3D image is unavailable. All scene controls, evidence and text remain available.');}
+try{engine=new GalleryEngine($('world-gl'),$('world-fallback'),id=>act({type:'select',id}),i=>{if(state.route!=='passage')go('layers');act({type:'layer',value:i});},progress=>{beginSound();act({type:'trace',value:progress},false);});}catch(e){initializationFailure('scene',e);say('The 3D image is unavailable. All scene controls, evidence and text remain available.');}
 try{field=new GalleryField($('field-canvas'),id=>pinTarget(id));}catch(e){initializationFailure('field',e);setText('field-empty','Canvas rendering is unavailable. Inspect and Traces & evidence retain the numerical readings.');}
 imagePreview=new ImagePreview();if(field){field.onHover=previewPoint;field.onCandidates=inspectCandidates;}if(engine){engine.onHover=previewImage;engine.onScalarPick=pinScalar;engine.onAtlasCandidates=ids=>openPlaces($('work-art-slot'),ids);engine.onAtlasBrowse=()=>openPlaces($('work-art-slot'));}
 try{traceReader=new TraceReader({M,data:diagnostics,families:modelFamilies,onPreview:previewScalar,onPin:pinScalar});}catch(e){initializationFailure('traces',e);say('The flat chart is unavailable. The 3D traces and source readings remain available.');desktopTracePresentation='space';mobileTracePresentation='space';}
@@ -703,7 +734,7 @@ try{cartography=new CartographyComposer({D,R,S,E,A,getVisit:()=>visitRecord(),sa
   disc:['01 · The world from Sleipner','The archive’s places on a globe. Your kept places are numbered; your relations are the curves. Faint marks are on the far side. Drag to turn it; double-click to return to Sleipner.'],
   inscription:['Your question','The question you carried from the start of the visit. Revise it in Edit map.'],
   relation:['Your relation','What you wrote about how the kept places are connected.'],
-  layers:['02 · Nine interpreted outlines','Where the CO₂ had spread by 2010, at nine depths from 802 to 1,034 m below sea level (Sleipner 2019 Benchmark Model, Equinor 2020). Depth is drawn ×9. Your reading’s layer is marked.'],
+  layers:['02 · Nine interpreted outlines','Where the CO₂ had spread by 2010, at nine depths from 802 to 1,034 m below sea level (Sleipner 2019 Benchmark Model, Equinor 2020). Drag sideways to turn the stack, up or down to open it. Click an outline or its label to make it your reading.'],
   model:['03 · Layer 9 in plan','The year you chose. Green: the seismic footprint. White line: the calibrated simulation. Amber dashed: the 2006 map, kept unchanged. Change the year in Edit map.'],
   ladder:['Overlap by year','Shared area divided by combined area; 1 is a perfect match. In 2008 the simulation scored 0.49 and the 2006 map 0.69; in 2010, 0.47 and 0.48.'],
   multiples:['04 · Three accounts of one year','What the echoes recorded, what the simulation computed, what the last map assumed. None of them is the ground.'],
@@ -711,13 +742,22 @@ try{cartography=new CartographyComposer({D,R,S,E,A,getVisit:()=>visitRecord(),sa
   account:['06 · The account','Sleipner, 2023: 106,000 t stored; 658,000 t emitted by the platform’s gas turbines (Norwegian Environment Agency data; Equinor reporting). Stored is not avoided.'],
   time:['05 · The surveys','The public seismic surveys, 1994–2010. Monitoring continued in 2013, 2016 and 2020, but those surveys are not public: the hatched void.'],
   index:['Your places','The places you kept, in the order you connected them.'],
+  reading:['07 · Reading','Three writers the visit read with. Lefebvre, The Production of Space (1991); Barad, Meeting the Universe Halfway (2007); Haraway, Staying with the Trouble (2016).'],
   legend:['Kinds of evidence','Each mark keeps its own kind of evidence: dated records, what I drew, interpreted outlines, computed values, and what is not available.']};
  const hit=(x,y)=>{const L=cartography?.finalSurface?.layout;if(!L||!cartography.artworkReading?.())return null;if(L.disc&&Math.hypot(x-L.disc.cx,y-L.disc.cy)<=L.disc.r)return'disc';
-  for(const k of ['ladder','model','multiples','account','caption','relation','inscription','index','legend','time','layers']){const r=L[k];if(r&&r.w>0&&r.h>0&&x>=r.x&&x<=r.x+r.w&&y>=r.y&&y<=r.y+r.h)return k;}return null;};
+  for(const k of ['ladder','model','multiples','account','reading','caption','relation','inscription','index','legend','time','layers']){const r=L[k];if(r&&r.w>0&&r.h>0&&x>=r.x&&x<=r.x+r.w&&y>=r.y&&y<=r.y+r.h)return k;}return null;};
  reader?.addEventListener('pointermove',e=>{const b=reader.getBoundingClientRect(),k=hit(e.clientX-b.left,e.clientY-b.top);if(!k||!TIPS[k]||e.buttons){tip.hidden=true;return;}
   tip.querySelector('strong').textContent=TIPS[k][0];tip.querySelector('span').textContent=TIPS[k][1];tip.hidden=false;
   const tw=tip.offsetWidth,th=tip.offsetHeight;tip.style.left=Math.min(window.innerWidth-tw-12,e.clientX+16)+'px';tip.style.top=(e.clientY+16+th>window.innerHeight?e.clientY-th-12:e.clientY+16)+'px';});
- reader?.addEventListener('pointerleave',()=>{tip.hidden=true;});}
+ reader?.addEventListener('pointerleave',()=>{tip.hidden=true;});
+ // click an outline, or its label on the depth ruler, to make it your reading.
+ const inPoly=(x,y,pts)=>{let k=false;for(let i=0,j=pts.length-1;i<pts.length;j=i++){const a=pts[i],b=pts[j];if((a.y>y)!==(b.y>y)&&x<(b.x-a.x)*(y-a.y)/(b.y-a.y)+a.x)k=!k;}return k;};
+ const layerAt=(x,y)=>{const F=cartography?.finalSurface;if(!F||!cartography.artworkReading?.())return null;
+  for(const lb of F.labels||[])if(lb.kind==='depth'&&/^L\d/.test(lb.text)&&x>=lb.x-4&&x<=lb.x+lb.width+4&&y>=lb.y-3&&y<=lb.y+lb.height+3)return lb.text.split(' ')[0];
+  for(const p of [...(F.groundPolygons||[])].reverse())if(inPoly(x,y,p.points))return p.id;return null;};
+ let downAt=null;reader?.addEventListener('pointerdown',e=>{downAt={x:e.clientX,y:e.clientY};});
+ reader?.addEventListener('click',e=>{if(!downAt||Math.hypot(e.clientX-downAt.x,e.clientY-downAt.y)>5)return;const b=reader.getBoundingClientRect(),id=layerAt(e.clientX-b.left,e.clientY-b.top);if(!id)return;const i=R.layers.findIndex(l=>l.id===id);if(i<0)return;act({type:'layer',value:i});cartography?.render?.();});
+ reader?.addEventListener('pointermove',e=>{const b=reader.getBoundingClientRect();if(!e.buttons&&layerAt(e.clientX-b.left,e.clientY-b.top))reader.style.cursor='pointer';else if(!e.buttons&&reader.style.cursor==='pointer')reader.style.cursor='';});}
 if(['#atlas','#motion-check'].includes(window.location.hash))state=score.reduce(state,{type:'route',value:'atlas'});else if(window.location.hash==='#sleipner')state=score.reduce(state,{type:'route',value:'passage'});
 else if(window.location.hash==='#ml')state=score.reduce(state,{type:'route',value:'model'});
 render();if(restoredJourney)say('Your visit has been restored. '+sceneAccount().title.replaceAll('\n',' '));document.fonts?.ready.then(()=>{render();if(cartography?.dialog.open)cartography.render();});

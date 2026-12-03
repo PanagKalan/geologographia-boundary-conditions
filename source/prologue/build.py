@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build GEOLOGO-GRAPHIA Field Instrument 008 from source.
+"""Build GEOLOGOGRAPHIA Field Instrument 008 from source.
 
   python3 build.py            -> dist/index.html     (standalone, self-contained, offline)
 Validates every cross-reference in the data before writing. No network, no dependencies.
@@ -10,7 +10,7 @@ import base64, json, sys, hashlib
 ROOT = Path(__file__).resolve().parent
 SRC = ROOT / 'src'
 DIST = ROOT / 'dist'
-TITLE = 'GEOLOGO–GRAPHIA · Situated Mapping Prologue'
+TITLE = 'GEOLOGOGRAPHIA · Situated Mapping Prologue'
 
 FONTS = [  # family, weight, file stem, subset
     ('JetBrains Mono', 400, 'jetbrains-mono-{s}-400-normal'), ('JetBrains Mono', 700, 'jetbrains-mono-{s}-700-normal'),
@@ -94,7 +94,7 @@ def main():
     fonts = font_css()
     data = data.replace('</', '<\\/')
     scripts = f'<script>const DATA={data};</script>\n<script>(function(){{\n{js}\n}})();</script>'
-    head_common = f'<title>{TITLE}</title>\n<meta name="description" content="Fullscreen interactive cartographic prologue for GEOLOGO–GRAPHIA; concept-led exploration of synthetic landscapes before Boundary Conditions CCS.">\n'
+    head_common = f'<title>{TITLE}</title>\n<meta name="description" content="Fullscreen interactive cartographic prologue for GEOLOGOGRAPHIA; concept-led exploration of synthetic landscapes before Boundary Conditions CCS.">\n'
     style = f'<style>\n{fonts}\n{css}\n</style>'
     full = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
             '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'

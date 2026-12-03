@@ -1,5 +1,5 @@
 /* Carmentalia Research Prologue.
-   Based on the GEOLOGO–GRAPHIA Research Architecture & Critical Literature Review (29 Oct 2026):
+   Based on the GEOLOGOGRAPHIA Research Architecture & Critical Literature Review (29 Oct 2026):
    dwelling is the centre; mapping is the action; GEO / LOGOS / GRAPHIA are
    provisional, iterative research obligations, not a proved novel method.
    The marks in this instrument are synthetic, NEVER measured site observations.
@@ -166,7 +166,7 @@ function renderJourney(){
 function jExport(){
  const data=jStatus();const raw=JSON.stringify(data,null,2);
  const blob=new Blob([raw],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
- a.href=url;a.download='GEOLOGO_GRAPHIA_v11_research_trace.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),500);
+ a.href=url;a.download='GeoLogoGraphia_research_trace.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),500);
  emit('journey',{action:'export_trace'});
 }
 function buildJourney(){

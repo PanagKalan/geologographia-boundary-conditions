@@ -6,7 +6,7 @@ export const ACT_ORDER=Object.freeze(['geo','logos','void','graphia']);
 export const ACT_NAMES=Object.freeze({geo:'GEO',logos:'LOGOS',void:'VOID',graphia:'GRAPHIA'});
 export const PLATES=Object.freeze([
  {n:1,act:'geo',key:'cover',title:'What leaves our sight',movement:'surface'},
- {n:2,act:'geo',key:'method',title:'What is GeoLogo-Graphia?',movement:'surface'},
+ {n:2,act:'geo',key:'method',title:'What is GeoLogoGraphia?',movement:'surface'},
  {n:3,act:'geo',key:'hidden',title:'Hidden landscapes',movement:'surface'},
  {n:4,act:'geo',key:'ccs',title:'Carbon capture and storage',movement:'surface'},
  {n:5,act:'geo',key:'atlas',title:'Carbon infrastructure around the world',movement:'elsewhere'},

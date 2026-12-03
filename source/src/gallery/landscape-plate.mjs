@@ -72,7 +72,7 @@ export function engravedGround(c,R,o,b,fs,draw){
 export function paintLandscapePlate(c,o,data,{width:w,height:full,print=false},draw){
  const {D,R,S,E,A,W,visit}=data,composition=visitComposition(visit,A),indexHeight=print?((w<1000?660:480)+(composition.relation_text?120:0)):0,h=full-indexHeight,l=palimpsestLayout(w,h,o.emphasis),phone=l.portrait,compact=!phone&&h<600,fs=phone?(w>700?18:13):w>1450?17:14,m=l.margin,sample=S.sample(D,o.family,o.time),kept=cartographicPoint(o,data);
  c.save();c.fillStyle=paper;c.fillRect(0,0,w,full);
- draw.text(c,'GEOLOGO-GRAPHIA / BOUNDARY CONDITIONS',m,phone?22:25,phone?10:fs-2,undefined,muted);
+ draw.text(c,'GEOLOGOGRAPHIA / BOUNDARY CONDITIONS',m,phone?22:25,phone?10:fs-2,undefined,muted);
  const title=phone?(w>700?44:31):compact?34:Math.min(57,w*.035);
  if(compact)draw.text(c,'What leaves our sight still occupies a place.',m,67,title,serif,ink);
  else{draw.text(c,'What leaves our sight',m,phone?65:78,title,serif,ink);draw.text(c,'still occupies a place.',m,phone?96:78+title,title,serif,ink);}

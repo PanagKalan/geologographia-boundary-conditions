@@ -1,4 +1,4 @@
-/* GEOLOGO–GRAPHIA · Field Instrument 008 — core: data access, i18n, state, storage.
+/* GEOLOGOGRAPHIA · Field Instrument 008 — core: data access, i18n, state, storage.
    All drawn content is synthetic and interpretive; see docs/PROVENANCE_REGISTER.md. */
 'use strict';
 const $ = id => document.getElementById(id);
