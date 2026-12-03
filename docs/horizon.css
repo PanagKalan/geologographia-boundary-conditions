@@ -99,3 +99,12 @@ dialog.cartography-dialog[open][data-plate=horizon][data-tone=night]{--montage-p
 dialog.cartography-dialog[data-tone=night] #map-edit-toggle{color:var(--montage-ink,#e8ece2);border-bottom-color:var(--montage-rule,#9eafa833)}
 dialog.cartography-dialog[data-tone=night] .map-individual-files>summary,dialog.cartography-dialog[data-tone=night] #map-draft-status{color:var(--montage-ink,#e8ece2)}
 dialog.cartography-dialog[data-tone=night] .map-individual-files>summary{opacity:.86}
+/* The toolkit stays docked beside the sheet on desktop; the sheet makes room for it. */
+@media(min-width:1000px){
+ dialog.cartography-dialog[open][data-plate=horizon][data-tools=true]>.map-workspace,dialog.cartography-dialog[open][data-plate=montage][data-tools=true]>.map-workspace{margin-right:360px;width:auto!important}
+ dialog.cartography-dialog[open]:is([data-plate=horizon],[data-plate=montage])[data-tools=true] .map-arrangement-drawer{position:fixed!important;right:0!important;top:60px!important;bottom:52px!important;width:360px!important;border-width:0 0 0 1px!important;box-shadow:none!important;border-radius:0}
+ .cartography-dialog:is([data-plate=horizon],[data-plate=montage]) .map-arrangement-drawer #map-drawing-choice{display:flex!important;flex-direction:column;align-items:stretch;margin:4px 0 6px!important;padding:10px 12px;border:1px solid var(--montage-rule);gap:6px}
+ .cartography-dialog:is([data-plate=horizon],[data-plate=montage]) .map-arrangement-drawer #map-drawing-choice label{font:500 11px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--montage-muted)}
+ .cartography-dialog:is([data-plate=horizon],[data-plate=montage]) .map-arrangement-drawer #map-composition-settings{display:block}
+ .cartography-dialog:is([data-plate=horizon],[data-plate=montage]) .map-arrangement-drawer #map-composition-settings>summary{font:500 11px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:8px 0;cursor:pointer}
+}

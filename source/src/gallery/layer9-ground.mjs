@@ -57,7 +57,7 @@ export class Layer9Ground{
   return{x:G.ox+xr*G.k,y:G.oy-up*G.k,far};
  }
  geometry(){
-  const r=this.canvas.getBoundingClientRect(),w=Math.max(160,r.width),h=Math.max(220,r.height);
+  const r=this.size||this.canvas.getBoundingClientRect(),w=this.size?r.width:Math.max(160,r.width),h=this.size?r.height:Math.max(220,r.height);
   const span=Math.hypot(CROP.ix1-CROP.ix0,CROP.iy1-CROP.iy0);
   return{w,h,cx:(CROP.ix0+CROP.ix1)/2,cy:(CROP.iy0+CROP.iy1)/2,k:Math.min(w,h*1.15)/span*(w<520?.96:1.12)*this.zoom,ox:w/2,oy:h*.54};
  }
@@ -103,12 +103,12 @@ export class Layer9Ground{
   // the injection point, at the depth of the surface above it
   const g=this.g,[px,py]=this.F.injection_point,ix=Math.round((px-g.x0)/g.dx),iy=Math.round((py-g.y0)/g.dx),zi=-(this.depth(this.surface,iy*g.nx+ix)-this.mean)/g.dx*this.vex;
   const a=this.project(G,ix,iy,zi),b=this.project(G,ix,iy,zi+9);c.strokeStyle='#e3b878';c.lineWidth=1.3;c.setLineDash([3,3]);c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke();c.setLineDash([]);
-  c.fillStyle='#e3b878';c.font='11px Manrope, Arial, sans-serif';c.textAlign='center';c.fillText('above the injection point',b.x,b.y-6);
+  if(!this.bare){c.fillStyle='#e3b878';c.font='11px Manrope, Arial, sans-serif';c.textAlign='center';c.fillText('above the injection point',b.x,b.y-6);
   // north arrow and a 500 m bar on the ground plane
   const n0=this.project(G,CROP.ix1-3,CROP.iy1-4,-6),n1=this.project(G,CROP.ix1-3,CROP.iy1+2,-6);c.strokeStyle='#d9ddd2';c.lineWidth=1.2;c.beginPath();c.moveTo(n0.x,n0.y);c.lineTo(n1.x,n1.y);c.stroke();c.fillStyle='#d9ddd2';c.fillText('N',n1.x,n1.y-5);
   const s0=this.project(G,CROP.ix0+2,CROP.iy0+1,-6),s1=this.project(G,CROP.ix0+12,CROP.iy0+1,-6);c.beginPath();c.moveTo(s0.x,s0.y);c.lineTo(s1.x,s1.y);c.stroke();c.fillText('500 m',(s0.x+s1.x)/2,(s0.y+s1.y)/2-6);
   c.textAlign='left';c.fillStyle='#8f9b8f';c.font='10px Manrope, Arial, sans-serif';
-  c.fillText(this.year+' · '+(this.surface==='calibrated'?'ground as the calibration needed it':'ground as published')+' · relief ×'+this.vex,10,16);
+  c.fillText(this.year+' · '+(this.surface==='calibrated'?'ground as the calibration needed it':'ground as published')+' · relief ×'+this.vex,10,16);}
   this.readoutText(j,announce);
  }
  readoutText(j,announce){

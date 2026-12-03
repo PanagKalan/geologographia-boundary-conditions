@@ -48,7 +48,7 @@ export function paintCartographicMontage(c,o,data,{width:w,height:h,print=false}
  const ink=(o.inkSeparation??.4)*Math.min(28,l.model.w*.05),pose={yaw:o.fieldYaw??-.55,pitch:o.fieldPitch??.76,zoom:1,whole:false};
  // LOGOS / Layer 9: three inks of one survey year, drawn slightly apart.
  {const year=sheetYear(o),night=o.paperTone==='night',pal={ink:t.ink,muted:t.muted,interpreted:night?'#8fd0c4':'#1f6f67',computed:night?'#eeeadd':'#853d2b',authored:night?'#dfba6d':'#8a7020',paper:t.paper};
-  const inks=[['footprint',{footprint:true,simulation:false,persistence:false}],['simulation',{footprint:false,simulation:true,persistence:false}],['persistence',{footprint:false,simulation:false,persistence:true}]].filter(([k])=>k!=='persistence'||year>2006);
+  const inks=[['footprint',{footprint:true,simulation:false,persistence:false}],['simulation',{footprint:false,simulation:true,persistence:false}],['persistence',{footprint:false,simulation:false,persistence:true}]].filter(([k])=>k!=='persistence'||year>2006).filter(([k])=>({computed:'footprint',learned:'simulation',reference:'persistence'})[o.modelAccount]===undefined||({computed:'footprint',learned:'simulation',reference:'persistence'})[o.modelAccount]===k);
   for(const [i,[kind,show]]of inks.entries()){const shift=inks.length>1?(i-(inks.length-1)/2)*ink:0,box={...l.model,x:l.model.x+shift,y:l.model.y-shift*.25};
    const r=paintLayer9Plan(c,box,{year,palette:pal,show,pad:8,scale:i===0,label:i===0});r.print_registration_offset_pixels=[shift,-shift*.25];markReports.push(r);modelBoxes.push({...box,kind});}}
  // A visitor-authored bridge joins drawings on paper, never sites or carbon flows.

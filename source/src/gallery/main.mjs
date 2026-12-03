@@ -742,10 +742,12 @@ try{cartography=new CartographyComposer({D,R,S,E,A,getVisit:()=>visitRecord(),sa
   account:['06 · The account','Sleipner, 2023: 106,000 t stored; 658,000 t emitted by the platform’s gas turbines (Norwegian Environment Agency data; Equinor reporting). Stored is not avoided.'],
   time:['05 · The surveys','The public seismic surveys, 1994–2010. Monitoring continued in 2013, 2016 and 2020, but those surveys are not public: the hatched void.'],
   index:['Your places','The places you kept, in the order you connected them.'],
+  section:['Sleipner, in section','A schematic drawn to depth: the sea (about 80 m), the overburden, the mudstone seal, the Utsira Sand with its nine CO₂ layers, and the injection point at 1,012 m. Widths are not to scale. Sources: Chadwick & Eiken 2013; Sleipner 2019 Benchmark Model.'],
+  data:['Layer 9, the computed account','Left: the top of Layer 9 as plate 9 shows it, with the simulated CO₂ (white) and the seismic footprint (green) for the chosen year. Right: the area of the footprint in the survey years (dots) and of the calibrated simulation every year (line), in km². The shaded years were never used in calibration.'],
   reading:['07 · Reading','Three writers the visit read with. Lefebvre, The Production of Space (1991); Barad, Meeting the Universe Halfway (2007); Haraway, Staying with the Trouble (2016).'],
   legend:['Kinds of evidence','Each mark keeps its own kind of evidence: dated records, what I drew, interpreted outlines, computed values, and what is not available.']};
  const hit=(x,y)=>{const L=cartography?.finalSurface?.layout;if(!L||!cartography.artworkReading?.())return null;if(L.disc&&Math.hypot(x-L.disc.cx,y-L.disc.cy)<=L.disc.r)return'disc';
-  for(const k of ['ladder','model','multiples','account','reading','caption','relation','inscription','index','legend','time','layers']){const r=L[k];if(r&&r.w>0&&r.h>0&&x>=r.x&&x<=r.x+r.w&&y>=r.y&&y<=r.y+r.h)return k;}return null;};
+  for(const k of ['section','data','ladder','model','multiples','account','reading','caption','relation','inscription','index','legend','time','layers']){const r=L[k];if(r&&r.w>0&&r.h>0&&x>=r.x&&x<=r.x+r.w&&y>=r.y&&y<=r.y+r.h)return k;}return null;};
  reader?.addEventListener('pointermove',e=>{const b=reader.getBoundingClientRect(),k=hit(e.clientX-b.left,e.clientY-b.top);if(!k||!TIPS[k]||e.buttons){tip.hidden=true;return;}
   tip.querySelector('strong').textContent=TIPS[k][0];tip.querySelector('span').textContent=TIPS[k][1];tip.hidden=false;
   const tw=tip.offsetWidth,th=tip.offsetHeight;tip.style.left=Math.min(window.innerWidth-tw-12,e.clientX+16)+'px';tip.style.top=(e.clientY+16+th>window.innerHeight?e.clientY-th-12:e.clientY+16)+'px';});

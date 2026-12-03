@@ -10,6 +10,7 @@ import {artworkAccounts} from './artwork-accounts.mjs';
 import {paintModelStack,stackFrame,modelLayerOrder,layerSummary,cornerBrackets,formatValue,accountAvailable,MODEL_STACK_SCOPE} from './model-stack.mjs';
 import {azimuthalPoint,selectedGeographyScale} from './landscape-plate.mjs';
 import {paintFieldGeography,paintGlobeGeography,distanceCircle} from './field-atlas.mjs';
+import {Layer9Ground} from './layer9-ground.mjs';
 import {targetDistribution} from './atlas-analysis.mjs';
 import {fitPaperText} from './counterground.mjs';
 import {careReading} from './critical-reading.mjs';
@@ -44,12 +45,63 @@ export function horizonLayout(w,h,{print=false,count=0,emphasis='model',words=fa
   return{width:w,height:h,margin:m,fs,cap,portrait,small,short:false,print,inscription:{x:m,y:head,w:w-2*m,h:questionH-12},disc,atlas:{x:disc.cx-R,y:disc.cy-R,w:2*R,h:2*R},elsewhere:{x:m,y:skyY,w:w-2*m,h:cap*2},horizonY,ground:{x:m,y:horizonY,w:w-2*m,h:groundH},layers:{x:m,y:horizonY,w:w-2*m,h:groundH},rulerX:m+(small?44:62),model,ladder,multiples,caption,time,relation,reflection,index,legend,footer,cols,row,imageRight:w-m,required_height:Math.ceil(footer.y+footer.h)};
  }
  const m=Math.max(22,w*.028),fs=Math.max(12.5,Math.min(18,w/92)),cap=Math.max(9.5,fs-3.5),short=!print&&h<560,head=short?40:print?64:48,footH=short?34:print?58:52,notesH=print?(w>=1400?190:220):0,timeH=short?48:print?96:74,colW=w*(short?.30:.28),colX=w-colW-m,imageRight=colX-m*1.4,groundBottom=h-footH-notesH-timeH,top=head+(short?4:10),avail=Math.max(60,groundBottom-top);
- const skyFrac=emphasis==='relation'?.55:emphasis==='ground'?.40:.46,horizonY=top+avail*skyFrac,R=Math.max(22,Math.min((horizonY-top)/2-cap*.4,w*.19)),cx=Math.max(m+R+w*.03,w*.24),groundH=groundBottom-horizonY,rulerX=m+(short?50:74);
+ const skyFrac=emphasis==='relation'?.56:emphasis==='ground'?.44:.53,horizonY=top+avail*skyFrac,R=Math.max(22,Math.min((horizonY-top)/2-cap*.4,w*.16)),cx=Math.max(m+R+w*.03,w*.24),groundH=groundBottom-horizonY,rulerX=m+(short?50:74);
  const ladderW=short?fs*4.8:fs*5.6,modelW=Math.max(70,Math.min(w*(emphasis==='model'?.23:.20),(imageRight-cx)*.56)),model={x:imageRight-ladderW-modelW,y:horizonY+groundH*(short?.16:.13),w:modelW,h:groundH*(short?.80:.84)},ladder={x:model.x+modelW,y:model.y,w:ladderW,h:model.h};
  const cols=2,row=short?fs*1.55:fs*2.55,inscription={x:colX,y:head,w:colW,h:short?Math.max(70,(groundBottom-head)*.34):Math.max(110,(groundBottom-head)*.25)},index={x:colX,y:0,w:colW,h:Math.max(row,Math.ceil(count/cols)*row)};index.y=groundBottom-index.h;
  const free=Math.max(40,index.y-(inscription.y+inscription.h)-cap*2),relation={x:colX,y:inscription.y+inscription.h+cap,w:colW,h:words?free*.30:0},caption={x:colX,y:relation.y+relation.h+(words?cap*.8:0),w:colW,h:free*.34},multiples={x:colX,y:caption.y+caption.h+cap,w:colW,h:short?0:Math.min(colW/3*.8+cap*4,free*.36)},reflection={x:colX,y:multiples.y+multiples.h+cap*.8,w:colW,h:print?Math.max(0,index.y-cap*1.6-(multiples.y+multiples.h+cap*.8)):0};
- return{width:w,height:h,margin:m,fs,cap,portrait:false,small:false,short,print,inscription,disc:{cx,cy:horizonY-R-cap*.4,r:R},atlas:{x:cx-R,y:horizonY-2*R-cap*.4,w:2*R,h:2*R},elsewhere:{x:cx+R+fs*1.2,y:horizonY-R-cap*2.4,w:Math.max(80,imageRight-(cx+R+fs*1.2)),h:cap*5},horizonY,ground:{x:m,y:horizonY,w:imageRight-m,h:groundH},layers:{x:rulerX,y:horizonY,w:model.x-rulerX,h:groundH},rulerX,model,ladder,multiples,caption,time:{x:m,y:groundBottom,w:w-m,h:timeH},relation,reflection,index,legend:{x:w*(short?.36:.44),y:h-footH-notesH,w:w*(short?.64:.56)-m,h:footH},footer:{x:m,y:h-footH-notesH,w:w-2*m,h:footH+notesH},cols,row,imageRight,required_height:h};
+ return{width:w,height:h,margin:m,fs,cap,portrait:false,small:false,short,print,inscription,disc:{cx,cy:horizonY-R-cap*.4,r:R},atlas:{x:cx-R,y:horizonY-2*R-cap*.4,w:2*R,h:2*R},elsewhere:{x:cx+R+fs*1.2,y:Math.max(top,horizonY-2*R-cap*.4),w:Math.max(80,imageRight-(cx+R+fs*1.2)),h:cap*5},band:(()=>{const x=cx+R+fs*1.6,y=Math.max(top,horizonY-2*R-cap*.4)+cap*5.8,h=horizonY-cap*5.2-y;return{x,y,w:Math.max(0,imageRight-x),h:Math.max(0,h)};})(),horizonY,ground:{x:m,y:horizonY,w:imageRight-m,h:groundH},layers:{x:rulerX,y:horizonY,w:model.x-rulerX,h:groundH},rulerX,model,ladder,multiples,caption,time:{x:m,y:groundBottom,w:w-m,h:timeH},relation,reflection,index,legend:{x:w*(short?.36:.44),y:h-footH-notesH,w:w*(short?.64:.56)-m,h:footH},footer:{x:m,y:h-footH-notesH,w:w-2*m,h:footH+notesH},cols,row,imageRight,required_height:h};
 }
+
+// SLEIPNER IN SECTION / a schematic drawn to depth: sea, overburden, the mudstone seal, the
+// Utsira Sand with its nine CO₂ layers and the injection point. Depths from the sources in
+// FACT_CHECK.md section A; widths are not to scale.
+function paintSleipnerSection(c,d,b,{cap,fs,t,depths,label}){
+ const top=b.y+cap*2.2,bot=b.y+b.h-cap*.4,y=z=>top+(bot-top)*(z<=80?z/80*.12:z<=700?.12+(z-80)/620*.2:.32+(z-700)/400*.68),x0=b.x,size0=Math.max(8.5,cap-1.5);c.font=`${size0}px Inter, sans-serif`;const tw=c.measureText('L9 · 802 M · UNDER THE SEAL').width*1.14+cap*1.2,x1=b.x+Math.max(b.w*.3,Math.min(b.w*.62,b.w-tw)),wx=x0+(x1-x0)*.42;
+ label('section-kicker','SLEIPNER / IN SECTION',b.x,b.y+cap,cap,t.muted);
+ c.save();
+ c.fillStyle=t.interpreted;c.globalAlpha=.13;c.fillRect(x0,y(0),x1-x0,y(80)-y(0));c.globalAlpha=1;
+ c.strokeStyle=t.interpreted;c.lineWidth=.8;c.beginPath();for(let x=x0;x<=x1;x+=4)c.lineTo(x,y(0)+Math.sin(x*.25)*1.2);c.stroke();
+ c.strokeStyle=t.line;c.setLineDash([2,3]);for(let z=200;z<700;z+=100){c.beginPath();c.moveTo(x0,y(z));c.lineTo(x1,y(z));c.stroke();}c.setLineDash([]);
+ c.fillStyle=t.muted;c.globalAlpha=.35;c.fillRect(x0,y(700),x1-x0,y(800)-y(700));c.globalAlpha=1;
+ c.fillStyle=t.reference;c.globalAlpha=.08;c.fillRect(x0,y(800),x1-x0,y(1100)-y(800));c.globalAlpha=1;
+ for(let i=0;i<220;i++){const px=x0+((i*53)%997)/997*(x1-x0),pz=800+((i*131)%991)/991*300;c.fillStyle=t.muted;c.globalAlpha=.25;c.fillRect(px,y(pz),1,1);}c.globalAlpha=1;
+ for(const L of depths){const yy=y(L.mean_depth_m_bsl),half=(x1-x0)*(L.id==='L9'?.36:.16+.12*Math.abs(Math.sin(L.number)));c.strokeStyle=L.id==='L9'?t.authored:t.reference;c.lineWidth=L.id==='L9'?1.8:1.1;c.beginPath();c.moveTo(wx-half*.4,yy);c.lineTo(wx+half,yy);c.stroke();}
+ c.strokeStyle=t.ink;c.lineWidth=1.1;c.beginPath();c.moveTo(wx,y(0)-cap*.9);c.lineTo(wx,y(1012));c.stroke();
+ c.fillStyle=t.ink;c.fillRect(wx-7,y(0)-cap*1.4,14,cap*.5);c.beginPath();c.arc(wx,y(1012),2.6,0,Math.PI*2);c.fill();
+ const size=Math.max(8.5,cap-1.5),lx=x1+cap*.8;
+ const tag=(txt,z,col)=>{d.line(c,x1+2,y(z),lx-3,y(z),t.line,.6);label('section-tag',txt,lx,y(z)+size*.35,size,col||t.muted);};
+ tag('SEA · 80 M',40,t.interpreted);tag('OVERBURDEN · NOT TO SCALE',390);tag('MUDSTONE SEAL',735);tag('L9 · 802 M · UNDER THE SEAL',806,t.authored);tag('UTSIRA SAND · 9 LAYERS',915,t.reference);tag('INJECTION · 1,012 M',1012,t.ink);
+ c.restore();
+ return{x:b.x,y:b.y,w:b.w,h:b.h,scope:'SCHEMATIC_SECTION_DEPTHS_TO_SCALE_WIDTHS_NOT'};
+}
+// LAYER 9 / THE COMPUTED ACCOUNT: the relief of plate 9 and the yearly areas of footprint and simulation.
+let ground3d=null;
+function groundImage(F,year,w,h,tone){
+ if(typeof document==='undefined'||!F?.yearly)return null;
+ try{if(!ground3d){const cv=document.createElement('canvas');ground3d=new Layer9Ground(F,{canvas:cv,readout:{textContent:''}});}
+  ground3d.size={width:w,height:h};ground3d.bare=true;ground3d.year=year;ground3d.render(false);return ground3d.canvas;}catch(e){return null;}
+}
+function paintLayer9Data(c,d,b,{cap,fs,t,year,label}){
+ const F=typeof window!=='undefined'?window.GG_FIELD:null;if(!F)return null;
+ label('data-kicker','LAYER 9 / AREA BY YEAR',b.x,b.y+cap,cap,t.muted);
+ const room=b.h>=150&&b.w>=380,gw=room?Math.min(b.w*.44,b.h*1.25):0,gh=b.h-cap*1.6,img=room?groundImage(F,Math.min(2010,Math.max(1999,year)),gw,gh,t):null;
+ if(img){c.save();c.globalAlpha=.95;c.drawImage(img,b.x,b.y+cap*1.4,gw,gh);c.restore();}
+ // yearly areas: footprint (survey years) against the calibrated simulation (every year).
+ const cx=b.x+(gw?gw+cap*1.2:cap*.4),cw=b.x+b.w-cx,ct=b.y+cap*4,ch=b.h-cap*6.2,Y=F.yearly,years=Y.years,max=1.8,X=yr=>cx+(yr-1999)/11*cw,V=v=>ct+ch-v/max*ch;
+ if(cw<80||ch<40)return{x:b.x,y:b.y,w:b.w,h:b.h};
+ c.save();c.fillStyle=t.authored;c.globalAlpha=.08;c.fillRect(X(2007),ct,X(2010)+4-X(2007),ch);c.globalAlpha=1;
+ c.strokeStyle=t.line;c.lineWidth=.6;for(const v of [0,.5,1,1.5]){c.beginPath();c.moveTo(cx,V(v));c.lineTo(cx+cw,V(v));c.stroke();}
+ c.strokeStyle=t.computed;c.lineWidth=1.4;c.beginPath();years.forEach((yr,i)=>{const px=X(yr),py=V(Y.area_km2[i]);i?c.lineTo(px,py):c.moveTo(px,py);});c.stroke();
+ c.fillStyle=t.interpreted;F.years.forEach((yr,j)=>{c.beginPath();c.arc(X(yr),V(F.area_km2.seismic[j]),3,0,Math.PI*2);c.fill();});
+ c.strokeStyle=t.authored;c.lineWidth=1.2;c.beginPath();c.moveTo(X(year),ct);c.lineTo(X(year),ct+ch);c.stroke();c.restore();
+ const size=Math.max(8.5,cap-1.5);
+ label('data-axis','KM²',cx,ct-size*.5,size,t.muted);for(const yr of [1999,2004,2010])label('data-axis',String(yr),X(yr)-size*1.2,ct+ch+size*1.4,size,t.muted);
+ label('data-axis','FORECAST',X(2007)+2,ct+ch-size*.4,size,t.authored);
+ const ky=b.y+cap*2.5;c.font=`${size}px Inter, sans-serif`;const k2=cx+c.measureText('FOOTPRINT').width*1.15+size*2.2;c.fillStyle=t.interpreted;c.beginPath();c.arc(cx+3,ky-size*.35,2.6,0,Math.PI*2);c.fill();label('data-key','FOOTPRINT',cx+9,ky,size,t.muted);
+ c.strokeStyle=t.computed;c.lineWidth=1.4;c.beginPath();c.moveTo(k2,ky-size*.35);c.lineTo(k2+10,ky-size*.35);c.stroke();label('data-key','SIMULATION',k2+14,ky,size,t.muted);
+ return{x:b.x,y:b.y,w:b.w,h:b.h,scope:'LAYER9_RELIEF_AND_YEARLY_AREAS_FROM_FIELD_DATA'};
+}
+
 export function horizonSurfaceSize(width,{count=0,print=false,words=true,response=true,emphasis='model',portrait=false}={}){
  if(width>=700&&!portrait)return{width,height:print?Math.round(width*.86)+Math.max(0,count-6)*24:Math.round(width*.70),print};
  return{width,height:horizonLayout(width,4000,{print,count,words,response,emphasis}).required_height,print};
@@ -92,8 +144,9 @@ export function paintDwellingHorizon(c,o,data,{width:w,height:h,print=false},dra
  const q=l.inscription;label('kicker',small?'GRAPHIA / SHEET 05':'GRAPHIA / SHEET 05 / A SPECULATIVE SECTION OF THE VISIT',q.x,q.y+cap,cap,capInk);
  const questionReport=fitPaperText(c,d,o.question||composition.question,{x:q.x,y:q.y+cap+10,w:q.w,h:q.h-cap-10},{size:small?30:p?46:l.short?22:print?40:32,min:small?20:p?26:l.short?13:18,face:SERIF,leading:1.08,colour:t.ink});textReports.push({kind:'question',...questionReport});
  // The caption column flows from the measured question; portrait keeps reserved regions.
+ let sectionBox=null,dataBox=null;
  const showIndex=p||l.short,indexTop=showIndex?l.index.y:l.index.y+l.index.h;
- const quiet={...d,text(){}},col=p?null:(()=>{const top=questionReport.y+questionReport.height+cap*2,bottom=indexTop-cap*1.6;let y=top,relation=null;if(relationText){const probe=fitPaperText(c,quiet,relationText,{x:q.x,y:y+cap+8,w:q.w,h:Math.max(cap*2,(bottom-top)*.26)},{size:fs+1,min:10.5,face:SERIF,leading:1.22});relation={x:q.x,y,w:q.w,h:cap+8+probe.height+2};y+=relation.h+cap*1.5;}const rest=Math.max(cap*6,bottom-y),multiH0=l.short?0:Math.min(q.w/3*.8+cap*4,rest*.36),captionH=Math.max(cap*5,Math.min(print?cap*15:cap*10.5,rest-multiH0-(print?rest*.22:0)-cap)),accH=l.short?0:cap*17,multiH=l.short||print?multiH0:0,caption={x:q.x,y,w:q.w,h:captionH},multiples={x:q.x,y:caption.y+caption.h+cap,w:q.w,h:multiH},ry=multiples.y+multiples.h+cap*1.2,reflection=print?{x:q.x,y:ry,w:q.w,h:Math.max(0,bottom-ry)}:{x:q.x,y:bottom,w:q.w,h:0};return{relation:relation||{x:q.x,y,w:q.w,h:0},caption,multiples,reflection};})(),regions=col||{relation:l.relation,caption:l.caption,multiples:l.multiples,reflection:l.reflection};
+ const quiet={...d,text(){}},col=p?null:(()=>{const top=questionReport.y+questionReport.height+cap*2,bottom=indexTop-cap*1.6;let y=top,relation=null;if(relationText){const probe=fitPaperText(c,quiet,relationText,{x:q.x,y:y+cap+8,w:q.w,h:Math.max(cap*2,(bottom-top)*.26)},{size:fs+1,min:10.5,face:SERIF,leading:1.22});relation={x:q.x,y,w:q.w,h:cap+8+probe.height+2};y+=relation.h+cap*1.5;}const rest=Math.max(cap*6,bottom-y),multiH0=l.short?0:Math.min(q.w/3*.8+cap*4,rest*.36),captionH=Math.max(cap*5,Math.min(print?cap*15:cap*10.5,rest-multiH0-(print?rest*.22:0)-cap)),accH=l.short?0:cap*17,multiH=l.short||print?multiH0:0,caption={x:q.x,y,w:q.w,h:captionH},multiples={x:q.x,y:caption.y+caption.h+cap,w:q.w,h:multiH},ry=multiples.y+multiples.h+cap*1.2,reflection={x:q.x,y:bottom,w:q.w,h:0};return{relation:relation||{x:q.x,y,w:q.w,h:0},caption,multiples,reflection};})(),regions=col||{relation:l.relation,caption:l.caption,multiples:l.multiples,reflection:l.reflection};
 
  // 01 ELSEWHERE / the archive as a globe that the visitor can turn. Rings of equal
  // great-circle distance from Sleipner stay true as the globe turns.
@@ -110,6 +163,9 @@ export function paintDwellingHorizon(c,o,data,{width:w,height:h,print=false},dra
  for(const point of geography.points){c.save();for(const [r,a]of [[12,t.glow*.6],[7,t.glow*1.4]]){c.globalAlpha=a;c.fillStyle=point.colour;c.beginPath();c.arc(point.x,point.y,r,0,Math.PI*2);c.fill();}c.restore();}
  registersDrawn.add('archival');if(geography.points.length)registersDrawn.add('composed');
  {const e=l.elsewhere;paintRegisterGlyph(c,'archival',e.x+cap*.55,e.y+cap*.62,cap*1.15,t.archival);label('elsewhere','01  ELSEWHERE / THE WORLD FROM SLEIPNER',e.x+cap*1.45,e.y+cap,cap,t.ink);
+ if(!p&&l.band&&l.band.h>cap*9&&l.band.w>cap*24){const b=l.band,gap=cap*2,sw=Math.min(b.w*.46,Math.max(cap*22,b.h*1.3));
+  sectionBox=paintSleipnerSection(c,d,{x:b.x,y:b.y,w:sw,h:b.h},{cap,fs,t,depths:[...R.layers],label});
+  dataBox=paintLayer9Data(c,d,{x:b.x+sw+gap,y:b.y,w:b.w-sw-gap,h:b.h},{cap,fs,t,year:sheetYear(o),label});}
   if(p&&!composition.places.length)label('empty','No places kept: an open geography.',e.x+cap*1.45,e.y+cap*2.5,cap,capInk);
   if(!p)textReports.push({kind:'elsewhere-note',...fitPaperText(c,d,(composition.places.length?'':'No places kept: an open geography. ')+'A globe you can turn: drag it. Faint marks are on the far side. Rings: 2,000, 5,000 and 10,000 km from Sleipner. Approximate locations; dated sources.',{x:e.x,y:e.y+cap*1.5,w:e.w,h:e.h-cap*1.5},{size:cap,min:9,leading:1.32,colour:capInk})});}
 
@@ -155,7 +211,8 @@ export function paintDwellingHorizon(c,o,data,{width:w,height:h,print=false},dra
  // 2006 footprint carried forward. Its coordinates are the benchmark grid, not the outlines.
  const year=sheetYear(o),F=layer9Data(),mb=l.model,pal={ink:t.ink,muted:capInk,interpreted:t.interpreted,computed:t.computed,authored:t.authored,paper:t.paper,void:t.void};
  c.save();c.globalAlpha=t.glow*.5;c.fillStyle=t.horizon;c.fillRect(mb.x,mb.y,mb.w,mb.h);c.restore();c.save();c.fillStyle=t.paper;c.globalAlpha=.9;c.fillRect(mb.x+1,mb.y+1,mb.w-2,mb.h-2);c.restore();
- const main=paintLayer9Plan(c,mb,{year,palette:pal,pad:Math.max(8,fs*.6),font:SANS});markReports.push(main);modelBoxes.push({...mb,kind:'layer9',role:'main'});
+ const carried=o.modelAccount||'comparison',show={comparison:{footprint:true,simulation:true,persistence:true},computed:{footprint:true,simulation:false,persistence:false},learned:{footprint:false,simulation:true,persistence:false},reference:{footprint:false,simulation:false,persistence:true}}[carried]||{footprint:true,simulation:true,persistence:true};
+ const main=paintLayer9Plan(c,mb,{year,palette:pal,show,pad:Math.max(8,fs*.6),font:SANS});markReports.push(main);modelBoxes.push({...mb,kind:'layer9',role:'main'});
  cornerBrackets(c,mb,t.horizon,{size:Math.max(8,fs*.75),width:1,alpha:.85});registersDrawn.add('computed');registersDrawn.add('interpreted');
  // the ladder reads the overlap of each survey year.
  const lad=l.ladder,ladderReport=[];
@@ -164,7 +221,7 @@ export function paintDwellingHorizon(c,o,data,{width:w,height:h,print=false},dra
   label('ladder-foot','simulation / 2006 map',lad.x+6,mb.y+mb.h+cap*.2,Math.max(9,cap-1),capInk);}
  {const from={x:axisX+5,y:bottomY},to=p?{x:mb.x+mb.w*.3,y:mb.y}:{x:mb.x,y:mb.y+mb.h*.78},ctrl=p?{x:axisX-mb.w*.2,y:(from.y+to.y)/2}:{x:(from.x+to.x)/2,y:Math.max(from.y,to.y)+l.ground.h*.05};c.save();c.globalAlpha=.72;c.strokeStyle=t.authored;c.lineWidth=.8;c.setLineDash([2,5]);c.beginPath();c.moveTo(from.x,from.y);c.quadraticCurveTo(ctrl.x,ctrl.y,to.x,to.y);c.stroke();c.restore();}
  {const top=mb.y-cap*(p?1.2:.9),s=(l.short?'03  ':'03  LAYER 9 / ')+year+' · '+(F?layer9Facts(F,year).role.toUpperCase():'');paintRegisterGlyph(c,'computed',mb.x+cap*.55,top-cap*.36,cap*1.15,t.computed);label('model',s,mb.x+cap*1.45,top,cap,t.ink);
-  const accountText=l.short?'FOOTPRINT · SIMULATION':'SEISMIC FOOTPRINT · CALIBRATED SIMULATION · THE 2006 MAP';c.font=cap+'px '+SANS;
+  const accountText=({computed:'SEISMIC FOOTPRINT ONLY',learned:'CALIBRATED SIMULATION ONLY',reference:'THE 2006 MAP ONLY'})[o.modelAccount]||(l.short?'FOOTPRINT · SIMULATION':'SEISMIC FOOTPRINT · CALIBRATED SIMULATION · THE 2006 MAP');c.font=cap+'px '+SANS;
   const box=s=>({x:mb.x,y:mb.y+mb.h+cap*1.55-cap,width:c.measureText(s).width,height:cap*1.25}),txt=overlaps(box(accountText),timeGeometry.label)?'LAYER 9':accountText,accountY=overlaps(box(txt),timeGeometry.label)?mb.y+mb.h-cap*.45:mb.y+mb.h+cap*1.55;
   label('account',txt,mb.x+(accountY<mb.y+mb.h?cap*.5:0),accountY,cap,t.ink);}
  // three small multiples: the same year, one account each.
@@ -222,7 +279,7 @@ export function paintDwellingHorizon(c,o,data,{width:w,height:h,print=false},dra
  const notes=[LAYER9_NOTES.void,LAYER9_NOTES.coords,'Depth scale broken at '+HORIZON_BREAK_M+' m; footprints sit at exact representative mean depths. Horizon, axis, frames, brackets and connector are authored drawing.','Relations are authored, not transport links. The mesh is a drawing pattern.',LAYER9_NOTES.test,'Panagiotis Kalantzis / 2026 · '+LAYER9_NOTES.data];
  if(print){notes.push('Terms: co2datashare.org/sleipner-2019-benchmark-model/static/license.pdf · Full study: github.com/PanagKalan/geologographia-boundary-conditions');let y=f.y+(p?60:l.short?40:62);for(const s of notes){const rr=fitPaperText(c,d,s,{x:m,y,w:f.w,h:Math.max(12,h-y-4)},{size:p?Math.max(11,fs-3):Math.max(11,fs-4),min:9.5,leading:1.28,colour:capInk});textReports.push({kind:'source',...rr});y+=rr.height+4;}}
  c.restore();
- return{layout:{...l,relation:regions.relation,caption:regions.caption,multiples:regions.multiples,reflection:regions.reflection,account:accountBox,reading:readingBox},drawing:geography,groundPolygons:polygons,reference_depths:depths,depth_scale:{break_m:HORIZON_BREAK_M,floor_m:HORIZON_DEPTH_FLOOR_M,scope:scale.scope},modelBoxes,targetPoints,markReports,distributionReports:[],layer9:{year,ladder:ladderReport,scope:LAYER9_SHEET_SCOPE},textReports,labels,legend,registers:legendKinds,scope:HORIZON_SCOPE,revision:65,tone,
+ return{layout:{...l,relation:regions.relation,caption:regions.caption,multiples:regions.multiples,reflection:regions.reflection,account:accountBox,reading:readingBox,section:sectionBox,data:dataBox},drawing:geography,groundPolygons:polygons,reference_depths:depths,depth_scale:{break_m:HORIZON_BREAK_M,floor_m:HORIZON_DEPTH_FLOOR_M,scope:scale.scope},modelBoxes,targetPoints,markReports,distributionReports:[],layer9:{year,ladder:ladderReport,scope:LAYER9_SHEET_SCOPE},textReports,labels,legend,registers:legendKinds,scope:HORIZON_SCOPE,revision:65,tone,
   print_index:composition.places.map(v=>({ordinal:v.ordinal,name:v.name,country:v.country,source_label:v.source_label})),notes:print?notes:[],source_values_changed:false,
   graphic_meaning:'AUTHORED_SECTION_OF_SEPARATE_ARCHIVAL_INTERPRETED_AND_NUMERICAL_ACCOUNTS_NOT_A_REGISTERED_SUBSURFACE_MODEL'};
 }
