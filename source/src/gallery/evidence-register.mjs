@@ -19,7 +19,7 @@ export function registersFor(state){
  if(route==='passage')return['interpreted','authored'];
  if(route==='layers')return['interpreted'];
  if(route==='model')return['computed'];
- if(route==='evaluation')return state.evaluationPage==='field'?['interpreted','computed','void']:['computed','void'];
+ if(route==='evaluation')return state.evaluationPage==='field'?['interpreted','computed','void']:state.evaluationPage==='surveys'?['interpreted','void']:state.evaluationPage==='climate'?['archival','void']:['computed','interpreted'];
  if(route==='ending')return['archival','interpreted','computed','composed','void'];
  return['authored'];
 }
@@ -30,7 +30,7 @@ export function registerCaption(state){
  if(route==='passage')return'Interpreted outlines and a drawing';
  if(route==='layers')return'Interpreted outlines';
  if(route==='model')return'Results of a computer model';
- if(route==='evaluation')return state.evaluationPage==='field'?'Seismic footprints, a calibrated simulation and what they cannot show':'A recorded test and what it cannot show';
+ if(route==='evaluation')return state.evaluationPage==='field'?'Seismic footprints, a calibrated simulation and what they cannot show':state.evaluationPage==='surveys'?'Seismic footprints and the surveys that are not public':state.evaluationPage==='climate'?'Dated records and what storage does not avoid':'A calibrated simulation, with the footprints it was fitted to';
  if(route==='ending')return'Your map';
  return'A drawing';
 }
