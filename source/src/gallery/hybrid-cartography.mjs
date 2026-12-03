@@ -1,3 +1,4 @@
+import {layer9Data,layer9Facts,sheetYear,LAYER9_NOTES} from './layer9-sheet.mjs';
 import {visitComposition,ATTENTION} from './visitor-tools.mjs';
 import {cartographicPoint} from './cartographic-point.mjs';
 const ink='#27332e',muted='#626e62',paper='#eeeadd',serif='Instrument, Georgia, serif';
@@ -60,7 +61,7 @@ export function paintHybrid(c,o,data,{line,text,lines,boundedLines,referenceShee
  line(c,95,821,2305,821,ink,1);
  text(c,'02 / INTERPRETED GROUND',95,853,15,undefined,ink);text(c,'03 / A MODEL AND ITS LEARNED DOUBLE',1200,853,15,undefined,ink);
  text(c,o.referenceCount+' cut-paper references / '+Math.round(o.spread*100)+'% authored unfolding'+(composition.reference_layer_read?' / read '+composition.reference_layer_read:''),95,883,14,undefined,muted);
- text(c,o.family+' / '+(sample.family?.role||'UNEXPORTED')+' / '+o.time/3600+' MODEL HOURS'+(o.example?' / EXAMPLE':''),1200,883,14,undefined,muted);
+ text(c,('Layer 9 / '+sheetYear(o)+' / '+(layer9Data()?layer9Facts(layer9Data(),sheetYear(o)).role:'')),1200,883,14,undefined,muted);
  referenceSheets(c,R,o,{x:100,y:900,w:1010,h:370});
  line(c,1150,839,1150,1290,'#7f8a7777',.8);
  for(const [i,kind,label]of [[0,'computed','01  PHYSICS MODEL'],[1,'learned','02  MACHINE LEARNING'],[2,'error','03  DIFFERENCE']]){
@@ -78,8 +79,8 @@ export function paintHybrid(c,o,data,{line,text,lines,boundedLines,referenceShee
  if(o.response)boundedLines(c,'After looking: '+o.response,95,1528,1520,2,16,22);
  else if(ATTENTION[lens])text(c,ATTENTION[lens].title,95,1528,18,undefined,muted);
  c.fillStyle=ink;c.fillRect(1695,1365,610,190);
- text(c,'VOID / '+(composition.has_future_request?'YOUR 48 h REQUEST':'24 h / THE EXPERIMENT ENDS HERE'),1720,1400,15,undefined,paper);
- text(c,composition.has_future_request?'OUTSIDE_TRAINED_TIME_DOMAIN':'No later prediction supplied.',1720,1441,18,'monospace',paper);
+ text(c,'VOID / '+(LAYER9_NOTES.void),1720,1400,15,undefined,paper);
+ text(c,LAYER9_NOTES.void,1720,1441,18,'monospace',paper);
  text(c,process?'KEPT PROCESS / '+process.toUpperCase():'A limit belongs to the image.',1720,1488,process?15:28,process?undefined:serif,paper);
  text(c,process?'A reading focus, not a model parameter.':'No future request recorded.',1720,1527,14,undefined,paper);
  // The process focus is a trace in the key, not an invented transported quantity.

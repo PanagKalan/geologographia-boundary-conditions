@@ -187,3 +187,25 @@
  .l9-page{grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr);gap:44px;align-items:start}
 }
 @media (max-width:999px){.l9-ground-canvas{height:min(64vh,520px)}}
+.climate-table{width:100%;border-collapse:collapse;margin:14px 0 12px;font:12.5px/1.45 var(--sans);color:#d9ddd2;break-inside:avoid}
+.climate-table caption{text-align:left;font:11px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#9aa597;padding-bottom:6px}
+.climate-table th,.climate-table td{padding:7px 8px 7px 0;border-bottom:1px solid #edf0dc1f;text-align:left;vertical-align:top}
+.climate-table thead th{font-weight:400;color:#9aa597;font-size:11px}
+.climate-table tbody th{font-weight:400;color:#c5d1bd;max-width:22ch}
+.climate-table td:nth-child(2){font:20px/1.1 var(--serif);color:var(--paper);white-space:nowrap}
+.climate-table tr:nth-child(2) td:nth-child(2){color:#e3b878}
+.climate-quote{margin:18px 0 8px;padding:0 0 0 14px;border-left:1px solid #e3b87866;break-inside:avoid}
+.climate-quote p{font:19px/1.35 var(--serif)!important;color:var(--paper)!important;margin:0 0 8px!important}
+.climate-quote footer{font:11.5px/1.5 var(--sans);color:#9aa597}
+/* plate 5: help to write a relation, from the theory */
+.relation-help{margin:8px 0 6px;font:12px/1.5 var(--sans);color:#c5d1bd}
+.relation-help>summary{cursor:pointer;color:#e3b878;min-height:32px;display:flex;align-items:center}
+.relation-help p{margin:4px 0 8px;color:#9aa597}
+.relation-lenses{display:grid;gap:6px}
+.relation-lenses button{display:block;text-align:left;padding:8px 10px;font:13px/1.35 var(--sans);color:var(--paper);background:none;border:1px solid #edf0dc26;border-radius:2px;cursor:pointer}
+.relation-lenses button:hover,.relation-lenses button:focus-visible{border-color:#e3b878}
+.relation-lenses small{display:block;font:11.5px/1.4 var(--sans);color:#9aa597;margin-top:2px}
+.relation-refs{margin-top:8px}.relation-refs summary{cursor:pointer;color:#9aa597}
+.relation-refs ul{margin:6px 0 0;padding-left:16px;color:#9aa597;font-size:11px;line-height:1.5}
+/* the composer's model-day controls have left the work */
+#map-subviews,#map-field-turn,#map-model-spread-control,#map-point,#map-point-policy,#map-inspect-open,#map-focus-section,#map-target-candidates{display:none!important}

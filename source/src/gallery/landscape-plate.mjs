@@ -1,3 +1,4 @@
+import {layer9Data,layer9Facts,sheetYear,LAYER9_NOTES} from './layer9-sheet.mjs';
 import {visitComposition} from './visitor-tools.mjs';
 import {cartographicPoint} from './cartographic-point.mjs';
 import {carbonMarks} from './carbon-plate.mjs';
@@ -81,7 +82,7 @@ export function paintLandscapePlate(c,o,data,{width:w,height:full,print=false},d
  const g=l.layers;const depths=engravedGround(c,R,o,{...g,h:Math.max(30,g.h-30)},fs,draw);
  draw.text(c,'Interpreted / 802–1034 m bsl',g.x,g.y+g.h-18,Math.max(10,fs-2),undefined,muted);draw.text(c,depths.map(l=>l.id).join(' / '),g.x,g.y+g.h-3,Math.max(10,fs-3),undefined,muted);
  const b=l.model,head=compact?40:48,tail=compact?70:78,boxes=[],targetPoints=[],markReports=[],list=artworkAccounts(o.modelAccount||'comparison');
- draw.text(c,'LOGOS / '+o.family+' / '+(sample.family?.role||'UNEXPORTED')+' / '+o.time/3600+' MODEL h'+(o.example?' / CURATED EXAMPLE':''),b.x,b.y+13,fs-2,undefined,muted);
+ draw.text(c,'LOGOS / '+('Layer 9 / '+sheetYear(o)+' / '+(layer9Data()?layer9Facts(layer9Data(),sheetYear(o)).role:'')),b.x,b.y+13,fs-2,undefined,muted);
  // A shared-camera overprint, with small declared ink registration offsets.
  // Every positive source value remains a mark; present zeros are still flecks.
  const bx={x:b.x,y:b.y+head,w:b.w,h:Math.max(24,b.h-head-tail)},shift=list.length>1?Math.min(10,b.w*.025):0;
@@ -93,14 +94,14 @@ export function paintLandscapePlate(c,o,data,{width:w,height:full,print=false},d
  const legendY=b.y+b.h-tail+17;
  draw.text(c,o.modelAccount==='error'?'Hollow blue: ML lower / filled rust: ML higher':'One mark / one nonzero PV-weighted model target',b.x,legendY,Math.max(10,fs-1),undefined,muted);
  draw.text(c,'Value / radius & opacity / fixed log scale',b.x,legendY+fs+4,Math.max(10,fs-1),undefined,muted);
- if(!compact)draw.text(c,'0–'+(o.modelAccount==='error'?D.scales.error_absolute_maximum:D.scales.value_maximum).toExponential(3)+' / dimensionless',b.x,legendY+2*(fs+4),Math.max(10,fs-1),undefined,muted);
+ if(!compact)draw.text(c,'Layer 9 / 50 m cells, benchmark grid',b.x,legendY+2*(fs+4),Math.max(10,fs-1),undefined,muted);
  const q=l.inscription;draw.line(c,m,q.y-6,w-m,q.y-6,'#53675470',.7);
  draw.text(c,'GRAPHIA / '+(o.lens||composition.reading_lens||'OPEN').toUpperCase()+' / A QUESTION TO CARRY',q.x,q.y+16,fs-2,undefined,muted);
  draw.boundedLines(c,o.question||composition.question,q.x,q.y+48,phone?q.w:q.w*.62,phone?3:compact?2:3,phone?27:compact?25:36,phone?30:compact?29:40,serif);
  if(!phone){const x=q.x+q.w*.67;draw.boundedLines(c,composition.relation_text||o.response||'The geographic relation, interpreted ground and model remain separate accounts. Their arrangement is speculative; no future field is invented.',x,q.y+30,q.w*.33,compact?3:4,fs-1,fs+5);}
  else if(composition.relation_text||o.response)draw.boundedLines(c,composition.relation_text||o.response,q.x,q.y+155,q.w,3,fs,fs+5);
- const footer=h-(phone?57:32);draw.text(c,'Panagiotis Kalantzis / 2026'+(phone?'':' · '+(composition.has_future_request?'48 h requested / unavailable.':'Recorded fields end at 24 h.')),m,footer,phone?10:fs-2,undefined,muted);
- if(phone){draw.text(c,composition.has_future_request?'48 h requested / unavailable.':'Recorded fields end at 24 h.',m,footer+14,10,undefined,muted);draw.boundedLines(c,'Separate spatial registers. Authored relations, not CO₂ routes. Model overprint offsets are graphic.',m,footer+29,w-2*m,2,9,12);}else draw.text(c,'Separate spatial registers / authored relations, not CO₂ routes. Model overprint offsets are graphic.',m,footer+19,fs-3,undefined,muted);
+ const footer=h-(phone?57:32);draw.text(c,'Panagiotis Kalantzis / 2026'+(phone?'':' · '+(LAYER9_NOTES.void)),m,footer,phone?10:fs-2,undefined,muted);
+ if(phone){draw.text(c,LAYER9_NOTES.void,m,footer+14,10,undefined,muted);draw.boundedLines(c,'Separate spatial registers. Authored relations, not CO₂ routes. Model overprint offsets are graphic.',m,footer+29,w-2*m,2,9,12);}else draw.text(c,'Separate spatial registers / authored relations, not CO₂ routes. Model overprint offsets are graphic.',m,footer+19,fs-3,undefined,muted);
  if(print){
   const y=h+27,cols=w<1000?2:4,gap=24,cw=(w-2*m-gap*(cols-1))/cols;draw.line(c,m,y-6,w-m,y-6,'#53675470',.7);draw.text(c,'THE NEGATIVE ATLAS / SELECTED PLACES AND ARCHIVE DATES',m,y+20,fs,undefined,muted);
   if(composition.relation_text)draw.boundedLines(c,composition.relation_text,m,y+58,w-2*m,w<1000?3:2,fs+5,fs+10,serif);
@@ -109,7 +110,7 @@ export function paintLandscapePlate(c,o,data,{width:w,height:full,print=false},d
   if(o.response)draw.boundedLines(c,'After looking: '+o.response,m,y+65+relationSpace+Math.ceil(composition.places.length/cols)*77,w-2*m,4,fs,fs+6);
   const sy=full-92;draw.text(c,'Sleipner-centred spherical azimuthal equidistant geography / approximate archival locators.',m,sy,fs-3,undefined,muted);
   draw.text(c,'The Sleipner Group, Reference Dataset 2019 · Adapted · Ground/model registration unverified.',m,sy+22,fs-3,undefined,muted);
-  draw.text(c,'TEST relative L1: simpler '+(E.metrics.test_L1_baseline*100).toFixed(2)+'% / ML '+(E.metrics.test_L1_ML*100).toFixed(2)+'%. Model agreement, not field validation.',m,sy+44,fs-3,undefined,muted);
+  draw.text(c,LAYER9_NOTES.test,m,sy+44,fs-3,undefined,muted);
   draw.text(c,'Terms: co2datashare.org/sleipner-2019-benchmark-model/static/license.pdf · Complete values and provenance: evidence JSON.',m,sy+66,fs-4,undefined,muted);
  }
  c.restore();return{layout:l,drawing,modelBoxes:boxes,targetPoints,markReports,reference_depths:depths,scope:'VISITOR_COMPOSED_GEOGRAPHIC_GEOLOGICAL_PALIMPSEST',emphasis:o.emphasis,model_account:o.modelAccount,source_values_changed:false,graphic_meaning:'SEPARATE_SPATIAL_ACCOUNTS_WITH_DECLARED_GRAPHIC_INK_REGISTRATION_NOT_CO2_MASS_FLOW_OR_FUTURE'};

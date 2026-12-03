@@ -8,7 +8,7 @@ export const REGISTERS=Object.freeze({
  interpreted:Object.freeze({name:'Interpreted',short:'Interpreted outlines',colour:'#8fd0c4',meaning:'Interpreted footprints of stored CO₂: outlines from the Sleipner 2019 reference dataset, placed at representative depths, and the Layer 9 footprints I picked from the 4D seismic surveys. A footprint is an area, not a volume or a mass.'}),
  computed:Object.freeze({name:'Computed',short:'Computed values',colour:'#f0eee5',meaning:'Numbers from finished computer models: a one-day calculation, a machine-learning imitation of it and a simpler estimate; and a simulation of Layer 9 from 1999 to 2010, calibrated on the seismic surveys of 2001–2006. One point or cell is one model cell.'}),
  composed:Object.freeze({name:'Composed',short:'Composed by you',colour:'#c9e36f',meaning:'The places you choose, the line you write between them and your question. A relation, not a pipeline or a measured flow.'}),
- void:Object.freeze({name:'Void',short:'Not available',colour:'#8b938d',meaning:'Evidence this work does not have, such as a field after 24 model hours or tonnes from an outline. It is never drawn as zero.'})
+ void:Object.freeze({name:'Void',short:'Not available',colour:'#8b938d',meaning:'Evidence this work does not have, such as a survey after 2010 or tonnes from an outline. It is never drawn as zero.'})
 });
 
 // Which registers are present in a given view of the exhibition.

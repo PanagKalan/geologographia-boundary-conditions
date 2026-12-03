@@ -1,3 +1,4 @@
+import {layer9Data,layer9Facts,sheetYear,LAYER9_NOTES} from './layer9-sheet.mjs';
 import {visitComposition} from './visitor-tools.mjs';
 import {cartographicPoint} from './cartographic-point.mjs';
 import {careReading} from './critical-reading.mjs';
@@ -6,7 +7,7 @@ import {carbonMarks} from './carbon-plate.mjs';
 import {printGeography,engravedGround,selectedGeographyScale} from './landscape-plate.mjs';
 
 const paper='#eeeadd',ink='#29433c',muted='#596c60',serif='Instrument, Georgia, serif',sans='Manrope, Arial, sans-serif';
-const inks={computed:'#97533a',learned:'#356e67',reference:'#8c7f43',error:'#416574'};
+const inks={computed:'#356e67',learned:'#97533a',reference:'#8c7f43',error:'#97533a'};
 export function subsurfaceLayout(w,h,{print=false,count=0,emphasis='relation'}={}){
  const portrait=w<700||w<1000&&h>w,m=portrait?Math.max(19,w*.05):w*.033;
  if(portrait){
@@ -43,16 +44,16 @@ export function paintSubsurfaceAtlas(c,o,data,{width:w,height:h,print=false},dra
  const b=l.model,accounts=artworkAccounts(o.modelAccount||'comparison'),header=fs*3.6,tail=p?90:l.short?78:111,box={x:b.x,y:b.y+header,w:b.w,h:Math.max(30,b.h-header-tail)};
  // The blank interval between the two drawings is deliberate: their local
  // coordinates have no verified registration. Overprint shifts are graphic.
- draw.text(c,'03 / THE NUMERICAL IMAGE',b.x,b.y+fs,fs-1,sans,muted);
- draw.text(c,o.family+' / '+o.time/3600+' h / '+(sample.family?.role||'UNEXPORTED')+(o.example?' / CURATED EXAMPLE':''),b.x,b.y+fs*2.5,Math.max(10,fs-2),sans,muted);
+ draw.text(c,'03 / LAYER 9, IN PLAN',b.x,b.y+fs,fs-1,sans,muted);
+ draw.text(c,'Layer 9 / '+sheetYear(o)+' / '+(layer9Data()?layer9Facts(layer9Data(),sheetYear(o)).role:''),b.x,b.y+fs*2.5,Math.max(10,fs-2),sans,muted);
  for(const [i,[kind,label]]of accounts.entries()){
-  const shift=accounts.length>1?(i-1)*Math.min(13,b.w*.035):0,fieldBox={...box,x:box.x+shift,y:box.y-shift*.6},report=carbonMarks(c,{D,S,sample,kind,box:fieldBox,kept},draw);
+  const shift=accounts.length>1?(i-1)*Math.min(13,b.w*.035):0,fieldBox={...box,x:box.x+shift,y:box.y-shift*.6},report=carbonMarks(c,{D,S,sample,kind,box:fieldBox,kept,palette:inks},draw);
   report.print_registration_offset_pixels=[shift,-shift*.6];markReports.push(report);targetPoints.push(...report.targets);modelBoxes.push({...fieldBox,kind});
   const xx=b.x+i*b.w/accounts.length;draw.line(c,xx,b.y+b.h-tail+10,xx+17,b.y+b.h-tail+10,inks[kind],2);draw.text(c,label,xx,b.y+b.h-tail+fs+14,Math.max(10,fs-2),sans,inks[kind]);
  }
  const ly=b.y+b.h-tail+fs*2+21;
- draw.text(c,o.modelAccount==='error'?'○ ML lower / ● ML higher':'One mark / one nonzero numerical target',b.x,ly,Math.max(10,fs-2),sans,muted);
- if(!l.short){draw.text(c,'Fixed log radius & opacity / floor 0.32',b.x,ly+fs+5,Math.max(10,fs-2),sans,muted);draw.text(c,'0–'+(o.modelAccount==='error'?D.scales.error_absolute_maximum:D.scales.value_maximum).toExponential(3)+' / dimensionless',b.x,ly+(fs+5)*2,Math.max(10,fs-3),sans,muted);}
+ draw.text(c,o.modelAccount==='error'?'Line: calibrated simulation':'One cell / 50 by 50 metres',b.x,ly,Math.max(10,fs-2),sans,muted);
+ if(!l.short){draw.text(c,'Filled: footprint / line: simulation / dashed: the 2006 map',b.x,ly+fs+5,Math.max(10,fs-2),sans,muted);draw.text(c,'Layer 9 / 50 m cells, benchmark grid',b.x,ly+(fs+5)*2,Math.max(10,fs-3),sans,muted);}
  const q=l.inscription;if(p)draw.line(c,m,q.y-8,w-m,q.y-8,'#536b5a55',.7);
  draw.text(c,'GRAPHIA / '+(o.lens||composition.reading_lens||'OPEN').toUpperCase()+(composition.process_focus?' · '+composition.process_focus.toUpperCase():''),q.x,q.y+fs,fs-2,sans,muted);
  const questionBlock=wrapped(c,draw,o.question||composition.question,q.x,q.y+fs+(p?48:l.short?42:62),p||l.short?q.w:q.w*.64,p?6:l.short?6:2,p?(w<700?31:48):l.short?29:Math.min(51,w*.035),p?(w<700?36:54):l.short?33:Math.min(55,w*.039),serif);textReports.push({kind:'question',...questionBlock});
@@ -69,10 +70,10 @@ export function paintSubsurfaceAtlas(c,o,data,{width:w,height:h,print=false},dra
  if(!composition.places.length)draw.text(c,'No archival places kept / an open relation',index.x,index.y+fs,fs,sans,muted);
  const fy=h-(print?100:p?103:40);draw.line(c,m,fy-20,w-m,fy-20,'#536b5a55',.7);
  draw.text(c,'What leaves our sight still occupies a place.',m,fy,p?Math.max(17,fs+2):l.short?20:27,serif,ink);
- const absence=composition.has_future_request?'VOID / 48 h requested; no supported image.':'VOID / Recorded model fields end at 24 h.';
+ const absence=LAYER9_NOTES.void;
  draw.text(c,absence,m,fy+fs+12,Math.max(10,fs-2),sans,muted);
  if(p)draw.text(c,'Panagiotis Kalantzis / 2026',m,fy+fs*2+24,Math.max(10,fs-2),sans,muted);
  else draw.text(c,'Authored relation / separate spatial accounts',w*.62,fy+fs+12,Math.max(10,fs-2),sans,muted);
- if(print){draw.text(c,'The Sleipner Group, Reference Dataset 2019 · Adapted. Ground/model registration unverified.',m,h-49,Math.max(11,fs-3),sans,muted);draw.text(c,'TEST relative L1: simpler '+(E.metrics.test_L1_baseline*100).toFixed(2)+'% / ML '+(E.metrics.test_L1_ML*100).toFixed(2)+'% · Model agreement, not field validation.',m,h-29,Math.max(11,fs-3),sans,muted);draw.text(c,'Terms: co2datashare.org/sleipner-2019-benchmark-model/static/license.pdf · Complete values: evidence JSON',m,h-9,Math.max(10,fs-4),sans,muted);}
+ if(print){draw.text(c,LAYER9_NOTES.data,m,h-49,Math.max(11,fs-3),sans,muted);draw.text(c,LAYER9_NOTES.test,m,h-29,Math.max(11,fs-3),sans,muted);draw.text(c,'Terms: co2datashare.org/sleipner-2019-benchmark-model/static/license.pdf · Complete values: evidence JSON',m,h-9,Math.max(10,fs-4),sans,muted);}
  c.restore();return{layout:l,drawing,modelBoxes,targetPoints,markReports,reference_depths:depths,textReports,print_index:composition.places.map(p=>({ordinal:p.ordinal,name:p.name,country:p.country,source_label:p.source_label})),scope:'VISITOR_SUBSURFACE_ATLAS_OF_SEPARATE_ACCOUNTS',revision:58,emphasis:o.emphasis,model_account:o.modelAccount,source_values_changed:false,graphic_meaning:'GEOGRAPHIC_RELATION_AND_INTERPRETED_CUT_WITH_EXACT_NUMERICAL_OVERPRINT_NOT_A_REGISTERED_CARBON_FIELD'};
 }

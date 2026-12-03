@@ -1,3 +1,4 @@
+import {setSheetYear} from './layer9-sheet.mjs';
 import {paintDwellingHorizon} from './horizon-plate.mjs';
 import {paintCartographicMontage} from './cartographic-montage.mjs';
 import {paintCounterground} from './counterground.mjs';
@@ -21,6 +22,7 @@ export function artworkLayout(width,height,emphasis='relation'){
 export {artworkAccounts} from './artwork-accounts.mjs';
 // PNG and SVG share the complete drawing and its chosen emphasis.
 export function paintArtworkSurface(c,o,data,{width,height,print=false},{text,line,boundedLines,referenceSheets,field}){
+ setSheetYear(o);
  if(o.plateStyle==='horizon')return paintDwellingHorizon(c,o,data,{width,height,print},{text,line,boundedLines,referenceSheets,field});
  if(o.plateStyle==='montage')return paintCartographicMontage(c,o,data,{width,height,print},{text,line,boundedLines,referenceSheets,field});
  if(o.plateStyle==='fieldatlas')return paintFieldAtlas(c,o,data,{width,height,print},{text,line,boundedLines,referenceSheets,field});
