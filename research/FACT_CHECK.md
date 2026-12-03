@@ -62,7 +62,6 @@ Every number on plates 8–10 is read from `docs/field-data.js`, written by `sou
 | In the 3D view, the calibration raises or lowers the surface by up to about 30 m within the shown area | `field3d_export.json` (top_benchmark − top_calibrated: +28.0 / −27.0 m in the shown crop) | ✓ checked |
 | Yearly inflow into Layer 9 in the model, e.g. 0.27 Mt in 2008 | `field3d_export.json` (`inflow_Mt`, from MRST co2lab Sleipner data) | ✓ checked |
 | South-western footprint probably Layer 8; leaving it out does not change the ranking | `window_test.json`, `window_scores.json`, `layer8_test.json`; §4.11–4.12 | ✓ checked |
-
 | Plates 6–7: outlines and mean depths of the nine layers | Equinor 2020, *Sleipner 2019 Benchmark Model* (plume boundary polygons), doi:10.11582/2020.00004 | ✓ checked |
 | Plate 8: top of Layer 9 lies about 800 m below sea level in the shown area | `field3d_export.json` (z 770.5–837.8 m) | ✓ checked |
 | Plate 8: CO₂ injected at about 1,010 m and rising to Layer 9 | Chadwick & Noy 2010; Chadwick & Eiken 2013 (injection point ≈1,012 m) | ✓ checked |
