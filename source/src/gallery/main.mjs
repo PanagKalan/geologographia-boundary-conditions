@@ -34,7 +34,7 @@ import {PROCESS_STEPS,PROCESS_WHOLE_STEP,processStep,bindProcessSwipe} from './o
 import {plateFor,plateLabel,plateIndex,plateNumber,PLATES,ACT_NAMES} from './plates.mjs';
 import {CLOSURE_VALUES,closureStage} from './closure-afterlife.mjs';
 import {figureFor} from './plate-figures.mjs';
-import {setHorizonWorldTurn,horizonWorldTurn} from './horizon-plate.mjs';
+import {setHorizonGlobe,horizonGlobe,resetHorizonGlobe} from './horizon-plate.mjs';
 import {EssayInterface} from './essay-interface.mjs';
 import {saveJourney,restoreJourney} from './journey-memory.mjs';
 import {RegisterStrip} from './register-strip.mjs';
@@ -71,8 +71,18 @@ const fieldTest=(()=>{try{const F=window.GG_FIELD,t=new FieldTest(F,{canvas:$('s
  return t;}catch(error){console.error(error);$('survey-reading').setAttribute('data-unavailable','true');return null;}})();
 // plate 8: the surveys, footprint only; plate 9: the computed account, a turned relief of Layer 9.
 const surveysView=(()=>{try{return new FieldTest(window.GG_FIELD,{canvas:$('surveys-canvas'),years:$('surveys-years'),readout:$('surveys-readout'),surveysOnly:true,year:2010});}catch(error){console.error(error);$('surveys-page').setAttribute('data-unavailable','true');return null;}})();
+// plate 08: the footprint area of each survey, as small bars that also choose the year.
+(()=>{const F=window.GG_FIELD,host=$('surveys-areas');if(!F||!host||!surveysView)return;const max=Math.max(...F.area_km2.seismic);
+ host.innerHTML=F.years.map((y,j)=>'<button type="button" data-year="'+y+'" title="'+y+': '+F.area_km2.seismic[j].toFixed(2)+' km²" aria-label="'+y+', footprint '+F.area_km2.seismic[j].toFixed(2)+' square kilometres"><span>'+F.area_km2.seismic[j].toFixed(2)+'</span><i style="height:'+Math.max(2,62*F.area_km2.seismic[j]/max).toFixed(1)+'px"></i><b>'+y+'</b></button>').join('');
+ for(const b of host.querySelectorAll('button')){b.addEventListener('click',()=>{surveysView.year=Number(b.dataset.year);surveysView.render();});b.addEventListener('mouseenter',()=>{$('surveys-note').textContent=b.dataset.year+': the seismic footprint covers '+b.title.split(': ')[1]+'. Click to show that year.';});}
+ surveysView.onRender=v=>{for(const b of host.querySelectorAll('button'))b.setAttribute('aria-pressed',String(v.year==='all'||Number(b.dataset.year)===v.year));};
+})();
+// keys and table rows that explain themselves on hover, focus or tap.
+for(const el of document.querySelectorAll('[data-note]')){const box=el.closest('[data-note-target]'),target=box&&$(box.dataset.noteTarget);if(!target)continue;if(!target.dataset.rest)target.dataset.rest=target.textContent;
+ const show=()=>{target.textContent=el.dataset.note;for(const o of box.querySelectorAll('[data-note]'))o.toggleAttribute('data-active',o===el);};
+ el.addEventListener('mouseenter',show);el.addEventListener('focus',show);el.addEventListener('click',show);if(!el.title)el.title=el.dataset.note;}
 const groundView=(()=>{try{const g=new Layer9Ground(window.GG_FIELD,{canvas:$('ground-canvas'),readout:$('ground-readout'),onChange:g=>syncGround(g)});$('ground-density').textContent=window.GG_FIELD.density_kg_m3.range[0]+'–'+window.GG_FIELD.density_kg_m3.range[1];return g;}catch(error){console.error(error);$('ground-page').setAttribute('data-unavailable','true');return null;}})();
-function syncGround(g=groundView){if(!g)return;$('ground-year').value=String(g.year);$('ground-year-value').textContent=String(g.year);$('ground-mode-co2').setAttribute('aria-pressed',String(g.mode==='co2'));$('ground-mode-uplift').setAttribute('aria-pressed',String(g.mode==='uplift'));$('ground-surface').setAttribute('aria-pressed',String(g.surface==='calibrated'));$('ground-surface').textContent=g.surface==='calibrated'?'Ground as the calibration needed it':'Ground as published';$('ground-survey').setAttribute('aria-pressed',String(g.showSurvey));$('ground-survey').disabled=g.mode==='uplift';}
+function syncGround(g=groundView){if(!g)return;$('ground-year').value=String(g.year);$('ground-year-value').textContent=String(g.year);for(const [id,on] of [['ground-co2',g.showCO2],['ground-survey',g.showSurvey],['ground-change',g.showChange]])$(id).setAttribute('aria-pressed',String(on));$('ground-benchmark').setAttribute('aria-checked',String(g.surface==='benchmark'));$('ground-calibrated').setAttribute('aria-checked',String(g.surface==='calibrated'));$('ground-survey').title=window.GG_FIELD.years.includes(g.year)?'The seismic footprint of '+g.year:'No survey in '+g.year+': the footprint appears in 1999, 2001, 2004, 2006, 2008 and 2010';}
 const players=new Map();
 function play(id,view,years){if(!view)return;const b=$(id);if(players.has(id)){clearInterval(players.get(id));players.delete(id);b.setAttribute('aria-pressed','false');b.textContent='Play';return;}
  b.setAttribute('aria-pressed','true');b.textContent='Pause';let k=view.year===years.at(-1)?0:Math.max(0,years.indexOf(view.year)+1);const step=()=>{if(k>=years.length){clearInterval(players.get(id));players.delete(id);b.setAttribute('aria-pressed','false');b.textContent='Play';return;}view.year=years[k++];view.render();if(view===groundView)syncGround();};step();players.set(id,setInterval(step,reduced?1600:900));}
@@ -103,7 +113,7 @@ function openDialog(id,opener){dialogOpeners.set(id,opener||document.activeEleme
 function closeDialog(id){$(id).close();dialogOpeners.get(id)?.focus({preventScroll:true});}
 function act(action,announce=true){
  if(lastPointView&&state.route==='model'&&state.modelView==='spatial'&&field?.pose)lastPointView={...lastPointView,focus_target_id:field.focusedTarget??null,camera:{...field.pose}};
- try{const restarting=state.route==='ending'&&state.endingPage==='epilogue'&&action.type==='next'||action.type==='restart';state=score.reduce(state,action);if(restarting){processFocus=null;engineeringStep=PROCESS_WHOLE_STEP;mapMade=false;setHorizonWorldTurn(0);desktopModelLayer=0;desktopPointPolicy='nonzero';fieldLayout='apart';lastPointView=null;layerSolo=false;layerSpread=1;desktopTracePresentation='flat';mobileTracePresentation='flat';traceScope='all';tracePin=null;storageGestureMode='rotate';mobileModelLayer=0;storageHintSeen=false;cartography?.resetVisit?.();}render();if(announce){if(action.type==='time')say('Model time '+state.score.t/3600+' hours. Five exported spatial samples; no interpolation.');else if(action.type==='select')say(A.records.find(p=>p.id===action.id).name+' selected. '+state.score.thread.length+' places in your thread.');else say(sceneAccount().title.replace(/\n/g,' '));}return true;}
+ try{const restarting=state.route==='ending'&&state.endingPage==='epilogue'&&action.type==='next'||action.type==='restart';state=score.reduce(state,action);if(restarting){processFocus=null;engineeringStep=PROCESS_WHOLE_STEP;mapMade=false;resetHorizonGlobe();desktopModelLayer=0;desktopPointPolicy='nonzero';fieldLayout='apart';lastPointView=null;layerSolo=false;layerSpread=1;desktopTracePresentation='flat';mobileTracePresentation='flat';traceScope='all';tracePin=null;storageGestureMode='rotate';mobileModelLayer=0;storageHintSeen=false;cartography?.resetVisit?.();}render();if(announce){if(action.type==='time')say('Model time '+state.score.t/3600+' hours. Five exported spatial samples; no interpolation.');else if(action.type==='select')say(A.records.find(p=>p.id===action.id).name+' selected. '+state.score.thread.length+' places in your thread.');else say(sceneAccount().title.replace(/\n/g,' '));}return true;}
  catch(e){say(e.message==='VISITOR_THREAD_LIMIT'?'Your thread has eight places. Undo one selection to add another.':e.message);return false;}
 }
 async function sound(on){const token=++audioEpoch;try{const yes=await window.GG_SOUND.enable(on);if(token!==audioEpoch)return;soundWanted=!!yes;updateSound();}catch{soundWanted=false;updateSound();say('Sound is unavailable. The full work remains available silently.');}}
@@ -136,7 +146,7 @@ function sceneAccount(){
    {title:'From the outlines\nto the pores.',body:'The outlines show where the CO₂ has spread. The enlarged drawing shows how it is held between grains. Neither shows how much CO₂ is stored. The nine outlines keep their own depths.',brief:'The outlines show where the CO₂ has spread; the enlarged drawing shows how it is held between grains. Neither shows how much CO₂ is stored.',action:'See the nine outlines'}
   ][i];
  }
- if(state.route==='layers')return{folio:'LOGOS / INTERPRETED OUTLINES',phase:'logos',title:'Nine interpreted\noutlines.',body:'Each outline is an interpretation, from seismic surveys, of where the CO₂ had spread by 2010 at one depth, between 802 and 1,034 metres below sea level. An outline shows an area, not a volume or an amount of CO₂. The depths are drawn nine times further apart than they are. The computer model that follows is a separate account; it has not been matched to these outlines.',brief:'Each outline shows where the CO₂ has spread at one depth. It is an area, not an amount. The computer model that follows is a separate account.',note:'Nine interpreted outlines / the 2010 plume / depth drawn ×9',action:'See the computer model'};
+ if(state.route==='layers')return{folio:'LOGOS / INTERPRETED OUTLINES',phase:'logos',title:'Nine interpreted\noutlines.',body:'Each outline is an interpretation, from seismic surveys, of where the CO₂ had spread by 2010 at one depth, between 802 and 1,034 metres below sea level. An outline shows an area, not a volume or an amount of CO₂. The depths are drawn nine times further apart than they are. Outlines and depths come from the Sleipner 2019 Benchmark Model (Equinor 2020). The shallowest, L9, is the one the next plates follow survey by survey.',brief:'Each outline shows where the CO₂ has spread at one depth. It is an area, not an amount. The next plates follow L9, survey by survey.',note:'Nine interpreted outlines / the 2010 plume / depth drawn ×9',action:'Follow Layer 9'};
  if(state.route==='model'&&!q.committed)return{folio:'LOGOS / THE COMPUTER MODEL',phase:'logos',title:'Can machine learning\nimitate the model?',body:'A computer model calculates how gas fills the pore space during one model day, from 0 to 24 hours. Machine learning (ML) is trained on earlier results to imitate that calculation. A much simpler estimate is tested too. Both are compared here with the full calculation. These are model results, not measurements at Sleipner, and this edition makes no claim about speed. The model injects 3 to 13 tonnes of CO₂ a day, hundreds of times less than Sleipner: its longest day ends with 13 tonnes, while Sleipner held 13 million tonnes by 2011.',brief:'A computer model calculates how gas fills the pore space over one model day. Machine learning is trained to imitate it; a simpler estimate is tested too. These are model results, at an injection rate hundreds of times lower than Sleipner’s.',note:'Precomputed model results / not measurements in the field',action:'Start at 6 hours'};
  if(state.route==='model'){
   const traces=state.modelView==='traces',body=traces?(q.mlLens==='error'?'How far the ML result is from the full calculation over the model day, as a weighted average error. Nine cases, each with 97 recorded values.':q.mlLens==='peak'?'The largest value in each account over the model day. The three largest values can be in different places.':'The average value of each account over the model day. Solid line: the calculation. Dashed: ML. Dotted: the simpler estimate. Faint lines show the other cases.'):q.t===0?'At 0 hours no gas has entered yet: every value is zero. The first frame with gas is at 6 hours.':state.reading==='error'?'Each point shows the ML result minus the calculation at that model cell. A filled circle means ML is higher; a hollow circle means it is lower.':state.reading==='reference'?'The simpler estimate takes one earlier calculation and scales it to the injection rate used here, without learning. It is compared with the same calculation.':'Each point is one cell of the model. The brighter the point, the higher its value: a model measure of how much of the pore space is filled with gas. Left of the divider is the full calculation; right of it, the ML result. Both use the same positions and the same brightness scale.'+(fieldLayout==='apart'?' The nine model layers are drawn apart, the deepest at the bottom; only the gap between them is added.':'');
@@ -369,15 +379,25 @@ function renderQuestionReading(){
  $('question-care').value=state.care||'time';
  $('question-thread').hidden=!carried||!['passage','layers','model'].includes(state.route);
  const threadKey=reading.question+'|'+state.route;if(threadKey!==questionThreadKey){questionThreadKey=threadKey;$('question-thread').open=false;}
- setText('question-thread-label',reading.label+' / '+reading.question);setText('question-thread-text',reading.question);setText('question-thread-reading',reading[state.route]||'');
+ setText('question-thread-label',reading.label+' / '+reading.question);setText('question-thread-text',reading.question);setText('question-thread-reading',reading[state.route]||'');setText('question-thread-lens',reading.lens);setText('question-thread-ref',reading.lens_ref);
  for(const key of ['question','returning','encountered','limit'])setText('ending-question-'+key,reading[key]);
  exhibitionReturn.render(state,reading,A);
  setText('ending-care-reading',reading.care.text+' '+reading.care.outside);for(const key of ['water','work','time'])$('care-'+key).setAttribute('aria-pressed',String((state.care||'time')===key));
  if($('visitor-response').value!==state.response)$('visitor-response').value=state.response;
  for(const key of ['energy','labour','residue']){$('question-'+key).setAttribute('aria-pressed',String(state.questionFocus===key));$('question-focus-'+key).setAttribute('aria-pressed',String(state.questionFocus===key));}
 }
+// the path of the visit, from the question carried in to what was found; each step says where it can be changed.
+function renderVisitPath(){const host=$('ending-path');if(!host)return;const v=score.record(state),places=(v.atlas_places||[]).map(id=>A.records.find(p=>p.id===id)?.name).filter(Boolean),F=window.GG_FIELD;
+ const steps=[['You began with',v.visitor_question||'no question yet','carried from the start · revise it in Edit map'],
+  ['You connected',places.length?places.join(' → '):'no places','plate 05 · add or remove places on the map'],
+  ['You wrote',v.visitor_relation||'no relation','plate 05'],
+  ['You expected',v.visitor_expectation==='simulation'?'the simulation to forecast better':v.visitor_expectation==='persistence'?'the 2006 map to forecast better':'no expectation','plate 09'],
+  ['The field test found','the 2006 map was closer in 2008 ('+F.overlap.persistence['2008'].toFixed(2)+' against '+F.overlap.calibrated[F.years.indexOf(2008)].toFixed(2)+'); level in 2010','plate 10'],
+  ['The account','106,000 t stored and 658,000 t emitted on the platform, 2023: stored is not avoided','plate 11'],
+  ['Read with','Barad (the apparatus), Lefebvre (conceived space), Haraway (situated knowledge; staying with the trouble)','the theory notes on plates 08–11']];
+ host.replaceChildren(...steps.map(([k,val,where])=>{const li=document.createElement('li'),b=document.createElement('b'),sp=document.createElement('span'),sm=document.createElement('small');b.textContent=k;sp.textContent=val;sm.textContent=where;li.append(b,sp,sm);return li;}));}
 function renderEndingPreview(){
- const visible=state.route==='ending';$('ending-preview').hidden=!visible;
+ const visible=state.route==='ending';if(visible)renderVisitPath();$('ending-preview').hidden=!visible;
  if(!visible||!cartography)return;
  const visit=visitRecord(),key=JSON.stringify([visit.model_family,visit.last_supported_spatial_seconds,visit.atlas_places,visit.visitor_question,visit.attention,visit.inspected_target,visit.encountered_limits,visit.visitor_response,visit.visitor_relation,visit.care,window.innerWidth,window.innerHeight,cartography.options]);
  if(key!==endingPreviewKey){endingPreviewKey=key;cartography.preview($('ending-preview-canvas'),{family:visit.model_family,time:visit.last_supported_spatial_seconds??visit.last_supported_model_seconds});}
@@ -633,8 +653,8 @@ window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',
 for(const kind of ['simulation','persistence'])on('wager-'+kind,'click',()=>{act({type:'guess',value:kind},false);say('Your expectation: '+(kind==='simulation'?'the calibrated simulation.':'the 2006 survey, unchanged.'));});
 on('surveys-play','click',()=>play('surveys-play',surveysView,window.GG_FIELD.years));on('ground-play','click',()=>play('ground-play',groundView,window.GG_FIELD.yearly.years));
 on('ground-year','input',()=>groundView?.setYear(Number($('ground-year').value)));
-on('ground-mode-co2','click',()=>groundView?.set('mode','co2'));on('ground-mode-uplift','click',()=>groundView?.set('mode','uplift'));
-on('ground-surface','click',()=>groundView?.set('surface',groundView.surface==='calibrated'?'benchmark':'calibrated'));on('ground-survey','click',()=>groundView?.set('showSurvey',!groundView.showSurvey));
+on('ground-co2','click',()=>groundView?.set('showCO2',!groundView.showCO2));on('ground-change','click',()=>groundView?.set('showChange',!groundView.showChange));on('ground-zoom-in','click',()=>groundView?.zoomBy(1.2));on('ground-zoom-out','click',()=>groundView?.zoomBy(1/1.2));on('ground-reset','click',()=>groundView?.resetView());
+on('ground-benchmark','click',()=>groundView?.set('surface','benchmark'));on('ground-calibrated','click',()=>groundView?.set('surface','calibrated'));on('ground-survey','click',()=>groundView?.set('showSurvey',!groundView.showSurvey));
 for(const b of document.querySelectorAll('.l9-void-years button[data-void]'))b.addEventListener('click',()=>{beginSound();laterSurvey(Number(b.dataset.void),b);});
 on('void-return','click',()=>{act({type:'return'},false);closeDialog('void-dialog');});on('void-ending','click',()=>{$('void-dialog').close();act({type:'return'},false);go('ending');makeCartography($('ending-map'));});on('void-mute','click',()=>void sound(false),false);
 $('void-dialog').addEventListener('cancel',e=>{e.preventDefault();act({type:'return'},false);closeDialog('void-dialog');});
@@ -668,13 +688,36 @@ try{focusView=new FocusView({beforeLayout:active=>engine?.setFocusViewport?.(act
  // the pore readings name the matter literally (the view's own module is unchanged).
  const poreSelect=poreView.select.bind(poreView);poreView.select=feature=>{poreSelect(feature);if(PORE_READINGS[feature])setText('pore-selection',PORE_READINGS[feature]);};}catch(e){initializationFailure('expanded-view',e);say('The expanded view is unavailable. The main scene remains available.');}
 try{cartography=new CartographyComposer({D,R,S,E,A,getVisit:()=>visitRecord(),save:saveFile,onSelectPlace:id=>act({type:'select',id}),onUndoPlace:()=>act({type:'undo'}),choosePlaces:()=>openPlaces($('map-choose-place')),restorePlaces:ids=>{if(!state.score.thread.length)for(const id of ids)act({type:'select',id},false);}});}catch(e){initializationFailure('cartography',e);$('map-status').textContent='Cartographic rendering unavailable: '+e.message;}
-// drag the world disc on the map to turn it around Sleipner (a paper disc on a pin).
+// drag the globe on the map to turn it in three dimensions; double-click returns it to Sleipner.
 {const reader=$('map-reading-canvas');let turning=null,queued=false;
  const repaint=()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;cartography?.render?.();});};
- reader?.addEventListener('pointerdown',e=>{const d=cartography?.finalSurface?.layout?.disc;if(!d||!cartography.artworkReading?.())return;const b=reader.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;if(Math.hypot(x-d.cx,y-d.cy)>d.r)return;turning={a:Math.atan2(y-d.cy,x-d.cx),start:horizonWorldTurn(),d,b};},true);
- window.addEventListener('pointermove',e=>{if(!turning)return;const {d,b}=turning,a=Math.atan2(e.clientY-b.top-d.cy,e.clientX-b.left-d.cx);setHorizonWorldTurn(turning.start+a-turning.a);repaint();});
- for(const type of ['pointerup','pointercancel'])window.addEventListener(type,()=>{turning=null;});
- reader?.setAttribute('title','Drag the world disc to turn it around Sleipner.');}
+ const onGlobe=e=>{const d=cartography?.finalSurface?.layout?.disc;if(!d||!cartography.artworkReading?.())return null;const b=reader.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;return Math.hypot(x-d.cx,y-d.cy)<=d.r?{d,b}:null;};
+ reader?.addEventListener('pointerdown',e=>{const g=onGlobe(e);if(!g)return;turning={x:e.clientX,y:e.clientY,view:horizonGlobe(),r:g.d.r};reader.style.cursor='grabbing';},true);
+ window.addEventListener('pointermove',e=>{if(!turning)return;const k=90/Math.max(40,turning.r);setHorizonGlobe({lon:turning.view.lon-(e.clientX-turning.x)*k,lat:turning.view.lat+(e.clientY-turning.y)*k});repaint();});
+ for(const type of ['pointerup','pointercancel'])window.addEventListener(type,()=>{if(turning)reader.style.cursor='';turning=null;});
+ reader?.addEventListener('dblclick',e=>{if(!onGlobe(e))return;resetHorizonGlobe();repaint();},true);
+ reader?.setAttribute('title','Drag the globe to turn it; double-click to return to Sleipner.');}
+// every part of the sheet explains itself under the pointer.
+{const reader=$('map-reading-canvas'),tip=$('map-tip');
+ const TIPS={
+  disc:['01 · The world from Sleipner','The archive’s places on a globe. Your kept places are numbered; your relations are the curves. Faint marks are on the far side. Drag to turn it; double-click to return to Sleipner.'],
+  inscription:['Your question','The question you carried from the start of the visit. Revise it in Edit map.'],
+  relation:['Your relation','What you wrote about how the kept places are connected.'],
+  layers:['02 · Nine interpreted outlines','Where the CO₂ had spread by 2010, at nine depths from 802 to 1,034 m below sea level (Sleipner 2019 Benchmark Model, Equinor 2020). Depth is drawn ×9. Your reading’s layer is marked.'],
+  model:['03 · Layer 9 in plan','The year you chose. Green: the seismic footprint. White line: the calibrated simulation. Amber dashed: the 2006 map, kept unchanged. Change the year in Edit map.'],
+  ladder:['Overlap by year','Shared area divided by combined area; 1 is a perfect match. In 2008 the simulation scored 0.49 and the 2006 map 0.69; in 2010, 0.47 and 0.48.'],
+  multiples:['04 · Three accounts of one year','What the echoes recorded, what the simulation computed, what the last map assumed. None of them is the ground.'],
+  caption:['04 · The field test','The finding in words: calibrated, the simulation did not forecast the plume better than the last survey.'],
+  account:['06 · The account','Sleipner, 2023: 106,000 t stored; 658,000 t emitted by the platform’s gas turbines (Norwegian Environment Agency data; Equinor reporting). Stored is not avoided.'],
+  time:['05 · The surveys','The public seismic surveys, 1994–2010. Monitoring continued in 2013, 2016 and 2020, but those surveys are not public: the hatched void.'],
+  index:['Your places','The places you kept, in the order you connected them.'],
+  legend:['Kinds of evidence','Each mark keeps its own kind of evidence: dated records, what I drew, interpreted outlines, computed values, and what is not available.']};
+ const hit=(x,y)=>{const L=cartography?.finalSurface?.layout;if(!L||!cartography.artworkReading?.())return null;if(L.disc&&Math.hypot(x-L.disc.cx,y-L.disc.cy)<=L.disc.r)return'disc';
+  for(const k of ['ladder','model','multiples','account','caption','relation','inscription','index','legend','time','layers']){const r=L[k];if(r&&r.w>0&&r.h>0&&x>=r.x&&x<=r.x+r.w&&y>=r.y&&y<=r.y+r.h)return k;}return null;};
+ reader?.addEventListener('pointermove',e=>{const b=reader.getBoundingClientRect(),k=hit(e.clientX-b.left,e.clientY-b.top);if(!k||!TIPS[k]||e.buttons){tip.hidden=true;return;}
+  tip.querySelector('strong').textContent=TIPS[k][0];tip.querySelector('span').textContent=TIPS[k][1];tip.hidden=false;
+  const tw=tip.offsetWidth,th=tip.offsetHeight;tip.style.left=Math.min(window.innerWidth-tw-12,e.clientX+16)+'px';tip.style.top=(e.clientY+16+th>window.innerHeight?e.clientY-th-12:e.clientY+16)+'px';});
+ reader?.addEventListener('pointerleave',()=>{tip.hidden=true;});}
 if(['#atlas','#motion-check'].includes(window.location.hash))state=score.reduce(state,{type:'route',value:'atlas'});else if(window.location.hash==='#sleipner')state=score.reduce(state,{type:'route',value:'passage'});
 else if(window.location.hash==='#ml')state=score.reduce(state,{type:'route',value:'model'});
 render();if(restoredJourney)say('Your visit has been restored. '+sceneAccount().title.replaceAll('\n',' '));document.fonts?.ready.then(()=>{render();if(cartography?.dialog.open)cartography.render();});

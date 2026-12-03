@@ -12,12 +12,13 @@ export const RELATION_STARTS=Object.freeze({
 });
 // sentence beginnings from the theory the work reads with; the visitor finishes them.
 export const RELATION_LENSES=Object.freeze([
- {key:'lefebvre',who:'Lefebvre',idea:'produced space',gloss:'Space is made by practices, plans and lived meanings, not simply found.',start:'These places produce a space where ',cite:'Lefebvre, Henri. The Production of Space. Translated by Donald Nicholson-Smith. Oxford: Blackwell, 1991.'},
- {key:'parikka',who:'Parikka',idea:'the geology of media',gloss:'Every screen and network rests on minerals, energy and labour.',start:'Behind these places are the minerals, energy and work of ',cite:'Parikka, Jussi. A Geology of Media. Minneapolis: University of Minnesota Press, 2015.'},
- {key:'barad',who:'Barad',idea:'the apparatus',gloss:'How we observe helps decide what becomes visible.',start:'What I can know of these places depends on ',cite:'Barad, Karen. Meeting the Universe Halfway. Durham: Duke University Press, 2007.'},
- {key:'nixon',who:'Nixon',idea:'slow violence',gloss:'Harm that is gradual and out of sight is easily left out of the account.',start:'The harm here is slow and out of sight: ',cite:'Nixon, Rob. Slow Violence and the Environmentalism of the Poor. Cambridge, MA: Harvard University Press, 2011.'},
- {key:'haraway',who:'Haraway',idea:'staying with the trouble',gloss:'Living well means staying with damaged places, not escaping them.',start:'Someone will have to stay with ',cite:'Haraway, Donna J. Staying with the Trouble: Making Kin in the Chthulucene. Durham: Duke University Press, 2016.'}
+ {key:'lefebvre',who:'Lefebvre',idea:'Produced space',gloss:'Space is made by use, by plans and by what it means to people, not simply found.',template:'These places produce a space for {obj}, but ',cite:'Lefebvre, Henri. The Production of Space. Translated by Donald Nicholson-Smith. Oxford: Blackwell, 1991.'},
+ {key:'parikka',who:'Parikka',idea:'The geology of media',gloss:'Every screen and network rests on minerals, energy and labour.',template:'These places depend on {obj}, which ',cite:'Parikka, Jussi. A Geology of Media. Minneapolis: University of Minnesota Press, 2015.'},
+ {key:'barad',who:'Barad',idea:'The apparatus',gloss:'How we observe helps decide what becomes visible.',template:'What I can know of {obj} here depends on ',cite:'Barad, Karen. Meeting the Universe Halfway. Durham: Duke University Press, 2007.'},
+ {key:'nixon',who:'Nixon',idea:'Slow violence',gloss:'Harm that is gradual and out of sight is easily left out of the account.',template:'For {obj}, the harm here is slow and out of sight: ',cite:'Nixon, Rob. Slow Violence and the Environmentalism of the Poor. Cambridge, MA: Harvard University Press, 2011.'},
+ {key:'haraway',who:'Haraway',idea:'Staying with the trouble',gloss:'Living well means staying with damaged places, not escaping them.',template:'Someone will have to stay with {obj} after ',cite:'Haraway, Donna J. Staying with the Trouble: Making Kin in the Chthulucene. Durham: Duke University Press, 2016.'}
 ]);
+export const RELATION_OBJECTS=Object.freeze(['the people who work there','the sea and the seabed','the energy they consume','those who come after','the communities nearby','the rock that holds the CO₂']);
 // the closure readings, literal and sourced.
 export const CLOSURE_READINGS=Object.freeze([
  {title:'Injecting: the installation works.',body:'CO₂ separated from the gas goes down the well into the porous rock. Platform, well and rock form one installation.',scope:'An imagined scene, with no closure date or forecast.'},
@@ -42,16 +43,25 @@ export function spatialReading(s,{reveal=.7,withdrawal=0,step=0}={}){
  if(s.route==='model')return{kind:'COMPUTED VALUES / THE COMPUTER MODEL',title:s.reading==='error'?'Reading a difference.':s.reading==='reference'?'A simpler estimate.':'Three accounts of the same cells.',body:s.reading==='error'?'Blue hollow marks: ML is lower than the calculation. Warm filled marks: ML is higher. Brightness shows the size of the difference on its own fixed scale.':s.reading==='reference'?'The simpler estimate scales one earlier calculation to this injection rate. It is compared with the same calculation as ML.':'The full calculation gives a value for each model cell. ML imitates these values; the simpler estimate is a second comparison. All three use the same positions, camera and brightness scale.',scope:'Model coordinates / depth drawn ×4 / not matched to the interpreted outlines.',memory:'Being close to a calculation does not prove that storage is safe or show its full climate cost.'};
  // at the grain the critique is literal. Heidegger is paraphrased, not quoted (sources in the ideas).
  if(s.route==='passage')return{kind:'INTERPRETED AND DRAWN / FROM THE SEA TO THE GRAIN',title:s.score.traceProgress<.4?'From the archive to one store.':s.score.traceProgress<.65?'Storage happens in pore space.':'The rock becomes a store.',body:s.score.traceProgress<.4?(s.relation||'The visit narrows from the world archive to Sleipner. Beneath this sea, the drawing passes nine interpreted outlines at different depths.'):s.score.traceProgress<.65?'At the scale of the rock, grains leave small spaces between them. The close-up drawing shows rock, salt water and CO₂ symbols.':'The spaces between grains now hold CO₂. The philosopher Martin Heidegger warned that modern technology tends to see the Earth only as a stock of resources, kept ready for use. Here even the space inside rock becomes such a resource.',scope:'Drawn light and CO₂ symbols. The pore detail is enlarged; no measured flow or amount is shown.',memory:'An image of storage leaves out the energy used and the long-term obligations.'};
- return{kind:'INTERPRETED OUTLINES',title:'One outline at a time.',body:'Each outline has an ID from L1, the deepest, to L9, the shallowest, and a representative depth below sea level. Spreading the drawing apart only changes the spacing.',scope:'Depth drawn ×9. These outlines are not matched to the computer model.',memory:'The next account is a computer model, with a different geometry and different limits.'};
+ return{kind:'INTERPRETED OUTLINES',title:'One outline at a time.',body:'Each outline has an ID from L1, the deepest, to L9, the shallowest, and a representative depth below sea level. Spreading the drawing apart only changes the spacing.',scope:'Depth drawn ×9. Outlines and mean depths: Sleipner 2019 Benchmark Model (Equinor 2020).',memory:'The next account is a computer model, with a different geometry and different limits.'};
 }
 export class SpatialEssay{
  constructor({relation,returnToAtlas}){
   this.$=id=>document.getElementById(id);this.relation=relation;
   this.$('visitor-relation').addEventListener('input',()=>relation(this.$('visitor-relation').value,'VISITOR_AUTHORED_TEXT'));
   for(const key of Object.keys(RELATION_STARTS)){this.$('relation-'+key).setAttribute('aria-label','Use a starting point about '+key);this.$('relation-'+key).addEventListener('click',()=>relation(RELATION_STARTS[key],'VISITOR_KEPT_CURATORIAL_RELATION',key));}
-  const box=this.$('relation-lenses');if(box){box.innerHTML=RELATION_LENSES.map(l=>'<button type="button" data-lens="'+l.key+'"><strong>'+l.who+'</strong> · '+l.idea+'<small>'+l.gloss+'</small></button>').join('');
-   this.$('relation-lens-refs').innerHTML=RELATION_LENSES.map(l=>'<li>'+l.cite+'</li>').join('');
-   for(const b of box.querySelectorAll('button[data-lens]'))b.addEventListener('click',()=>{const l=RELATION_LENSES.find(x=>x.key===b.dataset.lens),t=this.$('visitor-relation'),now=t.value.trim(),text=(now?now+' ':'')+l.start;if([...text].length>180)return;t.value=text;relation(text,'VISITOR_KEPT_CURATORIAL_RELATION');t.focus();t.setSelectionRange(text.length,text.length);});}
+  const box=this.$('relation-lenses');if(box){let lens=null,obj=RELATION_OBJECTS[0];
+   const objs=this.$('relation-objects'),preview=this.$('relation-preview'),use=this.$('relation-use'),gloss=this.$('relation-gloss');
+   box.innerHTML=RELATION_LENSES.map(l=>'<button type="button" data-lens="'+l.key+'" aria-pressed="false"><strong>'+l.idea+'</strong><span>'+l.who+'</span></button>').join('');
+   objs.innerHTML=RELATION_OBJECTS.map((o,i)=>'<button type="button" data-obj="'+i+'" aria-pressed="'+(i===0)+'">'+o+'</button>').join('');
+   this.$('relation-lens-refs').innerHTML=RELATION_LENSES.map(l=>'<li><strong>'+l.who+'</strong>: '+l.gloss+' '+l.cite+'</li>').join('');
+   const sentence=()=>lens?lens.template.replace('{obj}',obj):'';
+   const show=()=>{for(const b of box.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.lens===lens?.key));for(const b of objs.querySelectorAll('button'))b.setAttribute('aria-pressed',String(RELATION_OBJECTS[Number(b.dataset.obj)]===obj));
+    gloss.textContent=lens?lens.who+': '+lens.gloss:'Choose a way of looking.';preview.textContent=lens?sentence()+'…':'';use.disabled=!lens;};
+   for(const b of box.querySelectorAll('button[data-lens]'))b.addEventListener('click',()=>{lens=RELATION_LENSES.find(x=>x.key===b.dataset.lens);show();});
+   for(const b of objs.querySelectorAll('button[data-obj]'))b.addEventListener('click',()=>{obj=RELATION_OBJECTS[Number(b.dataset.obj)];show();});
+   use.addEventListener('click',()=>{if(!lens)return;const t=this.$('visitor-relation'),text=sentence();if([...text].length>180)return;t.value=text;relation(text,'VISITOR_KEPT_CURATORIAL_RELATION');t.focus();t.setSelectionRange(text.length,text.length);});
+   show();}
   this.$('spatial-memory-return').addEventListener('click',returnToAtlas);
  }
  render(s,display,A){
@@ -60,7 +70,7 @@ export class SpatialEssay{
   $('stage').setAttribute('data-spatial',String(active));$('spatial-register').hidden=!active;
   $('spatial-note').hidden=!active||s.route==='atlas'&&places.length>0;
   if(s.route==='opening'&&s.score.chapter===4&&globalThis.window?.innerWidth>=1000&&globalThis.window?.innerHeight<=760)r.body=['The CO₂ is separated from the natural gas, which continues on its way.','The compressed CO₂ goes from the separation equipment to the injection well.','The well carries the CO₂ into the spaces between rock grains, deep below the seabed.','Repeated surveys are compared with earlier ones to follow where the CO₂ goes.','Separate (1), transport (2), inject (3), monitor (4): one process. The gas is still produced and used.'][display.step||0];
-  if(s.route==='layers'){r.title='An outline is not a volume.';r.body='The warm outline is the one selected. Its depth is shown below. The drawing gives no thickness and no upper or lower boundary of the CO₂.';r.scope='The mesh is a drawing pattern inside the outline. Not matched to the computer model.';}
+  if(s.route==='layers'){r.title='An outline is not a volume.';r.body='The warm outline is the one selected. Its depth is shown below. The drawing gives no thickness and no upper or lower boundary of the CO₂.';r.scope='The mesh is a drawing pattern inside the outline, not measured detail.';}
   for(const [id,value]of [['kind',r.kind],['body',r.body],['scope',r.scope]])$('spatial-note-'+id).textContent=value;$('spatial-note-title').replaceChildren(...plainHeading(document,r.title));
   $('relation-writing').hidden=s.score.thread.length<2;
   if($('visitor-relation').value!==(s.relation||''))$('visitor-relation').value=s.relation||'';

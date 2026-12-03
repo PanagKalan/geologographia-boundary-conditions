@@ -198,14 +198,96 @@
 .climate-quote p{font:19px/1.35 var(--serif)!important;color:var(--paper)!important;margin:0 0 8px!important}
 .climate-quote footer{font:11.5px/1.5 var(--sans);color:#9aa597}
 /* plate 5: help to write a relation, from the theory */
-.relation-help{margin:8px 0 6px;font:12px/1.5 var(--sans);color:#c5d1bd}
-.relation-help>summary{cursor:pointer;color:#e3b878;min-height:32px;display:flex;align-items:center}
-.relation-help p{margin:4px 0 8px;color:#9aa597}
-.relation-lenses{display:grid;gap:6px}
-.relation-lenses button{display:block;text-align:left;padding:8px 10px;font:13px/1.35 var(--sans);color:var(--paper);background:none;border:1px solid #edf0dc26;border-radius:2px;cursor:pointer}
-.relation-lenses button:hover,.relation-lenses button:focus-visible{border-color:#e3b878}
-.relation-lenses small{display:block;font:11.5px/1.4 var(--sans);color:#9aa597;margin-top:2px}
-.relation-refs{margin-top:8px}.relation-refs summary{cursor:pointer;color:#9aa597}
+.relation-help{margin:12px 0 8px;padding:12px;border:1px solid #edf0dc26;border-radius:2px;font:12px/1.5 var(--sans);color:#c5d1bd}
+.relation-help-title{margin:0 0 6px;font:11px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#e3b878}
+.relation-steps{list-style:none;margin:8px 0 6px;padding:0}.relation-steps li,.relation-steps-3{margin:8px 0 6px;color:#d9ddd2;font-size:12.5px}
+.relation-steps span,.relation-steps-3 span{display:inline-grid;place-items:center;width:18px;height:18px;margin-right:6px;border:1px solid #e3b87899;border-radius:50%;font-size:10.5px;color:#e3b878}
+.relation-lenses,.relation-objects{display:flex;flex-wrap:wrap;gap:6px}
+.relation-lenses button,.relation-objects button{min-height:34px;padding:5px 10px;text-align:left;font:12.5px/1.25 var(--sans);color:var(--paper);background:none;border:1px solid #edf0dc33;border-radius:16px;cursor:pointer}
+.relation-lenses button span{display:block;font-size:10.5px;color:#9aa597}
+.relation-lenses button:hover,.relation-objects button:hover{border-color:#e3b878}
+.relation-lenses button[aria-pressed=true],.relation-objects button[aria-pressed=true]{background:#e3b878;border-color:#e3b878;color:#0b0c0c}
+.relation-lenses button[aria-pressed=true] span{color:#3a3020}
+.relation-gloss{margin:6px 0 0;color:#9aa597;font-size:12px;min-height:18px}
+.relation-preview{margin:6px 0 8px;padding:8px 10px;min-height:20px;font:15px/1.35 var(--serif);color:var(--paper);background:#edf0dc0d;border-radius:2px}
+.relation-preview:empty{display:none}
+.relation-use{min-height:36px;padding:0 14px;font:13px var(--sans);color:#0b0c0c;background:var(--paper);border:0;border-radius:2px;cursor:pointer}
+.relation-use:disabled{opacity:.35;cursor:default}
+.relation-refs{margin-top:10px}.relation-refs summary{cursor:pointer;color:#9aa597}
 .relation-refs ul{margin:6px 0 0;padding-left:16px;color:#9aa597;font-size:11px;line-height:1.5}
 /* the composer's model-day controls have left the work */
 #map-subviews,#map-field-turn,#map-model-spread-control,#map-point,#map-point-policy,#map-inspect-open,#map-focus-section,#map-target-candidates{display:none!important}
+.reading-cite{margin:.6em 0 0;padding-left:.7em;border-left:2px solid rgba(35,126,148,.55);font-size:.86em;line-height:1.45;font-style:italic;opacity:.92}
+.reading-cite cite{display:block;margin-top:.3em;font-style:normal;font-size:.9em;opacity:.78}
+/* plate 08: legend, notes, area by year */
+.l9-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 0;font:12px var(--sans);color:#c5d1bd}
+.l9-legend span{display:inline-flex;align-items:center;gap:7px;cursor:help;border-bottom:1px dotted #edf0dc40;padding-bottom:2px}
+.l9-legend span:hover,.l9-legend span:focus-visible{color:var(--paper);border-bottom-color:#8fd0c4;outline:none}
+.l9-legend .sw{display:inline-block;width:14px;height:10px}
+.l9-legend .sw.seismic{background:linear-gradient(90deg,#8fd0c455,#8fd0c4)}
+.l9-legend .sw.ramp{width:30px;background:linear-gradient(90deg,#1c4f42,#358673,#86c7b0,#bdeedd)}
+.l9-legend .sw.bar{width:22px;height:5px;border:1px solid #d9ddd2;border-top:0}
+.l9-legend .sw.cross{width:auto;height:auto;font:14px/1 var(--sans);color:#d9ddd2}
+.l9-legend-note{min-height:3.1em;margin:6px 0 0!important;padding-left:10px;border-left:2px solid #8fd0c466;font:12.5px/1.5 var(--sans)!important;color:#c5d1bd!important}
+.l9-all{border-style:dashed!important}
+.l9-areas{margin:12px 0 0}
+.l9-areas-title{margin:0 0 6px!important;font:11px/1.4 var(--sans)!important;letter-spacing:.08em;text-transform:uppercase;color:#9aa597!important}
+.l9-areas-bars{display:flex;align-items:flex-end;gap:6px;height:78px}
+.l9-areas-bars button{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;height:100%;padding:0;background:none;border:0;cursor:pointer;color:#9aa597;font:10.5px var(--sans)}
+.l9-areas-bars button i{display:block;background:#8fd0c466;min-height:2px;transition:background .15s}
+.l9-areas-bars button b{font-weight:400;margin-top:4px;text-align:center}
+.l9-areas-bars button span{font-size:10px;text-align:center;color:#c5d1bd;margin-bottom:2px}
+.l9-areas-bars button:hover i,.l9-areas-bars button:focus-visible i,.l9-areas-bars button[aria-pressed=true] i{background:#8fd0c4}
+.l9-areas-bars button[aria-pressed=true]{color:var(--paper)}
+/* plate 09: independent layers, which ground, view */
+.l9-ground-controls{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.survey-layers i.co2{border-top:0;height:10px;width:14px;background:#f0eee5}
+.l9-seg{display:inline-flex;align-items:center;border:1px solid #edf0dc26;border-radius:2px;font:12px var(--sans)}
+.l9-seg span{padding:0 9px;color:#9aa597;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.l9-seg button{min-height:32px;padding:0 10px;font:12px var(--sans);color:#c5d1bd;background:none;border:0;border-left:1px solid #edf0dc26;cursor:pointer}
+.l9-seg button[aria-checked=true]{background:var(--paper);color:#0b0c0c}
+.l9-zoom{display:inline-flex;gap:4px}
+.l9-zoom button{min-width:32px;min-height:32px;padding:0 8px;font:13px var(--sans);color:#c5d1bd;background:none;border:1px solid #edf0dc26;border-radius:2px;cursor:pointer}
+.l9-zoom button:hover,.l9-seg button:hover{color:var(--paper)}
+.l9-ground-canvas{cursor:grab;touch-action:pan-y}
+/* plate 09: the wager as two cards */
+.l9-wager-choices button{display:flex!important;align-items:center;gap:12px;min-height:58px!important;padding:8px 14px!important;text-align:left;flex:1 1 220px}
+.l9-wager-choices button svg{flex:none;width:48px;height:32px;color:#d9ddd2}
+.l9-wager-choices button span{display:flex;flex-direction:column;gap:2px}
+.l9-wager-choices button strong{font:500 14px/1.3 var(--sans)}
+.l9-wager-choices button small{font:12px/1.3 var(--sans);opacity:.7}
+.l9-wager-choices button[aria-pressed=true] svg{color:#0b0c0c}
+/* theory notes read as quotations: a rule on the left, italic */
+.l9-theory{border-top:0!important;padding:2px 0 2px 16px!important;border-left:2px solid #e3b87899!important;margin:18px 0 6px!important}
+.l9-theory p:not(.l9-cite){font-style:italic!important;font-size:14px!important;color:#d9ddd2!important}
+.l9-theory .l9-cite{font-style:normal}
+/* plate 10: why, and what the numbers mean */
+.l9-why{margin:10px 0;border-top:1px solid #edf0dc1f;padding-top:8px;max-width:64ch}
+.l9-why summary{cursor:pointer;font:500 12px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#c5d1bd}
+.l9-why p{margin:8px 0 0!important;font:14px/1.6 var(--sans)!important;color:#d9ddd2!important}
+.l9-why b{color:var(--paper);font-weight:500}
+.survey-layers [data-note]{cursor:help}
+/* plate 11: argument on the left, the account in tonnes on the right */
+.climate-sustain,.climate-close{margin:18px 0 6px;padding:14px 0 0;border-top:1px solid #edf0dc1f;max-width:72ch}
+.climate-sustain h4,.climate-close h4{margin:0 0 6px;font:500 12px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#aab4a7}
+.climate-sustain p,.climate-close p{margin:0 0 8px;font:15.5px/1.6 var(--sans);color:#d9ddd2}
+.l9-pull{margin:12px 0 4px;padding:0 0 0 16px;border-left:2px solid #e3b87899}
+.l9-pull p{font:italic 17px/1.45 var(--serif)!important;color:var(--paper)!important}
+.l9-pull footer{font:11.5px/1.5 var(--sans);color:#9aa597}
+.climate-table tbody tr{cursor:help;transition:background .15s}
+.climate-table tbody tr:hover,.climate-table tbody tr:focus-visible,.climate-table tbody tr[data-active]{background:#edf0dc0d;outline:none}
+.climate-table tbody tr:hover th,.climate-table tbody tr:focus-visible th{color:var(--paper)}
+@media (min-width:1000px){
+ .evaluation[data-page=climate] #boundary-reading{columns:auto!important;max-width:none}
+ .climate-cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(340px,.85fr);gap:56px;align-items:start}
+ .climate-data{position:sticky;top:24px}
+ .climate-data .climate-scale{margin-top:0;border-top:0;padding-top:0}
+}
+/* the final sheet explains itself under the pointer */
+.map-tip{position:fixed;z-index:60;max-width:320px;padding:10px 12px;background:#0b1013f2;border:1px solid #edf0dc33;border-radius:2px;pointer-events:none;font:12.5px/1.5 var(--sans);color:#d9ddd2;box-shadow:0 6px 24px #0008}
+.map-tip strong{display:block;margin-bottom:3px;font:500 11px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#e3b878}
+.map-tip[hidden]{display:none}
+.ending-path{list-style:none;margin:14px 0 6px;padding:0;display:grid;gap:7px;max-width:64ch;counter-reset:p}
+.ending-path li{display:grid;grid-template-columns:16ch 1fr;gap:2px 12px;padding:6px 0;border-top:1px solid #edf0dc1a;font:13px/1.45 var(--sans);color:#d9ddd2}
+.ending-path b{font-weight:500;color:#9aa597;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase}
+.ending-path small{grid-column:2;font-size:11px;color:#8f9b8f}

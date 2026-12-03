@@ -32,9 +32,9 @@ Status:
 | A 2013 review found no systematic leakage monitoring beyond repeated seismic surveys | Chadwick & Eiken 2013, §10.5.1 | ✓ checked |
 | Seismic mass bounds consistent with the injected CO₂ | Bergmann & Chadwick 2015 | source record |
 
-## B. Earlier edition: the one-day model (no longer shown)
+## B. Set aside: the one-day model
 
-The one-day model and its machine-learning comparison were removed from the exhibition on 3 Dec 2026. Only the summary in *Read & sources → Why there is no machine learning here* and in the README remains.
+The one-day model and its machine-learning comparison are not shown in the exhibition. Their summary appears in *Read & sources → Why there is no machine learning here* and in the README.
 
 | Claim | Source | Status |
 |---|---|---|
@@ -63,6 +63,11 @@ Every number on plates 8–10 is read from `docs/field-data.js`, written by `sou
 | Yearly inflow into Layer 9 in the model, e.g. 0.27 Mt in 2008 | `field3d_export.json` (`inflow_Mt`, from MRST co2lab Sleipner data) | ✓ checked |
 | South-western footprint probably Layer 8; leaving it out does not change the ranking | `window_test.json`, `window_scores.json`, `layer8_test.json`; §4.11–4.12 | ✓ checked |
 
+| Plates 6–7: outlines and mean depths of the nine layers | Equinor 2020, *Sleipner 2019 Benchmark Model* (plume boundary polygons), doi:10.11582/2020.00004 | ✓ checked |
+| Plate 8: top of Layer 9 lies about 800 m below sea level in the shown area | `field3d_export.json` (z 770.5–837.8 m) | ✓ checked |
+| Plate 8: CO₂ injected at about 1,010 m and rising to Layer 9 | Chadwick & Noy 2010; Chadwick & Eiken 2013 (injection point ≈1,012 m) | ✓ checked |
+| Plate 8: footprint area by survey, 0.03 km² (1999) to 1.70 km² (2010) | `field-data.js` `area_km2.seismic` | ✓ checked |
+| Plate 10: 0.49 / 0.69 (2008) and 0.47 / 0.48 (2010); calibration range 0.47–0.52 | `field-data.js` `overlap`, `forecast_range` | ✓ checked |
 
 ## B3. Exhibition: the climate account (plate 11)
 
@@ -72,6 +77,9 @@ Every number on plates 8–10 is read from `docs/field-data.js`, written by `sou
 | About 50 Mt a year of capture in operation in early 2025 ≈ 0.13% of 38.1 Gt | IEA 2025 (F14); Global Carbon Budget 2025 (F21) | ✓ checked (50/38,100) |
 | Jevons quotation, *The Coal Question* (1865), ch. 7 | Library of Economics and Liberty text of the 2nd edition (1866), public domain | ✓ checked |
 | Theory notes: Barad 2007, Lefebvre 1991 (1974), Haraway 1988, Haraway 2016, Parikka 2015, Nixon 2011 | publisher records; `source/prologue/src/data/sources.json` | ✓ bibliographic record checked |
+| Plate 11 notes: Equinor withdrew the ~1 Mt/yr storage claim in late 2024 | DeSmog, 14 Jan 2025 | ✓ checked |
+| Plate 11: "no evidence of CO₂ leaving the storage reservoir in the years it examines" | Chadwick & Eiken 2013 | ✓ checked (paraphrase) |
+| Slide 15: "the geological agency that human beings were acquiring" | Chakrabarty, *Critical Inquiry* 35 (2), 2009, p. 208 | ✓ wording corrected 3 Dec 2026 |
 
 ## C. Exhibition: archive (status checks)
 

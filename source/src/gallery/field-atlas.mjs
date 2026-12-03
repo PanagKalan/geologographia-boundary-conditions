@@ -52,6 +52,41 @@ export function paintFieldGeography(c,{A,W,composition,o,box,fs,draw,theme:t}){
  for(const p of points){c.fillStyle=p.colour;c.beginPath();c.arc(p.x,p.y,3.5,0,Math.PI*2);c.fill();let a=p.ordinal*2.4,q;for(let i=0;i<18;i++){q={x:p.x+Math.cos(a)*(12+i*.8),y:p.y+Math.sin(a)*(12+i*.8)};if(labels.every(v=>Math.hypot(v.x-q.x,v.y-q.y)>fs*1.6))break;a+=.6;}q.x=Math.max(box.x+fs,Math.min(box.x+box.w-fs,q.x));q.y=Math.max(box.y+fs,Math.min(box.y+box.h-fs,q.y));labels.push(q);draw.line(c,p.x,p.y,q.x,q.y,t.coast,.6);c.fillStyle=t.paper;c.beginPath();c.arc(q.x,q.y,fs*.64,0,Math.PI*2);c.fill();draw.text(c,String(p.ordinal),q.x-fs*.24,q.y+fs*.32,fs*.85,SANS,t.ink);}
  return{points,curves,scope:'APPROXIMATE_ARCHIVE_LOCATORS_WITH_VISITOR_AUTHORED_RELATIONS_NOT_CO2_FLOW'};
 }
+// The same archive as a globe that can be turned in three dimensions: an orthographic
+// view centred on view.lon / view.lat. The far side is drawn faint, as through glass,
+// so no kept place disappears when the globe turns.
+export function orthographicPoint(p,v){
+ const rad=Math.PI/180,phi=p.lat*rad,dl=(p.lon-v.lon)*rad,p0=v.lat*rad;
+ const cosc=Math.sin(p0)*Math.sin(phi)+Math.cos(p0)*Math.cos(phi)*Math.cos(dl);
+ return{x:Math.cos(phi)*Math.sin(dl),y:-(Math.cos(p0)*Math.sin(phi)-Math.sin(p0)*Math.cos(phi)*Math.cos(dl)),front:cosc>=0};
+}
+// points at an equal great-circle distance (km) from a centre.
+export function distanceCircle(centre,km,n=120){
+ const rad=Math.PI/180,d=km/6371.0088,la=centre.lat*rad,lo=centre.lon*rad,out=[];
+ for(let i=0;i<=n;i++){const b=i/n*2*Math.PI,lat=Math.asin(Math.sin(la)*Math.cos(d)+Math.cos(la)*Math.sin(d)*Math.cos(b)),lon=lo+Math.atan2(Math.sin(b)*Math.sin(d)*Math.cos(la),Math.cos(d)-Math.sin(la)*Math.sin(lat));out.push({lat:lat/rad,lon:lon/rad});}
+ return out;
+}
+export function paintGlobeGeography(c,{A,W,composition,o,box,fs,draw,theme:t,view}){
+ const centre=A.records.find(p=>/sleipner/i.test(p.name))||{lon:1.9,lat:58.4},r=Math.max(8,Math.min(box.w,box.h)*.5),cx=box.x+box.w*.5,cy=box.y+box.h*.5;
+ const project=p=>{const q=orthographicPoint(p,view);return{x:cx+q.x*r,y:cy+q.y*r,front:q.front};};
+ // a line in two passes: the far side faint, the near side drawn.
+ const stroke=(pts,front,colour,width,alpha)=>{c.beginPath();let on=false;for(const p of pts){const q=project(p);if(q.front!==front){on=false;continue;}if(on)c.lineTo(q.x,q.y);else{c.moveTo(q.x,q.y);on=true;}}c.globalAlpha=alpha;c.strokeStyle=colour;c.lineWidth=width;c.stroke();c.globalAlpha=1;};
+ c.save();
+ c.fillStyle=t.land;c.globalAlpha=.35;c.beginPath();c.arc(cx,cy,r,0,Math.PI*2);c.fill();c.globalAlpha=1;
+ const grat=[];for(let lat=-60;lat<=60;lat+=30)grat.push(Array.from({length:181},(_,i)=>({lon:-180+i*2,lat})));for(let lon=-180;lon<180;lon+=30)grat.push(Array.from({length:91},(_,i)=>({lon,lat:-90+i*2})));
+ for(const g of grat)stroke(g,false,t.line,.5,.35);
+ for(const ring of W||[]){const pts=ring.map(([lon,lat])=>({lon,lat}));stroke(pts,false,t.coast,.5,.22);}
+ for(const g of grat)stroke(g,true,t.line,.6,1);
+ for(const ring of W||[]){const pts=ring.map(([lon,lat])=>({lon,lat})),ps=pts.map(project);if(ps.every(q=>q.front)){c.beginPath();ps.forEach((q,i)=>i?c.lineTo(q.x,q.y):c.moveTo(q.x,q.y));c.closePath();c.fillStyle=t.land;c.fill();}stroke(pts,true,t.coast,.7,1);}
+ const selected=new Map(composition.places.map(p=>[p.id,p]));for(const p of A.records){if(selected.has(p.id))continue;const q=project(p);c.globalAlpha=q.front?.42:.12;c.fillStyle=t.muted;c.fillRect(q.x-.7,q.y-.7,1.4,1.4);}c.globalAlpha=1;
+ c.strokeStyle=t.line;c.lineWidth=.9;c.beginPath();c.arc(cx,cy,r,0,Math.PI*2);c.stroke();c.restore();
+ const points=composition.places.map(p=>{const q=project(p);return{...p,x:q.x,y:q.y,front:q.front,selected:true};}),curves=[],labels=[];
+ for(const edge of composition.relations){const a=points.find(p=>p.id===edge.from),b=points.find(p=>p.id===edge.to);if(!a||!b)continue;const key=edge.from+'>'+edge.to,curve=relationCurve(a,b,o.relationBends?.[key]??o.relationBend??.55);c.beginPath();c.moveTo(a.x,a.y);c.quadraticCurveTo(curve.control.x,curve.control.y,b.x,b.y);c.strokeStyle=a.colour;c.globalAlpha=a.front&&b.front?1:.45;c.lineWidth=1.6;c.stroke();c.globalAlpha=1;curves.push({...curve,key,from:a.id,to:b.id});}
+ for(const p of points){c.globalAlpha=p.front?1:.45;c.fillStyle=p.colour;c.strokeStyle=p.colour;c.beginPath();c.arc(p.x,p.y,3.5,0,Math.PI*2);if(p.front)c.fill();else{c.lineWidth=1.2;c.stroke();}c.globalAlpha=1;
+  let a=p.ordinal*2.4,q;for(let i=0;i<18;i++){q={x:p.x+Math.cos(a)*(12+i*.8),y:p.y+Math.sin(a)*(12+i*.8)};if(labels.every(v=>Math.hypot(v.x-q.x,v.y-q.y)>fs*1.6))break;a+=.6;}labels.push(q);draw.line(c,p.x,p.y,q.x,q.y,t.coast,.6);c.fillStyle=t.paper;c.beginPath();c.arc(q.x,q.y,fs*.64,0,Math.PI*2);c.fill();draw.text(c,String(p.ordinal),q.x-fs*.24,q.y+fs*.32,fs*.85,SANS,t.ink);}
+ const sl=project(centre);
+ return{points,curves,centre:sl,project,radius:r,cx,cy,scope:'APPROXIMATE_ARCHIVE_LOCATORS_ON_A_TURNABLE_GLOBE_WITH_VISITOR_AUTHORED_RELATIONS_NOT_CO2_FLOW'};
+}
 export function paintFieldGround(c,R,o,box,t,selected=null){
  const source=[...R.layers].sort((a,b)=>a.mean_depth_m_bsl-b.mean_depth_m_bsl).slice(0,o.referenceCount),co=Math.cos(o.angle),si=Math.sin(o.angle),raw=([x,z],depth)=>({x:(x*co-z*si)*2,y:-(900-depth)*.018*(.7+o.spread*.6)+(x*si+z*co)*.56}),all=source.flatMap(l=>l.rings.flat().map(p=>raw(p,l.mean_depth_m_bsl))),xs=all.map(p=>p.x),ys=all.map(p=>p.y),lo=[Math.min(...xs),Math.min(...ys)],hi=[Math.max(...xs),Math.max(...ys)],scale=Math.min((box.w-12)/(hi[0]-lo[0]||1),(box.h-8)/(hi[1]-lo[1]||1)),project=p=>({x:box.x+box.w*.5+(p.x-(lo[0]+hi[0])/2)*scale,y:box.y+box.h*.5+(p.y-(lo[1]+hi[1])/2)*scale}),polygons=[];
  c.save();for(const layer of [...source].reverse()){

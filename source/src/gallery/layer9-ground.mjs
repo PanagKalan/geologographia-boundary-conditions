@@ -15,28 +15,40 @@ export class Layer9Ground{
   this.years=Y.years;this.h=Y.h.map(decode);this.top={benchmark:u16(Y.top_benchmark),calibrated:u16(Y.top_calibrated)};
   if(this.h.some(a=>a.length!==n)||this.top.benchmark.length!==n||this.top.calibrated.length!==n)throw Error('LAYER9_GRID_MISMATCH');
   this.seis=new Map(F.years.map((y,j)=>[y,decode(F.footprint[j])]));
-  this.year=2008;this.surface='calibrated';this.mode='co2';this.showSurvey=true;this.yaw=-.62;this.pitch=.86;this.zoom=1;this.vex=8;this.hover=null;
+  this.year=2008;this.surface='calibrated';this.showCO2=true;this.showSurvey=true;this.showChange=false;this.yaw=-.62;this.pitch=.86;this.zoom=1;this.vex=8;this.hover=null;this.frame=0;
   this.mean=0;let k=0;for(let iy=CROP.iy0;iy<=CROP.iy1;iy++)for(let ix=CROP.ix0;ix<=CROP.ix1;ix++){this.mean+=this.depth('benchmark',iy*g.nx+ix);k++;}this.mean/=k;
   this.bind();
  }
  depth(surface,i){return this.Y.z_ref_m+this.top[surface][i]*this.Y.top_scale;}
  bind(){
-  const cv=this.canvas;let drag=null;
-  cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,yaw:this.yaw,pitch:this.pitch};cv.setPointerCapture?.(e.pointerId);});
+  const cv=this.canvas,pts=new Map();let drag=null,pinch=null;
+  cv.style.cursor='grab';
+  cv.addEventListener('pointerdown',e=>{pts.set(e.pointerId,{x:e.clientX,y:e.clientY});cv.setPointerCapture?.(e.pointerId);
+   if(pts.size===2){const [a,b]=[...pts.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),zoom:this.zoom};drag=null;}
+   else{drag={x:e.clientX,y:e.clientY,yaw:this.yaw,pitch:this.pitch};cv.style.cursor='grabbing';}});
   cv.addEventListener('pointermove',e=>{
-   if(drag){this.yaw=drag.yaw+(e.clientX-drag.x)/180;this.pitch=Math.max(.35,Math.min(1.45,drag.pitch-(e.clientY-drag.y)/220));this.render();return;}
-   this.hover=this.pick(e);this.render(false);
+   if(pts.has(e.pointerId))pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+   if(pinch&&pts.size===2){const [a,b]=[...pts.values()];this.zoom=Math.max(.6,Math.min(2.6,pinch.zoom*Math.hypot(a.x-b.x,a.y-b.y)/Math.max(1,pinch.d)));this.schedule();return;}
+   if(drag){this.yaw=drag.yaw+(e.clientX-drag.x)/220;this.pitch=Math.max(.3,Math.min(1.5,drag.pitch-(e.clientY-drag.y)/260));this.schedule();return;}
+   this.hover=this.pick(e);this.schedule(false);
   });
-  const end=()=>{drag=null;};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
-  cv.addEventListener('pointerleave',()=>{if(!drag){this.hover=null;this.render(false);}});
+  const end=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=null;if(!pts.size){drag=null;cv.style.cursor='grab';this.render();}};
+  cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+  cv.addEventListener('pointerleave',()=>{if(!drag){this.hover=null;this.schedule(false);}});
+  cv.addEventListener('dblclick',()=>this.resetView());
   cv.addEventListener('keydown',e=>{
    const i=this.years.indexOf(this.year);
    if(e.key==='ArrowLeft'){this.yaw-=.12;}else if(e.key==='ArrowRight'){this.yaw+=.12;}
+   else if(e.key==='+'||e.key==='='){this.zoomBy(1.15);e.preventDefault();return;}else if(e.key==='-'){this.zoomBy(1/1.15);e.preventDefault();return;}
+   else if(e.key==='0'){this.resetView();e.preventDefault();return;}
    else if(e.key==='ArrowUp'){this.setYear(this.years[Math.min(this.years.length-1,i+1)]);e.preventDefault();return;}
    else if(e.key==='ArrowDown'){this.setYear(this.years[Math.max(0,i-1)]);e.preventDefault();return;}else return;
    e.preventDefault();this.render();
   });
  }
+ schedule(announce=true){if(this.frame)return;this.frame=requestAnimationFrame(()=>{this.frame=0;this.render(announce);});}
+ zoomBy(f){this.zoom=Math.max(.6,Math.min(2.6,this.zoom*f));this.render();}
+ resetView(){this.yaw=-.62;this.pitch=.86;this.zoom=1;this.render();}
  setYear(y){if(!this.years.includes(y))return;this.year=y;this.render();this.onChange(this);}
  set(key,value){this[key]=value;this.render();this.onChange(this);}
  project(G,ix,iy,z){
@@ -80,12 +92,12 @@ export class Layer9Ground{
   for(const q of list){
    const nx=-q.dzx,ny=-q.dzy,nz=1,len=Math.hypot(nx,ny,nz),shade=Math.max(0,(nx*L[0]+ny*L[1]+nz*L[2])/len);
    let r=24+shade*46,gg=34+shade*52,b=38+shade*52;
-   if(this.mode==='uplift'){const d=(this.depth('benchmark',q.i)-this.depth('calibrated',q.i));const t=Math.max(-1,Math.min(1,d/30));
+   if(this.showChange){const d=(this.depth('benchmark',q.i)-this.depth('calibrated',q.i));const t=Math.max(-1,Math.min(1,d/30));
     if(t>0){r+=t*170;gg+=t*80;b+=t*20;}else{b+=-t*150;gg+=-t*50;}}
-   else{const col=h[q.i]*this.Y.h_scale;if(col>.5){const t=Math.min(1,.3+col/16);r+=(240-r)*t;gg+=(238-gg)*t;b+=(229-b)*t;}}
+   if(this.showCO2){const col=h[q.i]*this.Y.h_scale;if(col>.5){const t=Math.min(1,.3+col/16)*(this.showChange?.7:1);r+=(240-r)*t;gg+=(238-gg)*t;b+=(229-b)*t;}}
+   if(seis&&seis[q.i]){const t=this.showCO2||this.showChange?.42:.62;r+=(110-r)*t;gg+=(214-gg)*t;b+=(190-b)*t;}
    c.beginPath();c.moveTo(q.p[0].x,q.p[0].y);for(let a=1;a<4;a++)c.lineTo(q.p[a].x,q.p[a].y);c.closePath();
    c.fillStyle=`rgb(${r|0},${gg|0},${b|0})`;c.fill();c.strokeStyle=c.fillStyle;c.lineWidth=.6;c.stroke();
-   if(seis&&seis[q.i]&&this.mode!=='uplift'){c.fillStyle='rgba(143,208,196,.42)';c.fill();}
    if(q.i===this.hover){c.strokeStyle='#fff';c.lineWidth=1.4;c.stroke();}
   }
   // the injection point, at the depth of the surface above it
@@ -96,14 +108,14 @@ export class Layer9Ground{
   const n0=this.project(G,CROP.ix1-3,CROP.iy1-4,-6),n1=this.project(G,CROP.ix1-3,CROP.iy1+2,-6);c.strokeStyle='#d9ddd2';c.lineWidth=1.2;c.beginPath();c.moveTo(n0.x,n0.y);c.lineTo(n1.x,n1.y);c.stroke();c.fillStyle='#d9ddd2';c.fillText('N',n1.x,n1.y-5);
   const s0=this.project(G,CROP.ix0+2,CROP.iy0+1,-6),s1=this.project(G,CROP.ix0+12,CROP.iy0+1,-6);c.beginPath();c.moveTo(s0.x,s0.y);c.lineTo(s1.x,s1.y);c.stroke();c.fillText('500 m',(s0.x+s1.x)/2,(s0.y+s1.y)/2-6);
   c.textAlign='left';c.fillStyle='#8f9b8f';c.font='10px Manrope, Arial, sans-serif';
-  c.fillText(this.year+' · '+(this.mode==='uplift'?'what the calibration changed in the depth map':(this.surface==='calibrated'?'depth map as the calibration needed it':'depth map as published'))+' · relief ×'+this.vex,10,16);
+  c.fillText(this.year+' · '+(this.surface==='calibrated'?'ground as the calibration needed it':'ground as published')+' · relief ×'+this.vex,10,16);
   this.readoutText(j,announce);
  }
  readoutText(j,announce){
   const Y=this.Y;let text;
   if(this.hover!==null){const i=this.hover,g=this.g,d0=this.depth('benchmark',i),d1=this.depth('calibrated',i),col=this.h[j][i]*Y.h_scale;
    text='Top of Layer 9 here: '+Math.round(d0)+' m below sea level in the published depth map'+(Math.abs(d1-d0)>=.5?', '+Math.round(d1)+' m as the calibration needed it ('+(d1<d0?'raised ':'lowered ')+Math.abs(d1-d0).toFixed(1)+' m)':'')+'. Simulated CO₂ column in '+this.year+': '+(col>.05?col.toFixed(1)+' m':'none')+'.'+(this.seis.has(this.year)?' Seismic footprint: '+(this.seis.get(this.year)[i]?'yes':'no')+'.':'');}
-  else text=this.year+': simulated CO₂ under the caprock covers '+Y.area_km2[j].toFixed(2)+' km² (more than half a metre thick). The model feeds about '+(Y.inflow_Mt[j]).toFixed(2)+' Mt of CO₂ into Layer 9 that year.'+(this.seis.has(this.year)?' Green: the seismic footprint of '+this.year+'.':' No survey in '+this.year+'.');
+  else text=this.year+': simulated CO₂ under the caprock covers '+Y.area_km2[j].toFixed(2)+' km² (more than half a metre thick). The model feeds about '+(Y.inflow_Mt[j]).toFixed(2)+' Mt of CO₂ into Layer 9 that year.'+(this.showSurvey?(this.seis.has(this.year)?' Green: the seismic footprint of '+this.year+'.':' No survey in '+this.year+'; the green footprint appears only in survey years.'):'');
   if(this.readout&&this.readout.textContent!==text)this.readout.textContent=text;
   if(announce)this.canvas.setAttribute('aria-label','Layer 9 relief, '+this.year+'. Drag to turn; arrow keys left and right turn, up and down change the year. '+text);
  }

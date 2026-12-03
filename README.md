@@ -64,7 +64,7 @@ Copy `source/site/` over `docs/` to publish. The data modules (`field-data.js`, 
 - The nine outlines are the interpreted 2010 plume in the *Sleipner 2019 Benchmark Model* (Equinor 2020, doi:10.11582/2020.00004).
 - The surveys (plate 8) are footprints of Layer 9 picked from the public 4D seismic data. The computed account (plate 9) shows the simulation and what its calibration needed: a northward tilt of about 10 m per km and a strip raised about 26 m, neither in the published depth map.
 - The field test (plate 10) compares a simulation of Layer 9 with Layer 9 footprints picked from the Sleipner 4D seismic surveys of 1999–2010 (Equinor 2020, doi:10.11582/2020.00005). Calibrated on 2001–2006 only, it overlaps the 2010 footprint about as well as the unchanged 2006 map (0.47–0.52 against 0.48) and the 2008 footprint less well (0.47–0.50 against 0.69). See [`research/LAYER9_STUDY.md`](research/LAYER9_STUDY.md).
-- None of this is a forecast, a storage certificate or a safety assessment. An earlier edition compared machine learning with a simpler estimate on a one-day model (the simpler estimate was closer, 1.88% against 4.01%); it was replaced by the field test, and its code and results remain in `research/`.
+- None of this is a forecast, a storage certificate or a safety assessment. A first test of machine learning against a simpler estimate, on a one-day model, found the simpler estimate closer (1.88% against 4.01%); it was set aside for the field test, and its code and results remain in `research/`.
 
 See [`research/METHODOLOGY.md`](research/METHODOLOGY.md) and [`research/FACT_CHECK.md`](research/FACT_CHECK.md).
 

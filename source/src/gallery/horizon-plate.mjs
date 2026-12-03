@@ -9,7 +9,7 @@ import {cartographicPoint} from './cartographic-point.mjs';
 import {artworkAccounts} from './artwork-accounts.mjs';
 import {paintModelStack,stackFrame,modelLayerOrder,layerSummary,cornerBrackets,formatValue,accountAvailable,MODEL_STACK_SCOPE} from './model-stack.mjs';
 import {azimuthalPoint,selectedGeographyScale} from './landscape-plate.mjs';
-import {paintFieldGeography} from './field-atlas.mjs';
+import {paintFieldGeography,paintGlobeGeography,distanceCircle} from './field-atlas.mjs';
 import {targetDistribution} from './atlas-analysis.mjs';
 import {fitPaperText} from './counterground.mjs';
 import {careReading} from './critical-reading.mjs';
@@ -19,6 +19,8 @@ import {paintRegisterGlyph,REGISTERS,REGISTER_ORDER} from './evidence-register.m
 // the visitor can turn the world disc around Sleipner, like a paper disc on a pin. Distances
 // from Sleipner keep their meaning; only the bearing of north on the paper changes.
 let worldTurn=0;export const setHorizonWorldTurn=a=>{worldTurn=Number.isFinite(a)?((a%(Math.PI*2))+Math.PI*2)%(Math.PI*2):0;};export const horizonWorldTurn=()=>worldTurn;
+// the globe is turned in three dimensions; it starts centred on Sleipner.
+const GLOBE_HOME={lon:1.9,lat:48};let globeView={...GLOBE_HOME};export const setHorizonGlobe=v=>{globeView={lon:((((v?.lon??GLOBE_HOME.lon)+180)%360)+360)%360-180,lat:Math.max(-80,Math.min(80,v?.lat??GLOBE_HOME.lat))};};export const horizonGlobe=()=>({...globeView});export const resetHorizonGlobe=()=>{globeView={...GLOBE_HOME};};
 export const HORIZON_SCOPE='VISITOR_DWELLING_HORIZON_SECTION_OF_SEPARATE_EVIDENTIAL_REGISTERS';
 const SANS='Manrope, Arial, sans-serif',SERIF='Instrument, Georgia, serif';
 export const HORIZON_THEMES=Object.freeze({
@@ -85,38 +87,30 @@ export function paintDwellingHorizon(c,o,data,{width:w,height:h,print=false},dra
  c.save();c.strokeStyle=t.grid;c.lineWidth=.6;c.beginPath();const step=p?22:26;for(let x=m;x<=l.imageRight+.1;x+=step){c.moveTo(x,l.horizonY);c.lineTo(x,l.ground.y+l.ground.h);}for(let y=l.horizonY;y<=l.ground.y+l.ground.h+.1;y+=step){c.moveTo(m,y);c.lineTo(l.imageRight,y);}c.stroke();c.restore();
 
  // Header and the carried question.
- if(small){label('header','GEOLOGO-GRAPHIA',m,24,12,t.ink);label('header','BOUNDARY CONDITIONS',m,41,11,capInk);}
- else{label('header','GEOLOGO-GRAPHIA / BOUNDARY CONDITIONS',m,26,Math.max(11,fs-2),t.ink);if(!l.short)label('header','PANAGIOTIS KALANTZIS / 2026',w-m,26,Math.max(10,fs-3),capInk,'right');}
+ if(small){d.text(c,'GeoLogo-Graphia',m,26,19,SERIF,t.ink);label('header','BOUNDARY CONDITIONS',m,41,11,capInk);}
+ else{const hs=Math.max(20,fs*1.55);c.font=hs+'px '+SERIF;d.text(c,'GeoLogo-Graphia',m,30,hs,SERIF,t.ink);const tw=c.measureText('GeoLogo-Graphia').width;label('header','BOUNDARY CONDITIONS · YOUR CARTOGRAPHY',m+tw+14,28,Math.max(10,fs-3),capInk);if(!l.short)label('header','PANAGIOTIS KALANTZIS / 2026',w-m,26,Math.max(10,fs-3),capInk,'right');}
  const q=l.inscription;label('kicker',small?'GRAPHIA / SHEET 05':'GRAPHIA / SHEET 05 / A SPECULATIVE SECTION OF THE VISIT',q.x,q.y+cap,cap,capInk);
  const questionReport=fitPaperText(c,d,o.question||composition.question,{x:q.x,y:q.y+cap+10,w:q.w,h:q.h-cap-10},{size:small?30:p?46:l.short?22:print?40:32,min:small?20:p?26:l.short?13:18,face:SERIF,leading:1.08,colour:t.ink});textReports.push({kind:'question',...questionReport});
  // The caption column flows from the measured question; portrait keeps reserved regions.
- const quiet={...d,text(){}},col=p?null:(()=>{const top=questionReport.y+questionReport.height+cap*2,bottom=l.index.y-cap*1.6;let y=top,relation=null;if(relationText){const probe=fitPaperText(c,quiet,relationText,{x:q.x,y:y+cap+8,w:q.w,h:Math.max(cap*2,(bottom-top)*.26)},{size:fs+1,min:10.5,face:SERIF,leading:1.22});relation={x:q.x,y,w:q.w,h:cap+8+probe.height+2};y+=relation.h+cap*1.5;}const rest=Math.max(cap*6,bottom-y),multiH0=l.short?0:Math.min(q.w/3*.8+cap*4,rest*.36),captionH=Math.max(cap*5,Math.min(print?cap*15:cap*13,rest-multiH0-(print?rest*.22:0)-cap)),multiH=l.short||print?multiH0:Math.max(multiH0,Math.min(q.w/3*1.12+cap*6.2,rest-captionH-cap*2.2)),caption={x:q.x,y,w:q.w,h:captionH},multiples={x:q.x,y:caption.y+caption.h+cap,w:q.w,h:multiH},ry=multiples.y+multiples.h+cap*1.2,reflection=print?{x:q.x,y:ry,w:q.w,h:Math.max(0,bottom-ry)}:{x:q.x,y:bottom,w:q.w,h:0};return{relation:relation||{x:q.x,y,w:q.w,h:0},caption,multiples,reflection};})(),regions=col||{relation:l.relation,caption:l.caption,multiples:l.multiples,reflection:l.reflection};
+ const quiet={...d,text(){}},col=p?null:(()=>{const top=questionReport.y+questionReport.height+cap*2,bottom=l.index.y-cap*1.6;let y=top,relation=null;if(relationText){const probe=fitPaperText(c,quiet,relationText,{x:q.x,y:y+cap+8,w:q.w,h:Math.max(cap*2,(bottom-top)*.26)},{size:fs+1,min:10.5,face:SERIF,leading:1.22});relation={x:q.x,y,w:q.w,h:cap+8+probe.height+2};y+=relation.h+cap*1.5;}const rest=Math.max(cap*6,bottom-y),multiH0=l.short?0:Math.min(q.w/3*.8+cap*4,rest*.36),captionH=Math.max(cap*5,Math.min(print?cap*15:cap*13,rest-multiH0-(print?rest*.22:0)-cap)),accH=l.short?0:cap*8.4,multiH=l.short||print?multiH0:Math.max(Math.min(multiH0,rest-captionH-cap*2.2-accH),Math.min(q.w/3*1.12+cap*6.2,rest-captionH-cap*2.2-accH)),caption={x:q.x,y,w:q.w,h:captionH},multiples={x:q.x,y:caption.y+caption.h+cap,w:q.w,h:multiH},ry=multiples.y+multiples.h+cap*1.2,reflection=print?{x:q.x,y:ry,w:q.w,h:Math.max(0,bottom-ry)}:{x:q.x,y:bottom,w:q.w,h:0};return{relation:relation||{x:q.x,y,w:q.w,h:0},caption,multiples,reflection};})(),regions=col||{relation:l.relation,caption:l.caption,multiples:l.multiples,reflection:l.reflection};
 
- // ELSEWHERE / the archive seen from Sleipner. Distances from the centre are
- // true in this projection; the drawing is magnified to the kept places.
- const disc=l.disc,size=disc.r/.46;
+ // 01 ELSEWHERE / the archive as a globe that the visitor can turn. Rings of equal
+ // great-circle distance from Sleipner stay true as the globe turns.
+ const disc=l.disc;
  c.save();c.strokeStyle=t.horizon;c.lineWidth=.8;for(const [k,a]of [[1.07,t.glow*1.1],[1.15,t.glow*.75],[1.26,t.glow*.45]]){c.globalAlpha=a;c.beginPath();c.arc(disc.cx,disc.cy,disc.r*k,Math.PI*1.02,Math.PI*1.98);c.stroke();}c.restore();
- c.save();c.translate(disc.cx,disc.cy);c.rotate(worldTurn);c.translate(-disc.cx,-disc.cy);
- const turned=paintFieldGeography(c,{A,W,composition,o,box:{x:disc.cx-size/2,y:disc.cy-size/2,w:size,h:size},fs:Math.max(10,fs-1),draw:d,theme:t});c.restore();
- const turn=p=>{const x=p.x-disc.cx,y=p.y-disc.cy,cs=Math.cos(worldTurn),sn=Math.sin(worldTurn);return{...p,x:disc.cx+x*cs-y*sn,y:disc.cy+x*sn+y*cs};},geography={...turned,points:turned.points.map(turn),world_turn_radians:worldTurn};
- // Rings of equal distance from the archival Sleipner locator are true in this
- // projection; bearings run from that locator to each kept place.
- const geoScale=selectedGeographyScale(A,composition),kmToPx=km=>disc.r*geoScale*km/20015.09,rings=[250,500,1000,2000,5000,10000,15000].filter(km=>kmToPx(km)>disc.r*.16&&kmToPx(km)<disc.r*.97).slice(-3),ringReports=[];
+ const turned=paintGlobeGeography(c,{A,W,composition,o,box:{x:disc.cx-disc.r,y:disc.cy-disc.r,w:disc.r*2,h:disc.r*2},fs:Math.max(10,fs-1),draw:d,theme:t,view:globeView}),geography={...turned,globe_view:{...globeView}};
+ const sleipner=turned.centre,ringReports=[];
  c.save();c.beginPath();c.arc(disc.cx,disc.cy,disc.r,0,Math.PI*2);c.clip();c.strokeStyle=t.horizon;c.lineWidth=.6;c.setLineDash([2,4]);
- for(const km of rings){c.globalAlpha=.42;c.beginPath();c.arc(disc.cx,disc.cy,kmToPx(km),0,Math.PI*2);c.stroke();ringReports.push({km,radius_px:kmToPx(km)});}
- c.setLineDash([1,3]);for(const point of geography.points){c.globalAlpha=.55;c.strokeStyle=point.colour;c.beginPath();c.moveTo(disc.cx,disc.cy);c.lineTo(point.x,point.y);c.stroke();}c.restore();
- // each ring label takes the free bearing farthest from the kept places, their numbers and earlier ring labels.
- if(disc.r>=90){const size=Math.max(8.5,cap-1.5),taken=[];c.font=size+'px '+SANS;
-  for(const r of ringReports){const s=r.km.toLocaleString('en-GB')+' km',tw=c.measureText(s).width;let best=null;
-   for(const deg of [43,22,64,2,86,-20,112,136,158,-42,180,-64]){const a=deg*Math.PI/180,x=disc.cx+Math.cos(a)*r.radius_px+3,y=disc.cy+Math.sin(a)*r.radius_px-2,b={x,y:y-size,width:tw,height:size*1.25},cx=b.x+b.width/2,cy=b.y+b.height/2;
-    const clear=Math.min(Infinity,...geography.points.map(q=>Math.hypot(Math.max(0,Math.abs(q.x-cx)-b.width/2),Math.max(0,Math.abs(q.y-cy)-b.height/2))-fs*1.6),...taken.map(q=>overlaps(b,q,4)?-99:99));
-    if(!best||clear>best.clear+.5)best={x,y,b,clear};if(clear>fs)break;}
-   taken.push(best.b);label('distance-ring',s,best.x,best.y,size,capInk);}}
+ const centreRecord=A.records.find(p=>/sleipner/i.test(p.name))||{lon:1.9,lat:58.4};
+ for(const km of [2000,5000,10000]){const pts=distanceCircle(centreRecord,km).map(turned.project);c.globalAlpha=.42;c.beginPath();let on=false,best=null;for(const q of pts){if(!q.front){on=false;continue;}if(on)c.lineTo(q.x,q.y);else{c.moveTo(q.x,q.y);on=true;}if(!best||q.y>best.y)best=q;}c.stroke();if(best)ringReports.push({km,x:best.x,y:best.y});}
+ c.setLineDash([1,3]);if(sleipner.front)for(const point of geography.points){c.globalAlpha=point.front?.55:.2;c.strokeStyle=point.colour;c.beginPath();c.moveTo(sleipner.x,sleipner.y);c.lineTo(point.x,point.y);c.stroke();}c.restore();
+ if(disc.r>=90){const size=Math.max(8.5,cap-1.5);for(const r of ringReports)if(r.y<disc.cy+disc.r-size)label('distance-ring',r.km.toLocaleString('en-GB')+' km',r.x+3,r.y-3,size,capInk);}
+ if(sleipner.front){c.save();c.strokeStyle=t.authored;c.lineWidth=1.2;c.beginPath();c.arc(sleipner.x,sleipner.y,4.5,0,Math.PI*2);c.stroke();c.restore();}
  for(const point of geography.points){c.save();for(const [r,a]of [[12,t.glow*.6],[7,t.glow*1.4]]){c.globalAlpha=a;c.fillStyle=point.colour;c.beginPath();c.arc(point.x,point.y,r,0,Math.PI*2);c.fill();}c.restore();}
  registersDrawn.add('archival');if(geography.points.length)registersDrawn.add('composed');
- {const e=l.elsewhere;paintRegisterGlyph(c,'archival',e.x+cap*.55,e.y+cap*.62,cap*1.15,t.archival);label('elsewhere','ELSEWHERE / THE WORLD FROM SLEIPNER',e.x+cap*1.45,e.y+cap,cap,t.ink);
+ {const e=l.elsewhere;paintRegisterGlyph(c,'archival',e.x+cap*.55,e.y+cap*.62,cap*1.15,t.archival);label('elsewhere','01  ELSEWHERE / THE WORLD FROM SLEIPNER',e.x+cap*1.45,e.y+cap,cap,t.ink);
   if(p&&!composition.places.length)label('empty','No places kept: an open geography.',e.x+cap*1.45,e.y+cap*2.5,cap,capInk);
-  if(!p)textReports.push({kind:'elsewhere-note',...fitPaperText(c,d,(composition.places.length?'':'No places kept: an open geography. ')+'Azimuthal equidistant around the archival locator, magnified to the kept places. Approximate locations; dated sources.',{x:e.x,y:e.y+cap*1.5,w:e.w,h:e.h-cap*1.5},{size:cap,min:9,leading:1.32,colour:capInk})});}
+  if(!p)textReports.push({kind:'elsewhere-note',...fitPaperText(c,d,(composition.places.length?'':'No places kept: an open geography. ')+'A globe you can turn: drag it. Faint marks are on the far side. Rings: 2,000, 5,000 and 10,000 km from Sleipner. Approximate locations; dated sources.',{x:e.x,y:e.y+cap*1.5,w:e.w,h:e.h-cap*1.5},{size:cap,min:9,leading:1.32,colour:capInk})});}
 
  // INFRASTRUCTURAL / the sea surface at Sleipner.
  const hy=l.horizonY;glowLine(c,[{x:0,y:hy},{x:p?w:l.imageRight+m*.7,y:hy}],t.horizon,1.1,t.glow);
@@ -147,16 +141,16 @@ export function paintDwellingHorizon(c,o,data,{width:w,height:h,print=false},dra
   label('depth',v.id+' '+v.mean_depth_m_bsl.toFixed(1),rulerX-9,ly,labelSize,colour,'right');
  }
  label('depth','m bsl',rulerX-9,regBottom+labelSize*1.55,Math.max(9,labelSize-1),capInk,'right');
- if(!small&&!l.short){const tagBox=labels.find(v=>v.kind==='selected-tag'),gx=rulerX+16+cap*1.45,gy=Math.max(hy+cap*1.15,Math.min(hy+l.ground.h*.085,tagBox?tagBox.y-cap*.3-2:Infinity)),full='GEOLOGICAL · '+depths.length+' INTERPRETED FOOTPRINTS / '+depths[0].mean_depth_m_bsl.toFixed(1)+'–'+depths.at(-1).mean_depth_m_bsl.toFixed(1)+' M BSL';c.font=cap+'px '+SANS;
+ if(!small&&!l.short){const tagBox=labels.find(v=>v.kind==='selected-tag'),gx=rulerX+16+cap*1.45,gy=Math.max(hy+cap*1.15,Math.min(hy+l.ground.h*.085,tagBox?tagBox.y-cap*.3-2:Infinity)),full='02  GEOLOGICAL · '+depths.length+' INTERPRETED FOOTPRINTS / '+depths[0].mean_depth_m_bsl.toFixed(1)+'–'+depths.at(-1).mean_depth_m_bsl.toFixed(1)+' M BSL';c.font=cap+'px '+SANS;
   // the depth range is already on the ruler; it is dropped here if it would run into the reading tag.
-  const clash=tagBox&&gx+c.measureText(full).width>tagBox.x-4&&gy+cap*.3>tagBox.y,s=clash?'GEOLOGICAL · '+depths.length+' INTERPRETED FOOTPRINTS':full;paintRegisterGlyph(c,'interpreted',rulerX+16+cap*.55,gy-cap*.36,cap*1.15,t.interpreted);label('geological',s,gx,gy,cap,capInk);}
+  const clash=tagBox&&gx+c.measureText(full).width>tagBox.x-4&&gy+cap*.3>tagBox.y,s=clash?'02  GEOLOGICAL · '+depths.length+' INTERPRETED FOOTPRINTS':full;paintRegisterGlyph(c,'interpreted',rulerX+16+cap*.55,gy-cap*.36,cap*1.15,t.interpreted);label('geological',s,gx,gy,cap,capInk);}
 
  // The authored axis: from the centre of the world drawing to the deepest
  // footprint. It is not a well path, a plume or a measured migration.
  const bottomY=scale.y(depths.at(-1).mean_depth_m_bsl);
- glowLine(c,[{x:axisX,y:disc.cy},{x:axisX,y:hy}],t.authored,.85,t.glow*.7,[2,4]);glowLine(c,[{x:axisX,y:hy},{x:axisX,y:bottomY}],t.authored,1.1,t.glow);
+ glowLine(c,sleipner.front?[{x:sleipner.x,y:sleipner.y},{x:axisX,y:disc.cy+disc.r},{x:axisX,y:hy}]:[{x:axisX,y:disc.cy+disc.r},{x:axisX,y:hy}],t.authored,.85,t.glow*.7,[2,4]);glowLine(c,[{x:axisX,y:hy},{x:axisX,y:bottomY}],t.authored,1.1,t.glow);
  // the axis says what it is: a drawn link from Sleipner on the map down to the store below it.
- {const size=Math.max(8.5,cap-2.5);c.save();c.font=size+'px '+SANS;c.globalAlpha=.9;d.text(c,'DRAWN LINK',axisX+10,bottomY+size*1.55,size,SANS,t.authored);d.text(c,'SLEIPNER → THE STORE',axisX+10,bottomY+size*2.85,size,SANS,t.authored);c.restore();}
+ {const size=Math.max(8.5,cap-2.5);c.save();c.font=size+'px '+SANS;c.globalAlpha=.9;d.text(c,'DRAWN LINK',axisX+10,bottomY+size*1.55,size,SANS,t.authored);d.text(c,'SLEIPNER → THE STORE BELOW',axisX+10,bottomY+size*2.85,size,SANS,t.authored);c.restore();}
  for(const yy of [hy,bottomY])paintRegisterGlyph(c,'authored',axisX,yy,cap*1.3,t.authored);registersDrawn.add('authored');
 
  // LOGOS / Layer 9 in plan: the seismic footprint, the calibrated simulation and the
@@ -171,7 +165,7 @@ export function paintDwellingHorizon(c,o,data,{width:w,height:h,print=false},dra
   for(const [i,y]of ys.entries()){const f=layer9Facts(F,y),ly=ladderTop+i*stepY,now=y===year;label('ladder',y+'  '+f.overlap.toFixed(2)+(f.persistence!==null?' / '+f.persistence.toFixed(2):''),lad.x+6,ly,Math.max(9,cap-.5),now?t.ink:capInk);ladderReport.push(f);}
   label('ladder-foot','simulation / 2006 map',lad.x+6,mb.y+mb.h+cap*.2,Math.max(9,cap-1),capInk);}
  {const from={x:axisX+5,y:bottomY},to=p?{x:mb.x+mb.w*.3,y:mb.y}:{x:mb.x,y:mb.y+mb.h*.78},ctrl=p?{x:axisX-mb.w*.2,y:(from.y+to.y)/2}:{x:(from.x+to.x)/2,y:Math.max(from.y,to.y)+l.ground.h*.05};c.save();c.globalAlpha=.72;c.strokeStyle=t.authored;c.lineWidth=.8;c.setLineDash([2,5]);c.beginPath();c.moveTo(from.x,from.y);c.quadraticCurveTo(ctrl.x,ctrl.y,to.x,to.y);c.stroke();c.restore();}
- {const top=mb.y-cap*(p?1.2:.9),s=(l.short?'':'LAYER 9 / ')+year+' · '+(F?layer9Facts(F,year).role.toUpperCase():'');paintRegisterGlyph(c,'computed',mb.x+cap*.55,top-cap*.36,cap*1.15,t.computed);label('model',s,mb.x+cap*1.45,top,cap,t.ink);
+ {const top=mb.y-cap*(p?1.2:.9),s=(l.short?'03  ':'03  LAYER 9 / ')+year+' · '+(F?layer9Facts(F,year).role.toUpperCase():'');paintRegisterGlyph(c,'computed',mb.x+cap*.55,top-cap*.36,cap*1.15,t.computed);label('model',s,mb.x+cap*1.45,top,cap,t.ink);
   const accountText=l.short?'FOOTPRINT · SIMULATION':'SEISMIC FOOTPRINT · CALIBRATED SIMULATION · THE 2006 MAP';c.font=cap+'px '+SANS;
   const box=s=>({x:mb.x,y:mb.y+mb.h+cap*1.55-cap,width:c.measureText(s).width,height:cap*1.25}),txt=overlaps(box(accountText),timeGeometry.label)?'LAYER 9':accountText,accountY=overlaps(box(txt),timeGeometry.label)?mb.y+mb.h-cap*.45:mb.y+mb.h+cap*1.55;
   label('account',txt,mb.x+(accountY<mb.y+mb.h?cap*.5:0),accountY,cap,t.ink);}
@@ -183,13 +177,21 @@ export function paintDwellingHorizon(c,o,data,{width:w,height:h,print=false},dra
    const r=paintLayer9Plan(c,b,{year:i===2?Math.max(2006,year):year,palette:pal,show,pad:4,scale:false,label:false,font:SANS});markReports.push(r);modelBoxes.push({...b,kind:name,role:'multiple'});cornerBrackets(c,b,t.horizon,{size:5,width:.8,alpha:.7});
    {const size=Math.max(9,cap-1.5);c.font=size+'px '+SANS;if(mr.h>cap*8&&c.measureText(plain).width<=b.w+gap*.9)label('multiple-plain',plain,b.x,b.y+b.h+cap*1.3,size,t.ink);}multiples.push({name,box:b});}}
  {const b=regions.caption,lines='Layer 9, the uppermost layer of CO₂ under the caprock, in plan on its 50 m grid. Filled cells: where the seismic echoes changed since 1994 (my footprint). Line: where the simulation, calibrated on 2001–2006 only, holds more than half a metre of CO₂. Dashed: the 2006 footprint, kept as it was. '+layer9Caption(year);
-  if(!l.short)label('caption-kicker','THE FIELD TEST',b.x,b.y+cap,cap,capInk);
+  if(!l.short)label('caption-kicker','04  THE FIELD TEST',b.x,b.y+cap,cap,capInk);
   const note=l.short?{y:b.y-cap*.6,height:0}:fitPaperText(c,d,lines,{x:b.x,y:b.y+cap+6,w:b.w,h:Math.max(cap*2.6,b.h*.66-cap)},{size:Math.max(10.5,fs-2.5),min:9,leading:1.3,colour:capInk});if(!l.short)textReports.push({kind:'model-note',...note});
   textReports.push({kind:'test-finding',...fitPaperText(c,d,'Calibrated, the simulation did not forecast the plume better than the last survey: level in 2010, behind in 2008.',{x:b.x,y:note.y+note.height+cap*.6,w:b.w,h:Math.max(cap*2.6,Math.min(cap*5.5,b.y+b.h-(note.y+note.height+cap*.6)))},{size:Math.max(11,fs-1.5),min:9.5,face:SERIF,leading:1.22,colour:t.ink})});}
 
+ // 06 THE ACCOUNT / stored against emitted on the same installation, 2023, and the climate scale.
+ let accountBox=null;
+ if(!p&&!l.short){const top=Math.max(...[regions.multiples,regions.caption].filter(Boolean).map(r=>r.y+r.h))+cap*1.6,bottom=l.index.y-cap*1.4,bx=regions.caption.x,bw=regions.caption.w;
+  if(bottom-top>=cap*7.5){accountBox={x:bx,y:top,w:bw,h:bottom-top};label('account-kicker','06  THE ACCOUNT / SLEIPNER, 2023',bx,top+cap,cap,capInk);
+   const rows=[['stored',106000,t.interpreted],['emitted by its turbines',658000,t.authored]],max=658000,barX=bx,barW=bw*.5,rowH=Math.min(cap*2.4,(bottom-top-cap*4.6)/2);
+   rows.forEach(([name,v,colour],i)=>{const y=top+cap*2.1+i*rowH,len=Math.max(2,barW*v/max);c.save();c.fillStyle=colour;c.globalAlpha=.85;c.fillRect(barX,y,len,Math.max(3,rowH*.32));c.restore();
+    const size=Math.max(9.5,cap-1);d.text(c,v.toLocaleString('en-GB')+' t',barX+len+6,y+Math.max(3,rowH*.32),size,SANS,t.ink);c.font=size+'px '+SANS;d.text(c,name.toUpperCase(),barX+len+6+c.measureText(v.toLocaleString('en-GB')+' t  ').width,y+Math.max(3,rowH*.32),size-1,SANS,capInk);});
+   textReports.push({kind:'account',...fitPaperText(c,d,'Stored is not avoided: the platform emitted more than six times what was stored. All CO₂ stored 1996–2011 equals about three hours of world fossil emissions.',{x:bx,y:top+cap*2.1+rowH*2+cap*.4,w:bw,h:Math.max(cap*2.4,bottom-(top+cap*2.1+rowH*2+cap*.4))},{size:Math.max(10.5,fs-2.5),min:9,leading:1.3,colour:t.ink})});}}
  // TEMPORAL / the public surveys, 1994–2010, and the surveys that exist but are not public.
  const {tl,ty,x0,x24}=timeGeometry;
- if(p)label('time','SEISMIC SURVEYS / 1994–2010',tl.x,tl.y+cap*1.2,cap,t.ink);else{label('time','SURVEYS',tl.x,ty-cap*.25,cap,t.ink);label('time','public, 1994–2010',tl.x,ty+cap*1.2,cap,capInk);}
+ if(p)label('time','05  SEISMIC SURVEYS / 1994–2010',tl.x,tl.y+cap*1.2,cap,t.ink);else{label('time','05  SURVEYS',tl.x,ty-cap*.25,cap,t.ink);label('time','public, 1994–2010',tl.x,ty+cap*1.2,cap,capInk);}
  {const xr=v=>x0+(x24-x0)*(v-1994)/16;d.line(c,x0,ty,x24,ty,t.ink,1);
   for(const v of [1994,1999,2001,2004,2006,2008,2010]){const x=xr(v),now=v===year;c.save();c.strokeStyle=t.ink;c.fillStyle=now?t.computed:t.paper;c.lineWidth=1;c.beginPath();c.arc(x,ty,now?4.6:3.2,0,Math.PI*2);c.fill();c.stroke();c.restore();if(!small||[1994,2001,2006,2010].includes(v))label('time',String(v).slice(small?2:0),x,ty+cap*1.95,cap,now?t.ink:capInk,'center');}}
  const vx=x24+12,vEnd=w+2;c.save();c.strokeStyle=t.void;c.globalAlpha=.6;c.lineWidth=.8;c.beginPath();c.rect(vx,ty-5,vEnd-vx,10);c.stroke();c.beginPath();c.rect(vx,ty-5,vEnd-vx,10);c.clip();c.beginPath();for(let x=vx-10;x<vEnd;x+=7){c.moveTo(x,ty+5);c.lineTo(x+10,ty-5);}c.stroke();c.restore();registersDrawn.add('void');
@@ -214,7 +216,7 @@ export function paintDwellingHorizon(c,o,data,{width:w,height:h,print=false},dra
  const notes=[LAYER9_NOTES.void,LAYER9_NOTES.coords,'Depth scale broken at '+HORIZON_BREAK_M+' m; footprints sit at exact representative mean depths. Horizon, axis, frames, brackets and connector are authored drawing.','Relations are authored, not transport links. The mesh is a drawing pattern.',LAYER9_NOTES.test,'Panagiotis Kalantzis / 2026 · '+LAYER9_NOTES.data];
  if(print){notes.push('Terms: co2datashare.org/sleipner-2019-benchmark-model/static/license.pdf · Full study: github.com/PanagKalan/geologographia-boundary-conditions');let y=f.y+(p?60:l.short?40:62);for(const s of notes){const rr=fitPaperText(c,d,s,{x:m,y,w:f.w,h:Math.max(12,h-y-4)},{size:p?Math.max(11,fs-3):Math.max(11,fs-4),min:9.5,leading:1.28,colour:capInk});textReports.push({kind:'source',...rr});y+=rr.height+4;}}
  c.restore();
- return{layout:{...l,relation:regions.relation,caption:regions.caption,multiples:regions.multiples,reflection:regions.reflection},drawing:geography,groundPolygons:polygons,reference_depths:depths,depth_scale:{break_m:HORIZON_BREAK_M,floor_m:HORIZON_DEPTH_FLOOR_M,scope:scale.scope},modelBoxes,targetPoints,markReports,distributionReports:[],layer9:{year,ladder:ladderReport,scope:LAYER9_SHEET_SCOPE},textReports,labels,legend,registers:legendKinds,scope:HORIZON_SCOPE,revision:65,tone,
+ return{layout:{...l,relation:regions.relation,caption:regions.caption,multiples:regions.multiples,reflection:regions.reflection,account:accountBox},drawing:geography,groundPolygons:polygons,reference_depths:depths,depth_scale:{break_m:HORIZON_BREAK_M,floor_m:HORIZON_DEPTH_FLOOR_M,scope:scale.scope},modelBoxes,targetPoints,markReports,distributionReports:[],layer9:{year,ladder:ladderReport,scope:LAYER9_SHEET_SCOPE},textReports,labels,legend,registers:legendKinds,scope:HORIZON_SCOPE,revision:65,tone,
   print_index:composition.places.map(v=>({ordinal:v.ordinal,name:v.name,country:v.country,source_label:v.source_label})),notes:print?notes:[],source_values_changed:false,
   graphic_meaning:'AUTHORED_SECTION_OF_SEPARATE_ARCHIVAL_INTERPRETED_AND_NUMERICAL_ACCOUNTS_NOT_A_REGISTERED_SUBSURFACE_MODEL'};
 }

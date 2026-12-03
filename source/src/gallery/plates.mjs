@@ -12,7 +12,7 @@ export const PLATES=Object.freeze([
  {n:5,act:'geo',key:'atlas',title:'Carbon infrastructure around the world',movement:'elsewhere'},
  {n:6,act:'geo',key:'descent',title:'Below the sea at Sleipner',movement:'ground'},
  {n:7,act:'logos',key:'outlines',title:'Nine interpreted outlines',movement:'outlines'},
- {n:8,act:'logos',key:'surveys',title:'The surveys',movement:'accounts'},
+ {n:8,act:'logos',key:'surveys',title:'The seismic surveys',movement:'accounts'},
  {n:9,act:'logos',key:'computed',title:'The computed account',movement:'accounts'},
  {n:10,act:'logos',key:'field',title:'The field test',movement:'accounts'},
  {n:11,act:'logos',key:'climate',title:'Stored is not avoided',movement:'accounts'},
