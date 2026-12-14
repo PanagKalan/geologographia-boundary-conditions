@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boundary Echoes · GeoLogoGraphia</title>
+<meta name="description" content="Sound sent down, a change sent back. An interactive sound work: your sound, passed through echoes recorded above the CO₂ stored at Sleipner, 1994 and 2010.">
+<link rel="preload" href="../fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 fill=%27%2308090a%27/%3E%3Ccircle cx=%278%27 cy=%278%27 r=%275%27 fill=%27none%27 stroke=%27%23f6d9a0%27/%3E%3Ccircle cx=%278%27 cy=%278%27 r=%271.5%27 fill=%27%23f6d9a0%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="echoes.css">
+</head>
+<body>
+<main class="work" id="work">
+  <section class="field" aria-label="Map of the sea surface above Sleipner">
+    <canvas id="map" tabindex="0" aria-describedby="map-help"></canvas>
+    <p class="field-hint" id="map-help">Click the sea to send your sound down. Drag to sail a survey line. Keyboard: arrow keys move, Enter sends.</p>
+    <p class="field-readout" id="readout" aria-live="polite"></p>
+    <div class="legend" aria-hidden="true">
+      <span class="scale"><i></i>1 km</span>
+      <span class="north">N ↑</span>
+      <span>ED50 / UTM 31N</span>
+    </div>
+  </section>
+
+  <aside class="panel" aria-label="Instrument">
+    <header class="head">
+      <p class="kicker">GeoLogoGraphia · Boundary Echoes · before the descent</p>
+      <h1>Sound sent down,<br><em>a change sent back</em></h1>
+    </header>
+
+    <section class="block" aria-labelledby="h-source">
+      <h2 id="h-source"><span class="mark composed">composed</span>1 · Your sound</h2>
+      <div class="seg" role="radiogroup" aria-label="Kind of source" id="source-kind">
+        <button role="radio" aria-checked="true" data-kind="pulse">Pulse</button>
+        <button role="radio" aria-checked="false" data-kind="sweep">Sweep</button>
+        <button role="radio" aria-checked="false" data-kind="tone">Tone</button>
+        <button role="radio" aria-checked="false" data-kind="voice">Voice</button>
+      </div>
+      <p class="note" id="source-note"></p>
+      <label class="slider"><span>Pitch</span><input type="range" id="pitch" min="0" max="1" step="0.001" value="0.32"><output id="pitch-out"></output></label>
+      <label class="slider"><span>Length</span><input type="range" id="length" min="0" max="1" step="0.001" value="0.25"><output id="length-out"></output></label>
+      <label class="slider"><span id="char-label">Bubble</span><input type="range" id="character" min="0" max="1" step="0.001" value="0.5"><output id="char-out"></output></label>
+      <div class="row" id="voice-row" hidden>
+        <button class="btn" id="record">Record 2.5 s</button>
+        <span class="note" id="voice-state">No recording yet.</span>
+      </div>
+      <canvas class="wave" id="wave" aria-label="Waveform of your sound"></canvas>
+      <button class="btn ghost" id="audition">Listen to your sound alone</button>
+    </section>
+
+    <section class="block" aria-labelledby="h-ground">
+      <h2 id="h-ground"><span class="mark archival">archival</span>2 · The ground that answers</h2>
+      <div class="seg" role="radiogroup" aria-label="Which recording answers" id="year">
+        <button role="radio" aria-checked="false" data-year="1994">1994</button>
+        <button role="radio" aria-checked="true" data-year="2010">2010</button>
+        <button role="radio" aria-checked="false" data-year="change">Change</button>
+      </div>
+      <p class="note" id="year-note"></p>
+    </section>
+
+    <section class="block trace-block" aria-labelledby="h-trace">
+      <h2 id="h-trace"><span class="mark archival">archival</span>3 · What came back</h2>
+      <div class="trace-wrap">
+        <canvas id="trace" aria-label="The recorded echo at the last point, two-way time from 0 to 1.4 seconds"></canvas>
+        <div class="trace-text" id="trace-text"><p>Send a sound to see the echo recorded at that point.</p></div>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="h-listen">
+      <h2 id="h-listen">4 · Listening</h2>
+      <div class="seg" role="radiogroup" aria-label="Time" id="speed">
+        <button role="radio" aria-checked="true" data-speed="1">True time</button>
+        <button role="radio" aria-checked="false" data-speed="4">4× faster</button>
+        <button role="radio" aria-checked="false" data-speed="8">8× faster</button>
+      </div>
+      <p class="note" id="speed-note"></p>
+      <label class="slider"><span>Volume</span><input type="range" id="volume" min="0" max="1" step="0.01" value="0.7"><output id="volume-out"></output></label>
+    </section>
+
+    <section class="block evidence" aria-labelledby="h-evidence">
+      <h2 id="h-evidence"><span class="mark computed">computed</span>5 · Evidence</h2>
+      <div class="meter"><div id="heard-bar"></div></div>
+      <p class="note" id="evidence-text">The ground has not been heard yet.</p>
+      <button class="btn" id="reveal" disabled>Show what was interpreted</button>
+      <a class="btn primary" id="descend" hidden href="../exhibition.html">Descend below Sleipner →</a>
+    </section>
+
+    <footer class="credits">
+      <p>Panagiotis Kalantzis · MARes Hybrid Arts, Ionian University · 2026–2027.</p>
+      <p>Echoes: Sleipner 4D Seismic Dataset, 2010 time-lapse processing (Equinor 2020, doi:10.11582/2020.00005). Outlines: Sleipner 2019 Benchmark Model (Equinor 2020, doi:10.11582/2020.00004). © The Sleipner Group, under the Sleipner CO₂ Reference Dataset Licence. No endorsement is claimed.</p>
+      <p><a href="https://github.com/PanagKalan/geologographia-boundary-conditions/tree/main/echoes">Source, method and fact-check</a> · <button class="link" id="about-open">About this work</button></p>
+    </footer>
+  </aside>
+</main>
+
+<div class="threshold" id="threshold" role="dialog" aria-modal="true" aria-labelledby="t-title">
+  <div class="threshold-inner">
+    <p class="kicker">GeoLogoGraphia · Boundary Echoes</p>
+    <h1 id="t-title">Sound sent down,<br><em>a change sent back</em></h1>
+    <p>Since 1996, CO₂ separated from natural gas at Sleipner has been injected into the Utsira Sand, about a kilometre below the North Sea. No one can see it there. It is known through sound: a ship sends a pulse down through the water and the rock, and records what comes back.</p>
+    <p>Where the CO₂ lies, the echoes are louder, and the sound that passes through it is slowed.</p>
+    <p>Here you compose the sound. What returns is your sound passed through an echo recorded at Sleipner, in 1994 before the injection or in 2010. Listen across the sea until the ground has been heard.</p>
+    <p class="ask">How will you listen?</p>
+    <div class="row">
+      <button class="btn primary" data-start="1">Headphones · true time</button>
+      <button class="btn" data-start="4">Laptop speakers · 4× faster</button>
+    </div>
+    <p class="note">The ground answers mostly below 50 Hz, in the time the sound takes to travel down and back, about one second. Small speakers cannot play it; at 4× faster it rises two octaves.</p>
+  </div>
+</div>
+
+<div class="about" id="about" role="dialog" aria-modal="true" aria-labelledby="a-title" hidden>
+  <div class="about-inner">
+    <button class="link close" id="about-close" aria-label="Close">Close ×</button>
+    <h2 id="a-title">How the sound is made</h2>
+    <p><b>Your sound</b> is synthesised in the browser, or recorded from your microphone. It is never stored or sent anywhere.</p>
+    <p><b>The echo</b> at each point is one recorded full-stack trace of the Sleipner 4D seismic data, taken every 100 m across the survey. The 1994 and 2010 recordings belong to one processing, made so that the two can be compared; above the store (0.3–0.7 s) their loudness agrees within 0.1%. <b>Change</b> is the 2010 trace minus the 1994 trace.</p>
+    <p><b>What you hear</b> is your sound convolved with that trace. This is the convolutional model of seismology, in which a recorded trace is a source signal convolved with the ground's reflections, used here as a sound-design method: the ground becomes an impulse response. Nothing is filtered or normalised point by point, so a louder echo is a louder recording. In true time, one second of sound is one second of two-way travel time.</p>
+    <p><b>The map</b> paints, where you have listened, the loudness of the recording between 0.80 and 1.10 s, the window of the Utsira Sand. Inside the 2010 outline of the uppermost layer, that echo is a median 10.9 dB louder in 2010 than in 1994; outside it, 0.2 dB quieter (computed in this work).</p>
+    <p><b>Loud is not proof.</b> Some places were loud in 1994, before any CO₂ was injected. The evidence is the change.</p>
+    <p>The outlines are interpretations of the 2010 survey, not measurements of the CO₂. Nothing here is a storage figure, a forecast or a safety assessment.</p>
+  </div>
+</div>
+
+<script defer src="echoes.js"></script>
+</body>
+</html>

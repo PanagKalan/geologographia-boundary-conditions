@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boundary Echoes · GeoLogoGraphia</title>
+<meta name="description" content="Sound sent down, a change sent back. Press the sea above Sleipner, send a sound down, and wait for what the ground returns.">
+<link rel="preload" href="../fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 fill=%27%230b1418%27/%3E%3Cpath d=%27M2 6h12M2 9h12M2 12h12%27 stroke=%27%23c9d6d6%27 stroke-width=%27.8%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="sea.css">
+</head>
+<body>
+<canvas id="sea" tabindex="0" aria-label="The sea above Sleipner, seen from above. Click to send a pulse down; drag to sail a survey line."></canvas>
+
+<header class="mark">
+  <span>Boundary Echoes</span>
+  <button class="quiet" id="about-open">About</button>
+</header>
+
+<p class="hint" id="hint" aria-live="polite"></p>
+
+<div class="mode" aria-hidden="true"><span>Pulse</span><canvas id="wave" width="120" height="28"></canvas></div>
+
+
+<pre class="readout" id="readout" aria-live="polite"></pre>
+
+<a class="descend" id="descend" hidden href="../exhibition.html">Descend below Sleipner</a>
+
+<div class="threshold" id="threshold" role="dialog" aria-modal="true" aria-labelledby="t-title">
+  <div class="col">
+    <p class="kicker">GeoLogoGraphia</p>
+    <h1 id="t-title">Sound sent down,<br>a change sent back.</h1>
+    <p>Below this sea, at Sleipner, carbon dioxide has been kept in the rock since 1996. It cannot be seen. It can be listened for.</p>
+    <p>Click the sea to send a pulse down, or drag to sail a line. Then wait.</p>
+    <div class="choose">
+      <button data-start="1">With headphones</button>
+      <button data-start="4">With speakers</button>
+    </div>
+    <p class="small">The ground answers low. With speakers the echoes are played four times faster, so they can be heard.</p>
+  </div>
+</div>
+
+<div class="about" id="about" role="dialog" aria-modal="true" aria-labelledby="a-title" hidden>
+  <div class="col">
+    <button class="quiet close" id="about-close">Close</button>
+    <h2 id="a-title">About this work</h2>
+    <p><b>Your sound</b> is a pulse made in the browser, shaped like the air-gun pulses of a marine seismic survey: a sharp strike, then the weaker pulses of the bubble. Hold longer for a longer, deeper pulse. Drag across the sea to sail a line, firing as you go, as a survey ship does.</p>
+    <p><b>The echo</b> is your sound convolved with a seismic trace recorded at that place in 2010, from the Sleipner 4D seismic data (one trace every 100 m). In seismology a recorded trace is a source signal convolved with the reflections of the ground; here the ground becomes the response of a room. The trace is not filtered or normalised, so a louder echo is a louder recording.</p>
+    <p><b>The light</b> that returns is the strength of the reflections (envelope) of the same survey between 0.76 and 1.14 s two-way time, one trace every 50 m, slice by slice from shallow to deep. Pale is what was already there in 1994. Clear blue is what is stronger in 2010 than in 1994.</p>
+    <p><b>The pause</b> before the return is composed. The echo itself keeps its recorded timing (four times faster with speakers).</p>
+    <p><b>The lines</b> that appear at the end are interpreted outlines of the nine CO₂ layers in 2010. They are interpretations, not measurements. Nothing here is a storage figure, a forecast or a safety assessment.</p>
+    <p class="small">Data: Sleipner 4D Seismic Dataset (Equinor 2020, doi:10.11582/2020.00005); Sleipner 2019 Benchmark Model (Equinor 2020, doi:10.11582/2020.00004). © The Sleipner Group, Sleipner CO₂ Reference Dataset Licence. No endorsement is claimed.</p>
+    <p class="small">Panagiotis Kalantzis · MARes Hybrid Arts, Ionian University · 2026–2027 · <a href="instrument.html">The instrument (detailed version)</a> · <a href="https://github.com/PanagKalan/geologographia-boundary-conditions/tree/main/echoes">Source and method</a></p>
+  </div>
+</div>
+
+<script defer src="sea.js"></script>
+</body>
+</html>

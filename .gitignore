@@ -4,3 +4,6 @@ source/site/
 source/prologue/__pycache__/
 .DS_Store
 *.log
+*.sgy
+*.segy
+__pycache__/

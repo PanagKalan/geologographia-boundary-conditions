@@ -20,7 +20,7 @@ The Layer 9 study (`study/layer9/`, `research/LAYER9_STUDY.md`) also shows footp
 > Equinor (2020). *Sleipner 4D Seismic Dataset*. Prepared by Anne-Kari Furre. CO2DataShare. https://doi.org/10.11582/2020.00005
 > Seismic data acquired for Licence PL046 (1994, 2004, 2006, 2008, 2010) and the SACS project (1999, 2001); processing financed by SACS, CO2Remove and Licence PL046.
 
-No seismic data are included in the repository; only derived footprint maps are shown.
+The Layer 9 study shows only derived footprint maps. *Boundary Echoes* (`docs/echoes/`, `echoes/`) includes a selection of the seismic data as Adapted Material: from the 2010 time-lapse processing, one full-stack trace every 100 m of the 1994 baseline and the 2010 monitor, 0–1.4 s, quantised to 16 bits; reflection-strength envelopes every 50 m between 0.76 and 1.14 s; RMS loudness maps at 25 m in the window 0.80–1.10 s; and impulse responses (WAV) along one south–north line. The full seismic cubes are not included.
 
 This material is shared under the **Sleipner CO₂ Reference Dataset Licence** (https://co2datashare.org/sleipner-2019-benchmark-model/static/license.pdf), with attribution to The Sleipner Group as §3.3 requires. Any recipient may use it under the same terms. It may not be sold (§3.2).
 
