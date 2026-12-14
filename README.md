@@ -12,10 +12,11 @@ Go straight to the exhibition: [`exhibition.html`](https://panagkalan.github.io/
 
 ## The work
 
-The work has two parts.
+The work has three parts.
 
 1. **Prologue: GEOLOGOGRAPHIA.** A cartographic instrument built around the question *what sustains an inhabited place?* Visitors turn a ring of concepts and landscapes, choose a point of view and compose relations. The prologue introduces hidden landscapes, the Negative Atlas and the relation between people and the ground they depend on.
-2. **Exhibition: Boundary Conditions.** Fourteen plates in four movements:
+2. **Boundary Echoes: Sound sent down, a change sent back.** The sea above Sleipner, seen from above. The visitor sends a pulse down, like a survey ship, and after a pause the ground answers: the pulse passed through the seismic trace recorded there in 2010, and a flash of the reflections that are stronger in 2010 than in 1994. Once enough of the changed ground has been heard, the visitor descends below Sleipner. See [`echoes/`](echoes/README.md).
+3. **Exhibition: Boundary Conditions.** Fourteen plates in four movements:
    - **GEO, the ground:** hidden infrastructure; an archive of 54 carbon capture and storage records in 26 countries; the descent below Sleipner.
    - **LOGOS, how we know it:** the nine interpreted outlines of the 2010 CO₂ plume; the public 4D seismic surveys of Layer 9, 1994–2010; a simulation of Layer 9 calibrated on the published maps of 2001–2006, shown as a turning relief with what the calibration changed; a field test of its forecasts for 2008 and 2010 against the simplest forecast, the 2006 map unchanged; and the climate account in tonnes.
    - **VOID, where evidence stops:** the surveys of 2013, 2016 and 2020, which exist but are not public; an imagined closure; and what the work cannot know.
@@ -35,7 +36,8 @@ The 3D plates need WebGL. Sound starts only after a visitor action.
 
 | Path | Contents |
 |---|---|
-| `docs/` | The published website, served by GitHub Pages |
+| `docs/` | The published website, served by GitHub Pages (`docs/echoes/`: Boundary Echoes) |
+| `echoes/` | Boundary Echoes: data pipeline, impulse responses (WAV) and fact-check |
 | `source/` | Source of the exhibition (`src/`, `scripts/`) and of the prologue (`source/prologue/`) |
 | `research/` | Methodology, the claim-by-claim fact-check ledger, the model record and the Layer 9 study |
 | `study/layer9/` | MATLAB/MRST code, summary results and figures of the Layer 9 study |
@@ -56,7 +58,7 @@ node scripts/seed-dist.mjs        # copies the frozen data modules from ../docs 
 node scripts/build-gallery.mjs    # builds the exhibition and the website package in site/
 ```
 
-Copy `source/site/` over `docs/` to publish. The data modules (`field-data.js`, `reference-data.js` and others) are frozen exports of the MATLAB/MRST research; `field-data.js` is written by `source/scripts/prepare-field.py`, which checks every overlap against the study's results. MATLAB is not needed to view or rebuild the artwork.
+Copy `source/site/` over `docs/` to publish (Boundary Echoes in `docs/echoes/` is not built from `source/` and stays in place). The data modules (`field-data.js`, `reference-data.js` and others) are frozen exports of the MATLAB/MRST research; `field-data.js` is written by `source/scripts/prepare-field.py`, which checks every overlap against the study's results. MATLAB is not needed to view or rebuild the artwork.
 
 ## The science, briefly
 
