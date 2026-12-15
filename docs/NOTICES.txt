@@ -1,0 +1,29 @@
+GEOLOGOGRAPHIA · Atlas — credits and licences
+
+AUTHOR
+Panagiotis Kalantzis. MARes Hybrid Arts, Department of Audio & Visual Arts, Ionian University, 2026–2027.
+Concept, research, texts, data processing, drawings, films, sound and code: (c) 2026 Panagiotis Kalantzis, unless named below.
+
+CODE
+js/app.js, app.css, index.html, js/gg_decode.js and the map renderer in js/gpu.js: (c) 2026 Panagiotis Kalantzis. Field texture, ring, rays and drawn-plate routines are adapted from the author's own prologue for Boundary Conditions (Carmentalia, 2026). Equal Earth projection: Šavrič, Patterson & Jenny 2018 (formula, no code copied). The page makes no network calls.
+- three.js r187 (0.187.0), (c) 2010-2026 three.js authors, MIT licence, bundled in js/gpu.js with its glTF loader (examples/jsm/loaders/GLTFLoader.js). https://github.com/mrdoob/three.js/blob/r187/LICENSE
+- meshopt decoder (meshoptimizer), (c) 2016-2026 Arseny Kapoulkine, MIT licence, bundled in js/gpu.js. https://github.com/zeux/meshoptimizer
+- Built with esbuild (MIT), glTF Transform (MIT) and meshoptimizer (MIT); these tools are not shipped.
+
+FONTS (SIL Open Font License 1.1; licence texts in fonts/)
+- JetBrains Mono (400, 700), Copyright 2020 The JetBrains Mono Project Authors. fonts/OFL_JetBrainsMono.txt
+- Fira Sans (400, 600) and Fira Sans Extra Condensed (600, 700). fonts/OFL_FiraSans.txt, fonts/OFL_FiraSansExtraCondensed.txt
+
+DATA (each layer file in data/ carries its own licence and credit; the page shows them with every map, in the evidence panel, in the readout and on every export)
+- Base map: made with Natural Earth (public domain).
+- Layers: CC BY 4.0, CC BY 3.0, public domain, NLOD 2.0 and EU reuse with acknowledgment, as each layer states.
+- OpenStreetMap layers (servers, access limits, discarded matter): (c) OpenStreetMap contributors, ODbL 1.0. Each sits in its own file and meets other data only on screen.
+- Sediment: Dutkiewicz & Müller 2021, CC BY-SA 4.0. A map that uses it is CC BY-SA 4.0.
+- Value map (geology at storage sites): GLiM (CC BY 3.0); Sodir (NLOD 2.0); US EPA GHGRP and Natural Earth (public domain).
+- Datasheets: one per layer in datasheets/, with sources, licences and processing steps.
+
+DRAWINGS, MODELS, FILMS, SOUND
+- Drawings (DRAWN face): synthetic line drawings by the author, built from the atlas's records.
+- Instrument body (data/body/): models made by the author in Blender from the atlas's tables. Each specimen file is derived from one layer only and carries that layer's licence and credit.
+- Passage films and stills (passages/): synthetic films by the author, made in Blender and encoded with ffmpeg. They hold no layer data.
+- Passage sound (passages/*_sound.mp4): composed by the author with code. Not made from data. Off until the visitor turns it on.

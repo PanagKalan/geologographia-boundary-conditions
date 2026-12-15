@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S11 GEOLOGY: datasheet · GEOLOGOGRAPHIA · Atlas Entrance</title>
+<style>
+:root{--paper:#e5e6e1;--wash:#f5f6f2;--ink:#141515;--muted:#575b58}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Fira Sans",system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem 4rem;background:var(--wash);min-height:100vh;border-left:1px solid var(--ink);border-right:1px solid var(--ink)}
+.k{font:700 .72rem/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;color:var(--muted)}
+h1{font:600 2rem/1.1 "Fira Sans Extra Condensed","Fira Sans",sans-serif;margin:.4rem 0 1rem}
+h2{font:700 .8rem/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;border-top:1px solid var(--ink);padding-top:.7rem;margin:1.6rem 0 .4rem}
+code{font:.85em "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}li,p{overflow-wrap:anywhere}
+a{color:inherit}a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--muted);padding:.3rem .5rem;text-align:left;font-size:.9rem}
+</style></head><body><main>
+<p class="k">GEOLOGOGRAPHIA · ATLAS · DATASHEET</p>
+<h1>S11 GEOLOGY: datasheet</h1>
+<p>Atlas Entrance (Plate 00), GEO step. Grid layer v1, 7 November 2026. Evidence: <strong>INTERPRETATION of a gridded map</strong> (class DER).</p>
+<h2>What it shows</h2>
+<p>The dominant lithology class of the global lithological map, gridded at 0.5 degrees.</p>
+<h2>What it does not show</h2>
+<p>Local geology: the grid is coarse; full-resolution polygons exist on request from the authors.</p>
+<h2>Sources</h2>
+<ul>
+<li>GLiM v1.0 gridded 0.5 deg. Hartmann &amp; Moosdorf 2012. https://doi.org/10.1594/PANGAEA.788537. Licence: CC BY 3.0. Version: 1.0. Accessed 2026-11-06. 00_raw/pangaea_glim sha256 43b4ce32.</li>
+</ul>
+<h2>Processing</h2>
+<p>Grid: 0.25 deg, EPSG:4326, 1440 x 720 cells; file <code>01_derived/grid025/S11_geology.tif</code> (sha256 38fd88a3139fee35...); bands: value; signal.
+Value: GLiM class 1-16. Aggregation: 0.5 deg cells repeated 2x2.
+- harmonise_025.py: every layer onto one grid, 0.25 deg EPSG:4326 (1440 x 720); band 1 value, band 2 signal (rule in layer_spec.csv), band 3 extra</p>
+<h2>Signal rule</h2>
+<p>Basic (mafic) igneous rocks: vb and pb. Cells where it holds: 12,776 (6,248,855 km2). The rule is an INTERPRETATION used for pair maps; it can be edited in <code>06_GEO/layer_spec.csv</code>.</p>
+<h2>Checks</h2>
+<ul>
+<li>classes 1-16 read from the PANGAEA Classnames file</li>
+</ul>
+<h2>Gaps</h2>
+<ul>
+<li>S: Sufficiency: coverage or resolution too thin</li>
+<li>Notes: rock family of the basalt used in WEATHERING</li>
+</ul>
+<h2>Licence and credit</h2>
+<p>Hartmann &amp; Moosdorf (2012), GLiM, PANGAEA doi:10.1594/PANGAEA.788537, CC BY 3.0. Consequence: credit Hartmann &amp; Moosdorf 2012.</p>
+<h2>Use in the atlas</h2>
+<p>Pairs with named landscapes: P-S11-S12 SUBSURFACE STORAGE (0 cells together); P-S11-S21 THE WEATHERED FIELD (4309 cells together). Every pair map shows co-location only, never a cause.</p>
+<h2>Not for</h2>
+<p>Navigation, legal or regulatory claims, site-level decisions, or any statement that one layer causes another.</p>
+<h2>Reproduce</h2>
+<p><code>04_scripts/geo/harmonise_025.py</code> (run with the QGIS Python: <code>python-qgis-ltr.bat harmonise_025.py &lt;status.json&gt; S11</code>).</p>
+<p class="k">Text © 2026 Panagiotis Kalantzis. The data keep the licences named above. Source: <code>06_GEO/datasheets/S11.md</code> (sha256 eb0a9e6bbae48be9…).</p>
+</main></body></html>

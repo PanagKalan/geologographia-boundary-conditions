@@ -1,6 +1,6 @@
 # Boundary Echoes
 
-**Sound sent down, a change sent back.** An interactive sound work that comes before the descent below Sleipner in *GeoLogoGraphia: Boundary Conditions*. The prologue's door leads here, and "Descend below Sleipner" leads on to the exhibition.
+**Sound sent down, a change sent back.** An interactive sound work that comes before the descent below Sleipner in *GeoLogoGraphia: Boundary Conditions*. The Atlas's passage into Boundary Conditions leads here, and "Descend below Sleipner" leads on to the exhibition.
 
 **▶ Open:** https://panagkalan.github.io/geologographia-boundary-conditions/echoes/
 

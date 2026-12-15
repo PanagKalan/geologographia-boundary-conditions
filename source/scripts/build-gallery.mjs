@@ -34,17 +34,11 @@ for(const m of offline.matchAll(/<script src="([^"]+)"><\/script>/g)){const name
 offline=offline.replace(/src="(assets\/[^"]+\.jpg)"/g,(_,file)=>'src="data:image/jpeg;base64,'+fs.readFileSync('dist/'+file).toString('base64')+'"');
 offline=offline.replace('</body>',()=>'<template id="offline-third-party-notices"><pre>'+notice.replaceAll('&','&amp;').replaceAll('<','&lt;')+'</pre></template></body>');
 if(/<script[^>]*\ssrc=|<link[^>]*stylesheet|url\(['"]?fonts\//.test(offline.replace(/<script[^>]*>[\s\S]*?<\/script>/g,'')))throw Error('OFFLINE_EXTERNAL_RUNTIME_REFERENCE');
-// the Carmentalia prologue links to the offline exhibition in the offline edition.
-offline=offline.replaceAll('href="prologue/index.html"','href="GeoLogoGraphia_Prologue_offline.html"');
+// in the offline edition the way back leads to the Atlas, which opens from a folder (docs/index.html).
+offline=offline.replaceAll('href="prologue/index.html"','href="index.html"');
 fs.writeFileSync('dist/GeoLogoGraphia_BoundaryConditions_Exhibition_offline.html',offline);
-// the prologue (its own self-contained app, built from prologue/ with python3 prologue/build.py)
-// is the entrance at dist/prologue/; its portal leads to the exhibition at ../index.html.
-const prologue=fs.readFileSync('prologue/dist/index.html','utf8'),prologueLink='"url":"../index.html"';
-if(prologue.split(prologueLink).length!==2)throw Error('PROLOGUE_EXHIBIT_URL_NOT_CONFIGURED');
-fs.mkdirSync('dist/prologue',{recursive:true});fs.writeFileSync('dist/prologue/index.html',prologue);
-fs.writeFileSync('dist/GeoLogoGraphia_Prologue_offline.html',prologue.replace(prologueLink,'"url":"GeoLogoGraphia_BoundaryConditions_Exhibition_offline.html"'));
 // Remove interface files from earlier builds.
 for(const old of ['app.js','scene.js','theatre.css','spatial.css'])fs.rmSync('dist/'+old,{force:true});
-// the website package (site/): the root opens the prologue, which leads to exhibition.html.
+// the website package (site/): exhibition.html; the root (the Atlas) and echoes/ are kept in docs/.
 const {packageSite}=await import('./package-site.mjs');const site=packageSite('dist','site');
-console.log(JSON.stringify({site_files:site.files,prologue_bytes:Buffer.byteLength(prologue),renderer_and_controller_bytes:fs.statSync('dist/gallery.js').size,offline_bytes:Buffer.byteLength(offline),fonts_embedded_offline:true,external_runtime_dependencies:false}));
+console.log(JSON.stringify({site_files:site.files,renderer_and_controller_bytes:fs.statSync('dist/gallery.js').size,offline_bytes:Buffer.byteLength(offline),fonts_embedded_offline:true,external_runtime_dependencies:false}));

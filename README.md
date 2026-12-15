@@ -1,6 +1,6 @@
 # GeoLogoGraphia: Boundary Conditions
 
-**A performed negative atlas.** An interactive web artwork about carbon dioxide stored beneath the North Sea at Sleipner, Norway: about the landscapes industrial life keeps out of sight, and about the limits of computed futures.
+**A performed atlas.** An interactive web artwork about carbon dioxide stored beneath the North Sea at Sleipner, Norway: about the landscapes industrial life keeps out of sight, and about the limits of computed futures.
 
 Panagiotis Kalantzis · MARes Hybrid Arts, Department of Audio & Visual Arts, Ionian University · 2026–2027
 Exhibited at *Carmentalia: The Future of Humanity and Technology*, Poznań, 2026.
@@ -14,7 +14,7 @@ Go straight to the exhibition: [`exhibition.html`](https://panagkalan.github.io/
 
 The work has three parts.
 
-1. **Prologue: GEOLOGOGRAPHIA.** A cartographic instrument built around the question *what sustains an inhabited place?* Visitors turn a ring of concepts and landscapes, choose a point of view and compose relations. The prologue introduces hidden landscapes, the Negative Atlas and the relation between people and the ground they depend on.
+1. **Entrance: GEOLOGOGRAPHIA · Atlas.** A cartographic instrument built around the question *what does it mean to dwell on Earth?* Two rings carry eighteen measured layers of the planet; two layers turned to the reading head make a combination, which opens a landscape of the research model or a map of where the two occur together, and every claim carries its evidence. Boundary Conditions is the first work in the Atlas: PROJECTS, or ENTER at the plate of Subsurface storage, opens its passage, a short film, and leads into Boundary Echoes. The Atlas is a separate work, built in its own repository; this repository publishes its built files at the site root (see `docs/NOTICES.txt`).
 2. **Boundary Echoes: Sound sent down, a change sent back.** The sea above Sleipner, seen from above. The visitor sends a pulse down, like a survey ship, and after a pause the ground answers: the pulse passed through the seismic trace recorded there in 2010, and a flash of the reflections that are stronger in 2010 than in 1994. Once enough of the changed ground has been heard, the visitor descends below Sleipner. See [`echoes/`](echoes/README.md).
 3. **Exhibition: Boundary Conditions.** Fourteen plates in four movements:
    - **GEO, the ground:** hidden infrastructure; an archive of 54 carbon capture and storage records in 26 countries; the descent below Sleipner.
@@ -28,7 +28,7 @@ Every image carries one of six marks (archival, authored, interpreted, computed,
 
 - **Online:** the link above.
 - **Locally:** serve the `docs/` folder with any static web server, e.g. `cd docs && python3 -m http.server`, then open http://localhost:8000.
-- **Offline, without a server:** open `docs/GeoLogoGraphia_Prologue_offline.html`. It leads to `GeoLogoGraphia_BoundaryConditions_Exhibition_offline.html`. Both files are self-contained.
+- **Offline, without a server:** open `docs/index.html` (the Atlas works from a folder). Opened this way, its passage leads to `GeoLogoGraphia_BoundaryConditions_Exhibition_offline.html`, which is self-contained. Boundary Echoes needs a server.
 
 The 3D plates need WebGL. Sound starts only after a visitor action.
 
@@ -38,7 +38,7 @@ The 3D plates need WebGL. Sound starts only after a visitor action.
 |---|---|
 | `docs/` | The published website, served by GitHub Pages (`docs/echoes/`: Boundary Echoes) |
 | `echoes/` | Boundary Echoes: data pipeline, impulse responses (WAV) and fact-check |
-| `source/` | Source of the exhibition (`src/`, `scripts/`) and of the prologue (`source/prologue/`) |
+| `source/` | Source of the exhibition (`src/`, `scripts/`) |
 | `research/` | Methodology, the claim-by-claim fact-check ledger, the model record and the Layer 9 study |
 | `study/layer9/` | MATLAB/MRST code, summary results and figures of the Layer 9 study |
 | `LICENSE` | MIT licence for the code |
@@ -54,11 +54,10 @@ Requires Node.js 20+ and Python 3.
 cd source
 npm ci
 node scripts/seed-dist.mjs        # copies the frozen data modules from ../docs into dist/
-(cd prologue && python3 build.py) # builds the prologue
 node scripts/build-gallery.mjs    # builds the exhibition and the website package in site/
 ```
 
-Copy `source/site/` over `docs/` to publish (Boundary Echoes in `docs/echoes/` is not built from `source/` and stays in place). The data modules (`field-data.js`, `reference-data.js` and others) are frozen exports of the MATLAB/MRST research; `field-data.js` is written by `source/scripts/prepare-field.py`, which checks every overlap against the study's results. MATLAB is not needed to view or rebuild the artwork.
+Copy `source/site/` over `docs/` to publish (the Atlas at the root and Boundary Echoes in `docs/echoes/` are not built from `source/` and stay in place). The data modules (`field-data.js`, `reference-data.js` and others) are frozen exports of the MATLAB/MRST research; `field-data.js` is written by `source/scripts/prepare-field.py`, which checks every overlap against the study's results. MATLAB is not needed to view or rebuild the artwork.
 
 ## The science, briefly
 

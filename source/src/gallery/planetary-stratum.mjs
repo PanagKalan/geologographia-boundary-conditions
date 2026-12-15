@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 
-// The Negative Atlas below the surface. Records whose archive entry reports
+// The Atlas below the surface. Records whose archive entry reports
 // storing or injecting CO₂ underground drop a line below the globe's surface to a
 // shared inner shell, where they are joined to their nearest neighbours: separate
 // places drawn as one underground landscape. This is an authored relation. The

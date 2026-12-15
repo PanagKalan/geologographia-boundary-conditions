@@ -41,7 +41,7 @@ export function prologuePlates(){
  </g>`;
  const hidden=`<g class="folio folio-hidden">
   <defs><clipPath id="plate-cloud"><rect x="140" y="150" width="470" height="112"/></clipPath><clipPath id="plate-sea"><rect x="140" y="340" width="470" height="112"/></clipPath><clipPath id="plate-carbon"><rect x="140" y="530" width="470" height="112"/></clipPath></defs>
-  ${rule(104,'III / THE NEGATIVE ATLAS')}
+  ${rule(104,'III / THE ATLAS')}
   <g class="plate-ink attention-energy" clip-path="url(#plate-cloud)">${contours(366,213,270,.8,19)}<path d="M180 174H208V245H180ZM220 174H248V245H220ZM260 174H288V245H260ZM300 174H328V245H300Z" opacity=".65"/></g>
   <g class="plate-ink attention-labour" clip-path="url(#plate-sea)">${contours(412,430,295,2.1,17)}<path d="M140 360Q180 350 225 360T315 360T405 360T495 360T610 360M285 360V442M282 365L289 367M282 378L289 380M282 391L289 393" opacity=".7"/></g>
   <g class="plate-ink attention-residue" clip-path="url(#plate-carbon)">${contours(357,614,239,3.5,16)}<path d="M460 531V585L433 615M140 552Q360 533 610 562M140 574Q380 563 610 583" opacity=".7"/></g>
