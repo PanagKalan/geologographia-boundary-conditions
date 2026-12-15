@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S09 ATMOSPHERE: datasheet · GEOLOGOGRAPHIA · Atlas Entrance</title>
+<style>
+:root{--paper:#e5e6e1;--wash:#f5f6f2;--ink:#141515;--muted:#575b58}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Fira Sans",system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem 4rem;background:var(--wash);min-height:100vh;border-left:1px solid var(--ink);border-right:1px solid var(--ink)}
+.k{font:700 .72rem/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;color:var(--muted)}
+h1{font:600 2rem/1.1 "Fira Sans Extra Condensed","Fira Sans",sans-serif;margin:.4rem 0 1rem}
+h2{font:700 .8rem/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;border-top:1px solid var(--ink);padding-top:.7rem;margin:1.6rem 0 .4rem}
+code{font:.85em "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}li,p{overflow-wrap:anywhere}
+a{color:inherit}a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--muted);padding:.3rem .5rem;text-align:left;font-size:.9rem}
+</style></head><body><main>
+<p class="k">GEOLOGOGRAPHIA · ATLAS · DATASHEET</p>
+<h1>S09 ATMOSPHERE: datasheet</h1>
+<p>Atlas Entrance (Plate 00), GEO step. Grid layer v1, 7 November 2026. Evidence: <strong>MODEL/ESTIMATE</strong> (class MOD).</p>
+<h2>What it shows</h2>
+<p>Modelled CO2 emissions in 2024, summed per cell.</p>
+<h2>What it does not show</h2>
+<p>CO2 concentration in the air (CO2 is well mixed) or measured emissions at any site.</p>
+<h2>Sources</h2>
+<ul>
+<li>EDGAR 2026 GHG: CO2 totals 2024. European Commission JRC. https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/EDGAR/datasets/EDGAR_2026_GHG/CO2/TOTALS/emi_nc/EDGAR_2026_GHG_CO2_2024_TOTALS_emi_nc.zip. Licence: CC BY 4.0. Version: EDGAR 2026 GHG. Accessed 2026-11-06. 00_raw/jrc_edgar sha256 d5ecfca9.</li>
+</ul>
+<h2>Processing</h2>
+<p>Grid: 0.25 deg, EPSG:4326, 1440 x 720 cells; file <code>01_derived/grid025/S09_atmosphere.tif</code> (sha256 b8a558c76d06a302...); bands: value; signal.
+Value: t CO2 per cell per year (sum). Aggregation: 0.1 deg cells summed (GDAL sum).
+- unzip to working copies (lossless); zip-slip path check
+- harmonise_025.py: every layer onto one grid, 0.25 deg EPSG:4326 (1440 x 720); band 1 value, band 2 signal (rule in layer_spec.csv), band 3 extra</p>
+<h2>Signal rule</h2>
+<p>Top 10% of emitting cells. Cells where it holds: 77,589 (48,416,400 km2). The rule is an INTERPRETATION used for pair maps; it can be edited in <code>06_GEO/layer_spec.csv</code>.</p>
+<h2>Checks</h2>
+<ul>
+<li>global total 39.775 Gt CO2 before and after aggregation</li>
+</ul>
+<h2>Gaps</h2>
+<ul>
+<li>U: Usability: modelled, interpolated or proxy values</li>
+<li>Notes: where CO2 is emitted, not concentration</li>
+</ul>
+<h2>Licence and credit</h2>
+<p>EDGAR 2026 GHG, European Commission JRC, CC BY 4.0. Consequence: credit EC JRC EDGAR.</p>
+<h2>Use in the atlas</h2>
+<p>Pairs with named landscapes: P-S09-S10 ENGINEERED ATMOSPHERES (31251 cells together); P-S09-S12 CARBON STORAGE AS A QUESTION (28 cells together). Every pair map shows co-location only, never a cause.</p>
+<h2>Not for</h2>
+<p>Navigation, legal or regulatory claims, site-level decisions, or any statement that one layer causes another.</p>
+<h2>Reproduce</h2>
+<p><code>04_scripts/geo/harmonise_025.py</code> (run with the QGIS Python: <code>python-qgis-ltr.bat harmonise_025.py &lt;status.json&gt; S09</code>).</p>
+<p class="k">Text © 2026 Panagiotis Kalantzis. The data keep the licences named above. Source: <code>06_GEO/datasheets/S09.md</code> (sha256 8288b2b02f314245…).</p>
+</main></body></html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V-S11-S12 GEOLOGY at STORAGE: value map datasheet · GEOLOGOGRAPHIA · Atlas Entrance</title>
+<style>
+:root{--paper:#e5e6e1;--wash:#f5f6f2;--ink:#141515;--muted:#575b58}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Fira Sans",system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem 4rem;background:var(--wash);min-height:100vh;border-left:1px solid var(--ink);border-right:1px solid var(--ink)}
+.k{font:700 .72rem/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;color:var(--muted)}
+h1{font:600 2rem/1.1 "Fira Sans Extra Condensed","Fira Sans",sans-serif;margin:.4rem 0 1rem}
+h2{font:700 .8rem/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;border-top:1px solid var(--ink);padding-top:.7rem;margin:1.6rem 0 .4rem}
+code{font:.85em "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}li,p{overflow-wrap:anywhere}
+a{color:inherit}a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--muted);padding:.3rem .5rem;text-align:left;font-size:.9rem}
+</style></head><body><main>
+<p class="k">GEOLOGOGRAPHIA · ATLAS · DATASHEET</p>
+<h1>V-S11-S12 GEOLOGY at STORAGE: value map datasheet</h1>
+<p>Atlas Entrance (Plate 00), GEO step. Value map v1, 7 November 2026. Evidence: <strong>INTERPRETATION of a gridded map (onshore rock class); SOURCE CLAIM (site records)</strong>. Landscape: L06 SUBSURFACE STORAGE.</p>
+<h2>Question</h2>
+<p>What rock does CO2 storage sit in?</p>
+<h2>Rule</h2>
+<p>In each STORAGE signal cell, the GLiM surface rock class (0.5 deg) if the site is onshore; offshore cells (Natural Earth 1:50m ocean) get no rock class.</p>
+<h2>Result</h2>
+<p>17 onshore cells, all sedimentary (unconsolidated sediments 11, siliciclastic 5, mixed 1); 78 offshore cells without a rock class; 0 cells on basic igneous rock (the GEOLOGY signal).</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th style="text-align: right;">Cells</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>offshore</td>
+<td style="text-align: right;">78</td>
+</tr>
+<tr>
+<td>onshore</td>
+<td style="text-align: right;">17</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Onshore rock class (GLiM)</th>
+<th style="text-align: right;">Cells</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>unconsolidated sediments (su)</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr>
+<td>siliciclastic sedimentary rocks (ss)</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>mixed sedimentary rocks (sm)</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+<p>Sites: 29 (offshore 9, onshore 20). Licences mapped: 11 of 14; without geometry in the record: EXL003, EXL009, EXL008.</p>
+<h2>What it does not show</h2>
+<p>The storage reservoir: surface rock class is not the rock that holds the CO2 (e.g. Sleipner injects into the Utsira Formation, more than 800 m below the seabed: intro fact F13, SOURCE CLAIM); offshore reservoirs have no open global lithology map; sites outside Norway and the United States.</p>
+<h2>Checks</h2>
+<ul>
+<li>Every STORAGE signal cell is traced to a site or licence: 95 of 95 cells, 0 unexplained, 0 extra.</li>
+<li>Cells on the GEOLOGY signal (basic igneous rock): 0, which agrees with the empty co-location in <code>06_GEO/pairs.csv</code>.</li>
+<li>Input and output files are listed with sha256 in <code>V-S11-S12_summary.json</code>; QA render <code>06_GEO/qa_value_V-S11-S12.png</code>.</li>
+</ul>
+<h2>Files</h2>
+<ul>
+<li><code>06_GEO/value_maps/V-S11-S12_cells.csv</code></li>
+<li><code>06_GEO/value_maps/V-S11-S12_sites.csv</code></li>
+<li><code>06_GEO/value_maps/V-S11-S12_summary.json</code></li>
+<li><code>PC 01_derived/value_maps/V-S11-S12.tif</code></li>
+</ul>
+<h2>Processing</h2>
+<ul>
+<li>value map V-S11-S12: GLiM rock class in each STORAGE cell; each site and licence classed onshore or offshore by the Natural Earth 1:50m ocean polygon; offshore cells get no rock class</li>
+<li>QA render of the value map: United States, North Sea, Barents Sea panels</li>
+</ul>
+<h2>Licence and credit</h2>
+<p>CC BY 3.0 (GLiM) + NLOD 2.0 (Sodir) + public domain (US EPA, Natural Earth). Credit: Hartmann &amp; Moosdorf 2012 (GLiM, CC BY 3.0); contains data under the Norwegian licence for Open Government data (NLOD) distributed by the Norwegian Offshore Directorate; US EPA GHGRP; Natural Earth.</p>
+<h2>Not for</h2>
+<p>Statements about reservoir rock, storage safety or capacity, or any claim that rock type causes storage.</p>
+<h2>Reproduce</h2>
+<p><code>04_scripts/geo/value_map_s11_s12.py</code> (QGIS Python; reads the grids and raw site records, writes <code>01_derived/value_maps/</code>).</p>
+<p class="k">Text © 2026 Panagiotis Kalantzis. The data keep the licences named above. Source: <code>06_GEO/datasheets/V-S11-S12.md</code> (sha256 faee6122ed2f811b…).</p>
+</main></body></html>

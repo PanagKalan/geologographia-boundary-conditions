@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S03 WATER: datasheet · GEOLOGOGRAPHIA · Atlas Entrance</title>
+<style>
+:root{--paper:#e5e6e1;--wash:#f5f6f2;--ink:#141515;--muted:#575b58}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Fira Sans",system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem 4rem;background:var(--wash);min-height:100vh;border-left:1px solid var(--ink);border-right:1px solid var(--ink)}
+.k{font:700 .72rem/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;color:var(--muted)}
+h1{font:600 2rem/1.1 "Fira Sans Extra Condensed","Fira Sans",sans-serif;margin:.4rem 0 1rem}
+h2{font:700 .8rem/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;border-top:1px solid var(--ink);padding-top:.7rem;margin:1.6rem 0 .4rem}
+code{font:.85em "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}li,p{overflow-wrap:anywhere}
+a{color:inherit}a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--muted);padding:.3rem .5rem;text-align:left;font-size:.9rem}
+</style></head><body><main>
+<p class="k">GEOLOGOGRAPHIA · ATLAS · DATASHEET</p>
+<h1>S03 WATER: datasheet</h1>
+<p>Atlas Entrance (Plate 00), GEO step. Grid layer v1, 7 November 2026. Evidence: <strong>MODEL/ESTIMATE</strong> (class MOD).</p>
+<h2>What it shows</h2>
+<p>Baseline water stress: the share of available renewable water that is withdrawn, as Aqueduct's 0-5 score.</p>
+<h2>What it does not show</h2>
+<p>Measured withdrawals, drought, water quality or cooling demand; arid areas with low water use are not counted as stressed (band 3 gives their share).</p>
+<h2>Sources</h2>
+<ul>
+<li>Aqueduct 4.0 water risk data (baseline and future). WRI (Kuzma et al. 2023). https://files.wri.org/aqueduct/aqueduct-4-0-water-risk-data.zip. Licence: CC BY 4.0. Version: Y2023M07D05. Accessed 2026-11-06. 00_raw/wri_aqueduct40 sha256 bd3ed2bc.</li>
+</ul>
+<h2>Processing</h2>
+<p>Grid: 0.25 deg, EPSG:4326, 1440 x 720 cells; file <code>01_derived/grid025/S03_water.tif</code> (sha256 93d04396faf3896a...); bands: value; signal; share_arid_and_low_water_use.
+Value: baseline water stress score 0-5. Aggregation: basins with a stress class rasterised at 0.05 deg, mean of sub-cells.
+- unzip to working copies (lossless); zip-slip path check
+- harmonise_025.py: every layer onto one grid, 0.25 deg EPSG:4326 (1440 x 720); band 1 value, band 2 signal (rule in layer_spec.csv), band 3 extra
+- accuracy corrections after re-checking the sources: WATER excludes Aqueduct class Arid and Low Water Use (bws_cat -1, which Aqueduct scores 5) from the stress score and reports its share as band 3; MINERALS rule text names all MRDS development statuses</p>
+<h2>Signal rule</h2>
+<p>Mean score &gt;= 3 (Aqueduct high 40-80% or extremely high &gt;80%); Aqueduct class Arid and Low Water Use excluded from the score. Cells where it holds: 30,932 (19,744,294 km2). The rule is an INTERPRETATION used for pair maps; it can be edited in <code>06_GEO/layer_spec.csv</code>.</p>
+<h2>Checks</h2>
+<ul>
+<li>Aqueduct class Arid and Low Water Use (8,053 of 68,506 Aqueduct units, all scored 5) separated from the stress score</li>
+</ul>
+<h2>Gaps</h2>
+<ul>
+<li>U: Usability: modelled, interpolated or proxy values</li>
+<li>Notes: cooling read as WATER x ELECTRICITY; Aqueduct scores its Arid and Low Water Use class 5, so it is kept apart</li>
+</ul>
+<h2>Licence and credit</h2>
+<p>WRI Aqueduct 4.0 (Kuzma et al. 2023), CC BY 4.0. Consequence: credit WRI Aqueduct 4.0.</p>
+<h2>Use in the atlas</h2>
+<p>Pairs with named landscapes: P-S01-S03 THE COOLING LANDSCAPE (4705 cells together). Every pair map shows co-location only, never a cause.</p>
+<h2>Not for</h2>
+<p>Navigation, legal or regulatory claims, site-level decisions, or any statement that one layer causes another.</p>
+<h2>Reproduce</h2>
+<p><code>04_scripts/geo/harmonise_025.py</code> (run with the QGIS Python: <code>python-qgis-ltr.bat harmonise_025.py &lt;status.json&gt; S03</code>).</p>
+<p class="k">Text © 2026 Panagiotis Kalantzis. The data keep the licences named above. Source: <code>06_GEO/datasheets/S03.md</code> (sha256 6fcdce3b26181f12…).</p>
+</main></body></html>

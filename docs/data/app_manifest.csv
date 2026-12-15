@@ -1,0 +1,90 @@
+file,sha256,bytes,licence,built_by
+data/gg_base.js,920dd7300825d456d6dd48b27c52a466e3edf2aa1224c59f0697614e1632ccaa,415005,public domain (Natural Earth),T-037 (copied)
+data/gg_instrument.js,91200ccd8b139bb5de2bb2241ab28d7e908d8c16947a4680f72fa1fc2c740f71,17829,index (no data),T-038 (copied)
+data/gg_layer_S01.js,032a758eb731588fa5d99ca458c79d739846755fb07f48f5862fad4aa7521ab4,59945,CC BY 4.0,T-038 (copied)
+data/gg_layer_S02.js,d9f7c5f23fe90204730c70d1fb88918b614e3434246ca1603d06a11deabce007,9441,ODbL 1.0,T-038 (copied)
+data/gg_layer_S03.js,0f4160d76cba985ead4713fbb53c07849778e920d08283c2e67e20e867b1d6f0,122145,CC BY 4.0,T-038 (copied)
+data/gg_layer_S05.js,b1db7fec249d6cc28e0ba3d81b39a90281e0e5df3ce19319426c9de8c3f9e0fd,155070,public domain,T-038 (copied)
+data/gg_layer_S06.js,fe2d7e862e5098f7a1850c48f35d7c564cc39a6c7d71f9349c34493471de3a2d,60021,public domain (US),T-038 (copied)
+data/gg_layer_S07.js,137bc5e4f1ad1a4be6258c40fca17cd4b6e5a46cb92f88a709ea3c297306f64d,91225,CC BY-SA 4.0,T-038 (copied)
+data/gg_layer_S08.js,0f2bf04e01e119a8c0cbbcbd57d9a7403b7c086de8b3b4c692cee0938856ccce,148048,CC BY 4.0,T-038 (copied)
+data/gg_layer_S09.js,2070f9aae040d61badfcdfc37de41712951c564efd7611c3a1160fd72d66bf64,640651,CC BY 4.0,T-038 (copied)
+data/gg_layer_S10.js,d9c531dd9c1df8c01406d53967bcea9b6cbc2312b7631eff25fbeb89701b985a,34084,CC BY 4.0,T-038 (copied)
+data/gg_layer_S11.js,4e69d66ff9e37d9b8e6670c4b911138ce66eabcffe4bd833e72a6c309555e0f4,53661,CC BY 3.0,T-038 (copied)
+data/gg_layer_S12.js,0f24c5a053b5b403d531322ca40812a8def80d086401662049f578fc7d7ac7ff,3741,"NLOD 2.0 (Sodir); public domain (EPA); CC BY 4.0 (IEA, band 3)",T-038 (copied)
+data/gg_layer_S14.js,09d8b4105d04216b26a4ddc3072bac93d7b927d72fe6e12fd7e6a0cf4bd1fd7c,57663,ODbL 1.0,T-038 (copied)
+data/gg_layer_S15.js,1f8c1b36e0c70cc64ada5bfba0e1c416053d2c371ce6396e3af74e45e352ecdf,241445,"(c) EU, reuse with acknowledgment",T-038 (copied)
+data/gg_layer_S16.js,6050ead5466131577331c8ffd5fef4f9a1700f92ba6bfd286e7f20d12cfe1ced,670748,CC BY 4.0,T-038 (copied)
+data/gg_layer_S17.js,f7b3c8fdba0f7309f16aa130aca2a643dd0c4d5b75c59648de024db8e8e2b7fb,95380,CC BY 4.0,T-038 (copied)
+data/gg_layer_S20.js,db798dccbc1c7f503ff7aa879e852510f4bb1b555fb777020f07f61073122c9d,51257,ODbL 1.0,T-038 (copied)
+data/gg_layer_S21.js,6fa8889ec72354b4db871c575434feb0b655aeb018bf83cdf1e61a6562989590,294046,CC BY 4.0,T-038 (copied)
+data/gg_layer_S22.js,5b72661d9195a4508d10b1117ef31030deaaad8d6369a67f0242004c6e098083,641675,CC BY 4.0,T-038 (copied)
+data/gg_play.js,524a5c52578db19a2c2a94506a40865282ee40b6eecaa242b8f30401c3eb0734,80790,see layer files; texts and rules (c) P. Kalantzis,T-040 (copied)
+data/gg_texts.js,09deea61d17bb30f5695804871377332732f857cf29ec18b97e0b7af2840df80,63266,see layer files; texts and rules (c) P. Kalantzis,T-039 (copied)
+data/gg_valuemap_V-S11-S12.js,a010ee9c57cff756e251dc34a7e8e1c4bf9061a500b8d52fc61f20cb984d8037,22461,CC BY 3.0 + NLOD 2.0 + public domain,T-038 (copied)
+data/spec/gg_spec_S01.js,ffb58bb023e4f195e54cac86a49a31522fd11775adc362ff5064e3331ce55192,2732,CC BY 4.0,T-049
+data/spec/gg_spec_S02.js,1447bec29c86307fa5cc9c3dc1a6bc95d8db08e9891592fa6e2237f884a70590,2440,ODbL 1.0,T-049
+data/spec/gg_spec_S03.js,fc2ddd9b0fb229783a1945d2ba5f7ff410f998edd840aeaf4b0410228e962532,2623,CC BY 4.0,T-049
+data/spec/gg_spec_S05.js,e35bcd071b64b6025d087eb32eb133e556c773f9e102f578907730a050abd69f,2553,public domain,T-049
+data/spec/gg_spec_S06.js,eadd30b894ebe466ba31ea18ffe7da0e8022d1e495995d74ff1d17ca721e5d9e,2906,public domain (US),T-049
+data/spec/gg_spec_S07.js,565a5822b0230141b05c0bb35f63160b4f085990bbe034fd58a002e87683bd5f,4556,CC BY-SA 4.0,T-049
+data/spec/gg_spec_S08.js,7a9901a714a2d9442fb1a3f81c16462b78e93103bd2888af3c8df0e7ae1fa68d,4102,CC BY 4.0,T-049
+data/spec/gg_spec_S09.js,a625e603356a24398dca654ab4f2f015e6ede8a54511f9bd6d8632096802ff9f,2777,CC BY 4.0,T-049
+data/spec/gg_spec_S10.js,804ccf8b4fb4c3333609a6c3b83f032f79c071f3cdacdb8106b88c7c8ad0ca24,2393,CC BY 4.0,T-049
+data/spec/gg_spec_S11.js,b8e62c22d09c66fbf9d7e226fdf15b64c8486e39121f85ffcbea6fc40734b8e4,3512,CC BY 3.0,T-049
+data/spec/gg_spec_S12.js,0bad9379b1362177b0d5c008ac07d4b426a2811cd66d0fbb2664a8ce1dbc1c3a,2135,"NLOD 2.0 (Sodir); public domain (EPA); CC BY 4.0 (IEA, band 3)",T-049
+data/spec/gg_spec_S14.js,2b827a5a6ea45180733f3d2caec57506c8befb64c41781e745659057151f3bfd,2922,ODbL 1.0,T-049
+data/spec/gg_spec_S15.js,6bdf992a733ac95c112d3e2b6e8c6275800e1c1646914ed2b0beab31b06addac,2686,"(c) EU, reuse with acknowledgment",T-049
+data/spec/gg_spec_S16.js,7d368d5b4b9480e0c464e5fcb0256eff6069fbae74c85ca496df122623de8099,2582,CC BY 4.0,T-049
+data/spec/gg_spec_S17.js,74c35e4bde8385decb09d26bf2edb37bdc0e7e2f4514427943de754524c1a9f3,4104,CC BY 4.0,T-049
+data/spec/gg_spec_S20.js,b8abf2405877d813e4a78ebaa0a806d209b5a60fcfbcee1a525c1c07a9de4843,2938,ODbL 1.0,T-049
+data/spec/gg_spec_S21.js,adf1c6ebb3a2d778bffb7c1661b996cfe6c26321a3aafd396a498f19e957da78,2412,CC BY 4.0,T-049
+data/spec/gg_spec_S22.js,c5933f7d5700de85c45fabf99791282cc58105dabdffff97db0a3b0f34e50318,2772,CC BY 4.0,T-049
+data/spec/gg_spec_base.js,0c7f6d1e2a9d592e37d8dd5fe747e00f6b7b0978cd293cf870ee5e770da591a9,1695,public domain (Natural Earth),T-049
+data/gg_pairs.js,039329ee0f446e8749073dc4f24a4af8d223841d8837fd6ebbc4fca4912ce738,3006,counts only; see layer files,T-049
+data/gg_entrance.js,e5e0b6c1751c086fc25cf4619807e72144fdc651f70b6fbc3fabd4d2cc674ef5,2501,texts (c) P. Kalantzis,T-053
+data/gg_concepts.js,36b509b898f65045c4a4d133c47a1c4209a5fb6c4d768e850af454ea98f106ff,11098,texts (c) P. Kalantzis,T-049
+data/gg_presence.js,919e79e7419843094bef5640157c5800d963cc48615994b4b9f37f8b13ab8a40,3174,texts (c) P. Kalantzis; sources linked,T-056
+data/gg_drawings2.js,5c54138e9b737ad965e33470559475e47fd6d75c6956d05378d5aa2769281bc4,33530,SYNTHETIC drawings and texts (c) P. Kalantzis,T-058
+data/body/gg_body.js,43a054145b8effa712082e073b62c46ba9f36bc635c716853385af81ee6763cd,270497,SYNTHETIC instrument body (c) P. Kalantzis,T-063
+data/body/gg_specimen_S01.js,51795d3afd62c586863a6d7fc68c76c2e23903995961b7fb03f8fd37dfd3ef5f,48137,CC BY 4.0,T-063
+data/body/gg_specimen_S02.js,889aee4b2dfd46b1aeca668e75d05390b092f144e7f4eb288ae54ffecd655e74,40938,ODbL 1.0,T-063
+data/body/gg_specimen_S03.js,02e94f0b50ae108af09f1b108634f862dedd9e9861f589717c1dc81eb60c3e67,47625,CC BY 4.0,T-063
+data/body/gg_specimen_S05.js,973dcf454df1f0f81b2f64b6cef528cf8016bb55e92c0124f38634749447d717,56816,public domain,T-063
+data/body/gg_specimen_S06.js,d57d2ba3a8baae00268684ed722c8d4d882087c145b13e9eddf00ce4b6904a09,50563,public domain (US),T-063
+data/body/gg_specimen_S07.js,f9106e453b16c73988184a23384d0007d8dbfa4daa3735ad2e7664a077ca59c8,54955,CC BY-SA 4.0,T-063
+data/body/gg_specimen_S08.js,c54eb23c7b7139a1b708a144edc2dd031d2957c14d1173c7909b0dd504b618f1,53673,CC BY 4.0,T-063
+data/body/gg_specimen_S09.js,29df0ddbe166c5b7440c8eeb27d34cc09ada94505f84f6f632d9e880e9b1ed90,49917,CC BY 4.0,T-063
+data/body/gg_specimen_S10.js,2e3b03a3e87717e84e385714c1afd14f3151927c5465e0fb869e187abcee2cff,45875,CC BY 4.0,T-063
+data/body/gg_specimen_S11.js,2a34b0fa645a20e548e7f818a3a011920282ef989301051cd061c3687dfb381c,51365,CC BY 3.0,T-063
+data/body/gg_specimen_S12.js,7ca5827ce6724ba426d1740ed8a3865d21e956fdd033d9a047dc38dc654801d0,25582,"NLOD 2.0 (Sodir); public domain (EPA); CC BY 4.0 (IEA, band 3)",T-063
+data/body/gg_specimen_S14.js,766e951ac691f592f6e97f49d512c7b7acba7f6b589edf352822df1f1289a25f,50881,ODbL 1.0,T-063
+data/body/gg_specimen_S15.js,dcf93f6281c33448966227d2cfc5f48347f03dcb9200ded326cd88e80277f1b1,44790,"(c) EU, reuse with acknowledgment",T-063
+data/body/gg_specimen_S16.js,d8baea143cedf3b404dd1ce65e15e5aa9efcd0b6b75a08e678a5d3936872627e,53268,CC BY 4.0,T-063
+data/body/gg_specimen_S17.js,8a2e30ed041d267385ec808f1b68f0ac54392f3e4d021829b26ca7e52240865a,46577,CC BY 4.0,T-063
+data/body/gg_specimen_S20.js,4161024359c7288febbbef3479205d5b8634971a03fe6f01de8e7aac819f8ac5,50355,ODbL 1.0,T-063
+data/body/gg_specimen_S21.js,e87b4b7646bbf08c6af5d335404b3dcb9be4f1c0507eab04aa1fee11a7607ec9,49779,CC BY 4.0,T-063
+data/body/gg_specimen_S22.js,f9104683dffff2dd523c8b7668d84b2cc04f996733f6a74ee3b4a82ae4b98516,45843,CC BY 4.0,T-063
+passages/passage_01.mp4,64e8dea24979f3a29d151bcbc35dffa28620fba5e9f30d3750a487146f652d04,2249140,SYNTHETIC film (c) P. Kalantzis,T-067
+passages/passage_01.jpg,3ea294788ca6991d4470083d844e6af26f73d00c0df9b6a8d2fb11345eac5d17,79335,SYNTHETIC film (c) P. Kalantzis,T-067
+passages/passage_02.mp4,00acdb09e6d04613516af6791537bc5a192f2906b41c65ed31faa6f4fd24b4bf,1758078,SYNTHETIC film (c) P. Kalantzis,T-067
+passages/passage_02.jpg,f3eed4f3a8d348a6745d30d58e7ca44f21308b263818cdc0e65c62eb23382fd5,54610,SYNTHETIC film (c) P. Kalantzis,T-067
+datasheets/S01.html,0cc263002fbf64b68c664c6b60e80909b80fd7c8bdf79a019aed7df98727136f,3875,text (c) P. Kalantzis; data credits inside,T-049
+datasheets/S02.html,fcebf6f32a26ac175fca63d9ada16126cf4c372bc7c37bf8df6c0ace2aafe0c9,3854,text (c) P. Kalantzis; data credits inside,T-049
+datasheets/S03.html,a2a698b089c8d4c5b574df6da9493abfee0e9554d0599c93b8d9b73e1668d164,4379,text (c) P. Kalantzis; data credits inside,T-049
+datasheets/S05.html,9a04d1ebeee9ae361a4395c6579efa1698927297749bf450d0918c7faa2be37e,4053,text (c) P. Kalantzis; data credits inside,T-049
+datasheets/S06.html,04672746bacd843d182a05a85d2190b9236862c262e06b5bcf64b5f15271abff,4403,text (c) P. Kalantzis; data credits inside,T-049
+datasheets/S07.html,ca8ebc89c0efad8397d1528a70799bc829776a70e3fd88780788461b48fa469b,4062,text (c) P. Kalantzis; data credits inside,T-049
+datasheets/S08.html,dde67060b3be9c6c6e47b2d2684096e7f3248c58bc9e4396317739c20b3d8640,4308,text (c) P. Kalantzis; data credits inside,T-049
+datasheets/S09.html,bebf3095cecf646deb315ea1b0620814f18c35f8dfde601751e94037a1336c3f,3827,text (c) P. Kalantzis; data credits inside,T-049
+datasheets/S10.html,212aa0131171a964face48261e6cd359d61eb4c48a84855486433f9b08b8375d,4384,text (c) P. Kalantzis; data credits inside,T-049
+datasheets/S11.html,fce3326029b31f97dc6356dc88d578148599aebd5a9ed062f54419b087d82877,3737,text (c) P. Kalantzis; data credits inside,T-049
+datasheets/S12.html,ac962e5e0655aaa31747b9355324862e2375acb0821eacb5d3df9e7dfc3a5330,6452,text (c) P. Kalantzis; data credits inside,T-049
+datasheets/S14.html,679af895ca9b1a91ecf2d5b2205e8d64a06791b3c7b1855c3606d7e73a7fbde6,3794,text (c) P. Kalantzis; data credits inside,T-049
+datasheets/S15.html,057942828386c1378b77b62041035a5dc1ae27181fe18aa530d16ba11e86208c,4105,text (c) P. Kalantzis; data credits inside,T-049
+datasheets/S16.html,27a91ee2f23889c68e6604f6c997a73b7c20a4bafeea876e1dad2244bbdf7148,4176,text (c) P. Kalantzis; data credits inside,T-049
+datasheets/S17.html,fa7e58acacad638057e9030149caf12b85ccc33b7ddf34e30bfc744cd69fd4f5,4060,text (c) P. Kalantzis; data credits inside,T-049
+datasheets/S20.html,5e8e668d9ade9d61df7ac31d657226abcfb59990c87d8afd68559e8ecd02eab3,3722,text (c) P. Kalantzis; data credits inside,T-049
+datasheets/S21.html,691c9ddb48d71b1580631ada5e165570bb6420f6cfad7bfd3db5d9cdc7077ef5,3951,text (c) P. Kalantzis; data credits inside,T-049
+datasheets/S22.html,417456699969d3d19278f222ec4050da5e2fcea9711b0c44d65a68a169d5108b,3935,text (c) P. Kalantzis; data credits inside,T-049
+datasheets/V-S11-S12.html,7b982f06247e693c61ecbd695b25052d00794c5b91adabee77f755836a49bba2,5039,text (c) P. Kalantzis; data credits inside,T-049

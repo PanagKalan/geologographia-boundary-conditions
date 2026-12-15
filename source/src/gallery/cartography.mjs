@@ -184,7 +184,7 @@ export function paintCartography(c,o,{D,R,S,E,A=null,visit=null,W:world=null},si
  validateMap(o,D);const W=size.width,H=size.height;c.save();c.setTransform(W/2400,0,0,H/1700,0,0);c.fillStyle=paper;c.fillRect(0,0,2400,1700);
  let seed=7239;const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};c.fillStyle='#59594c';c.globalAlpha=.045;for(let i=0;i<17000;i++){const x=random()*2400,y=random()*1700;c.fillRect(x,y,1+random(),1);}c.globalAlpha=1;
  for(const [x,y]of [[49,49],[2351,49],[49,1651],[2351,1651]]){line(c,x-10,y,x+10,y,muted,.75);line(c,x,y-10,x,y+10,muted,.75);}
- text(c,'THE NEGATIVE ATLAS / A SPECULATIVE LEAF',95,90,16,'Manrope, Arial, sans-serif');text(c,'GEO / LOGOS / GRAPHIA / VOID',1790,90,15,'Manrope, Arial, sans-serif');
+ text(c,'THE ATLAS / A SPECULATIVE LEAF',95,90,16,'Manrope, Arial, sans-serif');text(c,'GEO / LOGOS / GRAPHIA / VOID',1790,90,15,'Manrope, Arial, sans-serif');
  text(c,'The ground does not disappear.',92,160,70,'Instrument, Georgia, serif');engineering(c);
  const composition=visitComposition(visit,A);
  line(c,95,294,2305,294,ink,1);

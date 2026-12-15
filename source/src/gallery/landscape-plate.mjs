@@ -103,7 +103,7 @@ export function paintLandscapePlate(c,o,data,{width:w,height:full,print=false},d
  const footer=h-(phone?57:32);draw.text(c,'Panagiotis Kalantzis / 2026'+(phone?'':' · '+(LAYER9_NOTES.void)),m,footer,phone?10:fs-2,undefined,muted);
  if(phone){draw.text(c,LAYER9_NOTES.void,m,footer+14,10,undefined,muted);draw.boundedLines(c,'Separate spatial registers. Authored relations, not CO₂ routes. Model overprint offsets are graphic.',m,footer+29,w-2*m,2,9,12);}else draw.text(c,'Separate spatial registers / authored relations, not CO₂ routes. Model overprint offsets are graphic.',m,footer+19,fs-3,undefined,muted);
  if(print){
-  const y=h+27,cols=w<1000?2:4,gap=24,cw=(w-2*m-gap*(cols-1))/cols;draw.line(c,m,y-6,w-m,y-6,'#53675470',.7);draw.text(c,'THE NEGATIVE ATLAS / SELECTED PLACES AND ARCHIVE DATES',m,y+20,fs,undefined,muted);
+  const y=h+27,cols=w<1000?2:4,gap=24,cw=(w-2*m-gap*(cols-1))/cols;draw.line(c,m,y-6,w-m,y-6,'#53675470',.7);draw.text(c,'THE ATLAS / SELECTED PLACES AND ARCHIVE DATES',m,y+20,fs,undefined,muted);
   if(composition.relation_text)draw.boundedLines(c,composition.relation_text,m,y+58,w-2*m,w<1000?3:2,fs+5,fs+10,serif);
   const relationSpace=composition.relation_text?(w<1000?112:82):0;
   for(const [i,p]of composition.places.entries()){const x=m+(i%cols)*(cw+gap),yy=y+58+relationSpace+Math.floor(i/cols)*77;c.fillStyle=p.colour;c.beginPath();c.arc(x+4,yy-4,4,0,Math.PI*2);c.fill();draw.text(c,String(p.ordinal),x+15,yy,fs,undefined,ink);draw.boundedLines(c,p.name,x+39,yy,cw-39,2,fs+3,fs+6,serif);draw.text(c,p.country+' / '+p.source_label,x+39,yy+43,fs-3,undefined,muted);}

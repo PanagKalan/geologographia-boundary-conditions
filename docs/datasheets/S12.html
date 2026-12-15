@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S12 STORAGE: datasheet · GEOLOGOGRAPHIA · Atlas Entrance</title>
+<style>
+:root{--paper:#e5e6e1;--wash:#f5f6f2;--ink:#141515;--muted:#575b58}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Fira Sans",system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem 4rem;background:var(--wash);min-height:100vh;border-left:1px solid var(--ink);border-right:1px solid var(--ink)}
+.k{font:700 .72rem/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;color:var(--muted)}
+h1{font:600 2rem/1.1 "Fira Sans Extra Condensed","Fira Sans",sans-serif;margin:.4rem 0 1rem}
+h2{font:700 .8rem/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;border-top:1px solid var(--ink);padding-top:.7rem;margin:1.6rem 0 .4rem}
+code{font:.85em "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}li,p{overflow-wrap:anywhere}
+a{color:inherit}a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--muted);padding:.3rem .5rem;text-align:left;font-size:.9rem}
+</style></head><body><main>
+<p class="k">GEOLOGOGRAPHIA · ATLAS · DATASHEET</p>
+<h1>S12 STORAGE: datasheet</h1>
+<p>Atlas Entrance (Plate 00), GEO step. Grid layer v1, 7 November 2026. Evidence: <strong>SOURCE CLAIM (registry records)</strong> (class OBS).</p>
+<h2>What it shows</h2>
+<p>CO2 storage and injection sites in Norway and the United States, and Norway's current CO2 storage licence areas; band 3 keeps the IEA country counts.</p>
+<h2>What it does not show</h2>
+<p>Storage elsewhere: no open registry with coordinates was found for other countries.</p>
+<h2>Sources</h2>
+<ul>
+<li>Sodir FactMaps: CO2-storage wellbores. Norwegian Offshore Directorate. https://factmaps.sodir.no/api/rest/services/Factmaps/FactMapsWGS84/OGCFeatureServer/collections/207. Licence: NLOD 2.0 (Norwegian Licence for Open Government Data). Version: live service. Accessed 2026-11-07. 00_raw/sodir sha256 04f56b78.</li>
+<li>Sodir FactMaps: CO2 storage licences, current with geometry. Norwegian Offshore Directorate. https://factmaps.sodir.no/api/rest/services/Factmaps/FactMapsWGS84/OGCFeatureServer/collections/626. Licence: NLOD 2.0 (Norwegian Licence for Open Government Data). Version: live service. Accessed 2026-11-07. 00_raw/sodir sha256 19fae1bb.</li>
+<li>Sodir FactMaps: wellbores with purpose INJECTION and content CO2. Norwegian Offshore Directorate. https://factmaps.sodir.no/api/rest/services/Factmaps/FactMapsWGS84/FeatureServer/201. Licence: NLOD 2.0 (Norwegian Licence for Open Government Data). Version: live service. Accessed 2026-11-07. 00_raw/sodir sha256 498784b0.</li>
+<li>US EPA GHGRP facilities reporting subpart RR (geologic sequestration). US EPA (facility-reported). https://data.epa.gov/efservice/pub_dim_facility/reported_subparts/CONTAINING/RR/ROWS/0:4999/JSON. Licence: public domain (EPA geospatial data, 17 U.S.C. 105). Version: Envirofacts live. Accessed 2026-11-07. 00_raw/epa_ghgrp sha256 27e953aa.</li>
+<li>IEA CCUS Projects Database 2026. International Energy Agency. https://www.iea.org/data-and-statistics/data-product/ccus-projects-database. Licence: CC BY 4.0. Version: 2026 edition. Accessed 2026-11-06. 00_raw/iea_ccus sha256 9afde5c0; downloaded by the author.</li>
+</ul>
+<h2>Processing</h2>
+<p>Grid: 0.25 deg, EPSG:4326, 1440 x 720 cells; file <code>01_derived/grid025/S12_storage.tif</code> (sha256 053d05255f0108e1...); bands: value; signal; country_storage_projects_operational_or_under_construction.
+Value: storage sites (count). Aggregation: points counted per cell; Norwegian CO2 storage licences rasterised (all touched).
+- IEA country names matched to Natural Earth countries; multi-country projects counted in each country; aliases Chinese Taipei = Taiwan, Timor Leste = Timor-Leste, Lybia = Libya, Island = Iceland, United States = United States of America
+- STORAGE rebuilt at site level: Norwegian CO2 storage and injection wellbores and EPA subpart RR facilities counted per cell (latest year per facility); current Norwegian CO2 licences rasterised all-touched; IEA country level kept as band 3</p>
+<h2>Signal rule</h2>
+<p>Cell with a CO2 storage or injection site, or a current Norwegian CO2 storage licence. Cells where it holds: 95 (41,246 km2). The rule is an INTERPRETATION used for pair maps; it can be edited in <code>06_GEO/layer_spec.csv</code>.</p>
+<h2>Checks</h2>
+<ul>
+<li>29 sites placed (9 Sodir wellbores, 20 EPA facilities); 77 licence cells; Sleipner injection wellbore 15/9-A-16 included (status CLOSED in the record)</li>
+<li>11 of 14 current licences have geometry; EXL003, EXL008 and EXL009 have none in the Sodir record and are not mapped</li>
+<li>EPA coordinates are the facility reference point reported to EPA, not individual injection wells</li>
+<li>every one of the 95 signal cells is traced to a named site or licence in value map V-S11-S12</li>
+</ul>
+<h2>Gaps</h2>
+<ul>
+<li>W: Wish: data the question needs does not exist openly</li>
+<li>O: Obtainability: licence or access blocks use</li>
+<li>S: Sufficiency: coverage or resolution too thin</li>
+<li>Notes: site coverage Norway and the United States only (open registries with coordinates); includes Sleipner injection wellbore 15/9-A-16</li>
+</ul>
+<h2>Licence and credit</h2>
+<p>Contains data under the Norwegian licence for Open Government data (NLOD) distributed by the Norwegian Offshore Directorate; US EPA GHGRP (public domain); IEA (2026) CCUS Projects Database, CC BY 4.0. Consequence: credit Sodir, US EPA and IEA.</p>
+<h2>Use in the atlas</h2>
+<p>Pairs with named landscapes: P-S09-S12 CARBON STORAGE AS A QUESTION (28 cells together); P-S11-S12 SUBSURFACE STORAGE (0 cells together). Every pair map shows co-location only, never a cause.</p>
+<h2>Not for</h2>
+<p>Navigation, legal or regulatory claims, site-level decisions, or any statement that one layer causes another.</p>
+<h2>Reproduce</h2>
+<p><code>04_scripts/geo/harmonise_025.py</code> (run with the QGIS Python: <code>python-qgis-ltr.bat harmonise_025.py &lt;status.json&gt; S12</code>).</p>
+<p class="k">Text © 2026 Panagiotis Kalantzis. The data keep the licences named above. Source: <code>06_GEO/datasheets/S12.md</code> (sha256 9234f9238ae08f1e…).</p>
+</main></body></html>

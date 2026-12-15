@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S06 MINERALS: datasheet · GEOLOGOGRAPHIA · Atlas Entrance</title>
+<style>
+:root{--paper:#e5e6e1;--wash:#f5f6f2;--ink:#141515;--muted:#575b58}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Fira Sans",system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem 4rem;background:var(--wash);min-height:100vh;border-left:1px solid var(--ink);border-right:1px solid var(--ink)}
+.k{font:700 .72rem/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;color:var(--muted)}
+h1{font:600 2rem/1.1 "Fira Sans Extra Condensed","Fira Sans",sans-serif;margin:.4rem 0 1rem}
+h2{font:700 .8rem/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;border-top:1px solid var(--ink);padding-top:.7rem;margin:1.6rem 0 .4rem}
+code{font:.85em "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}li,p{overflow-wrap:anywhere}
+a{color:inherit}a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--muted);padding:.3rem .5rem;text-align:left;font-size:.9rem}
+</style></head><body><main>
+<p class="k">GEOLOGOGRAPHIA · ATLAS · DATASHEET</p>
+<h1>S06 MINERALS: datasheet</h1>
+<p>Atlas Entrance (Plate 00), GEO step. Grid layer v1, 7 November 2026. Evidence: <strong>OBSERVATION</strong> (class OBS).</p>
+<h2>What it shows</h2>
+<p>USGS Mineral Resources Data System records: past producers, occurrences, producers, prospects, unknown and plants.</p>
+<h2>What it does not show</h2>
+<p>Current mining, deep-sea minerals, or the world evenly: the database is US-heavy and no longer updated.</p>
+<h2>Sources</h2>
+<ul>
+<li>USGS Mineral Resources Data System. U.S. Geological Survey. https://mrdata.usgs.gov/mrds/mrds-csv.zip. Licence: US public domain. Version: final. Accessed 2026-11-06. 00_raw/usgs_mrds sha256 31be4baa.</li>
+</ul>
+<h2>Processing</h2>
+<p>Grid: 0.25 deg, EPSG:4326, 1440 x 720 cells; file <code>01_derived/grid025/S06_minerals.tif</code> (sha256 c3fb6ff5a0425af4...); bands: value; signal.
+Value: MRDS records (count). Aggregation: points counted per cell.
+- harmonise_025.py: every layer onto one grid, 0.25 deg EPSG:4326 (1440 x 720); band 1 value, band 2 signal (rule in layer_spec.csv), band 3 extra
+- accuracy corrections after re-checking the sources: WATER excludes Aqueduct class Arid and Low Water Use (bws_cat -1, which Aqueduct scores 5) from the stress score and reports its share as band 3; MINERALS rule text names all MRDS development statuses</p>
+<h2>Signal rule</h2>
+<p>At least 1 USGS MRDS record of any development status. Cells where it holds: 25,732 (15,658,091 km2). The rule is an INTERPRETATION used for pair maps; it can be edited in <code>06_GEO/layer_spec.csv</code>.</p>
+<h2>Checks</h2>
+<ul>
+<li>304,613 of 304,632 records placed (19 without valid coordinates)</li>
+<li>development status counted: past producer 128,823; occurrence 67,526; producer 42,879; prospect 35,587; unknown 26,809; plant 3,008</li>
+</ul>
+<h2>Gaps</h2>
+<ul>
+<li>R: Reliability: outdated or unmaintained</li>
+<li>S: Sufficiency: coverage or resolution too thin</li>
+<li>W: Wish: data the question needs does not exist openly</li>
+<li>Notes: records: past producer 128,823; occurrence 67,526; producer 42,879; prospect 35,587; unknown 26,809; plant 3,008; US-heavy; no longer updated; no deep-sea component</li>
+</ul>
+<h2>Licence and credit</h2>
+<p>U.S. Geological Survey, Mineral Resources Data System (public domain). Consequence: credit USGS (courtesy).</p>
+<h2>Use in the atlas</h2>
+<p>Pairs with named landscapes: P-S05-S06 EXTRACTIVE DEPTH (176 cells together); P-S06-S22 EXTRACTION CHAIN (1069 cells together). Every pair map shows co-location only, never a cause.</p>
+<h2>Not for</h2>
+<p>Navigation, legal or regulatory claims, site-level decisions, or any statement that one layer causes another.</p>
+<h2>Reproduce</h2>
+<p><code>04_scripts/geo/harmonise_025.py</code> (run with the QGIS Python: <code>python-qgis-ltr.bat harmonise_025.py &lt;status.json&gt; S06</code>).</p>
+<p class="k">Text © 2026 Panagiotis Kalantzis. The data keep the licences named above. Source: <code>06_GEO/datasheets/S06.md</code> (sha256 bb85c32c793ec3d4…).</p>
+</main></body></html>

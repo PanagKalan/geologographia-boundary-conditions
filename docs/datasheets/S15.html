@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S15 DWELLING: datasheet · GEOLOGOGRAPHIA · Atlas Entrance</title>
+<style>
+:root{--paper:#e5e6e1;--wash:#f5f6f2;--ink:#141515;--muted:#575b58}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Fira Sans",system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem 4rem;background:var(--wash);min-height:100vh;border-left:1px solid var(--ink);border-right:1px solid var(--ink)}
+.k{font:700 .72rem/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;color:var(--muted)}
+h1{font:600 2rem/1.1 "Fira Sans Extra Condensed","Fira Sans",sans-serif;margin:.4rem 0 1rem}
+h2{font:700 .8rem/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;border-top:1px solid var(--ink);padding-top:.7rem;margin:1.6rem 0 .4rem}
+code{font:.85em "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}li,p{overflow-wrap:anywhere}
+a{color:inherit}a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--muted);padding:.3rem .5rem;text-align:left;font-size:.9rem}
+</style></head><body><main>
+<p class="k">GEOLOGOGRAPHIA · ATLAS · DATASHEET</p>
+<h1>S15 DWELLING: datasheet</h1>
+<p>Atlas Entrance (Plate 00), GEO step. Grid layer v1, 7 November 2026. Evidence: <strong>MODEL/ESTIMATE</strong> (class MOD).</p>
+<h2>What it shows</h2>
+<p>Modelled resident population for 2025, summed per cell, and mean density.</p>
+<h2>What it does not show</h2>
+<p>Census counts or settlement form: a 0.25 deg mean density of 300 people per km2 marks only large dense areas.</p>
+<h2>Sources</h2>
+<ul>
+<li>GHS-POP R2023A epoch 2025, 30 arcsec. European Commission JRC. https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2025_GLOBE_R2023A_4326_30ss/V1-0/GHS_POP_E2025_GLOBE_R2023A_4326_30ss_V1_0.zip. Licence: (c) EU; reuse with acknowledgment (Decision 2011/833/EU). Version: R2023A V1-0. Accessed 2026-11-06. 00_raw/jrc_ghsl sha256 cec59a70.</li>
+</ul>
+<h2>Processing</h2>
+<p>Grid: 0.25 deg, EPSG:4326, 1440 x 720 cells; file <code>01_derived/grid025/S15_dwelling.tif</code> (sha256 e67e8a8c112a5a23...); bands: value; signal; people_per_km2.
+Value: people (sum). Aggregation: 30 arcsec cells summed by strips (pixel centre rule).
+- unzip to working copies (lossless); zip-slip path check
+- harmonise_025.py: every layer onto one grid, 0.25 deg EPSG:4326 (1440 x 720); band 1 value, band 2 signal (rule in layer_spec.csv), band 3 extra</p>
+<h2>Signal rule</h2>
+<p>Mean density &gt;= 300 people per km2. Cells where it holds: 9,324 (6,240,937 km2). The rule is an INTERPRETATION used for pair maps; it can be edited in <code>06_GEO/layer_spec.csv</code>.</p>
+<h2>Checks</h2>
+<ul>
+<li>global total 8.192 billion people</li>
+</ul>
+<h2>Gaps</h2>
+<ul>
+<li>U: Usability: modelled, interpolated or proxy values</li>
+<li>Notes: 300/km2 is the Degree of Urbanisation urban-cluster density, here applied to 0.25 deg means</li>
+</ul>
+<h2>Licence and credit</h2>
+<p>GHS-POP R2023A, European Commission Joint Research Centre, © European Union (reuse with acknowledgment). Consequence: credit EC JRC GHSL.</p>
+<h2>Use in the atlas</h2>
+<p>Pairs with named landscapes: P-S01-S15 LIVING WITH SYSTEMS (3118 cells together); P-S15-S16 MORE-THAN-HUMAN DWELLING (9256 cells together); P-S15-S20 THE DEVICE AFTERLIFE (2918 cells together). Every pair map shows co-location only, never a cause.</p>
+<h2>Not for</h2>
+<p>Navigation, legal or regulatory claims, site-level decisions, or any statement that one layer causes another.</p>
+<h2>Reproduce</h2>
+<p><code>04_scripts/geo/harmonise_025.py</code> (run with the QGIS Python: <code>python-qgis-ltr.bat harmonise_025.py &lt;status.json&gt; S15</code>).</p>
+<p class="k">Text © 2026 Panagiotis Kalantzis. The data keep the licences named above. Source: <code>06_GEO/datasheets/S15.md</code> (sha256 5ac11687e77a5213…).</p>
+</main></body></html>

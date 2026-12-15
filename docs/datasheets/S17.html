@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S17 CATEGORIES: datasheet · GEOLOGOGRAPHIA · Atlas Entrance</title>
+<style>
+:root{--paper:#e5e6e1;--wash:#f5f6f2;--ink:#141515;--muted:#575b58}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Fira Sans",system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem 4rem;background:var(--wash);min-height:100vh;border-left:1px solid var(--ink);border-right:1px solid var(--ink)}
+.k{font:700 .72rem/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;color:var(--muted)}
+h1{font:600 2rem/1.1 "Fira Sans Extra Condensed","Fira Sans",sans-serif;margin:.4rem 0 1rem}
+h2{font:700 .8rem/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;border-top:1px solid var(--ink);padding-top:.7rem;margin:1.6rem 0 .4rem}
+code{font:.85em "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}li,p{overflow-wrap:anywhere}
+a{color:inherit}a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--muted);padding:.3rem .5rem;text-align:left;font-size:.9rem}
+</style></head><body><main>
+<p class="k">GEOLOGOGRAPHIA · ATLAS · DATASHEET</p>
+<h1>S17 CATEGORIES: datasheet</h1>
+<p>Atlas Entrance (Plate 00), GEO step. Grid layer v1, 7 November 2026. Evidence: <strong>INTERPRETATION of a classification</strong> (class DER).</p>
+<h2>What it shows</h2>
+<p>The most frequent land-cover class and how many classes meet within each cell.</p>
+<h2>What it does not show</h2>
+<p>Ground truth: the map is a satellite classification; its per-pixel probability layer is not used yet.</p>
+<h2>Sources</h2>
+<ul>
+<li>Copernicus Global Land Service Land Cover 100 m, collection 3, epoch 2019: discrete classification. Buchhorn, Smets, Bertels, De Roo et al. (Copernicus Global Land Service). https://doi.org/10.5281/zenodo.3939050. Licence: CC BY 4.0. Version: v3.0.1 (2019-nrt). Accessed 2026-11-07. 00_raw/cgls_lc100 sha256 b2203d6d.</li>
+</ul>
+<h2>Processing</h2>
+<p>Grid: 0.25 deg, EPSG:4326, 1440 x 720 cells; file <code>01_derived/grid025/S17_categories.tif</code> (sha256 9439d1ec950f2f4e...); bands: value; signal; distinct_land_classes.
+Value: CGLS-LC100 class code (most frequent sub-cell). Aggregation: 0.05 deg mode aggregate, 25 sub-cells per cell.
+- gdal.Warp aggregation to 0.05 deg, resampling = mode (most frequent class)
+- harmonise_025.py: every layer onto one grid, 0.25 deg EPSG:4326 (1440 x 720); band 1 value, band 2 signal (rule in layer_spec.csv), band 3 extra</p>
+<h2>Signal rule</h2>
+<p>At least 4 different land classes among the 25 sub-cells (where categories meet). Cells where it holds: 31,593 (16,910,976 km2). The rule is an INTERPRETATION used for pair maps; it can be edited in <code>06_GEO/layer_spec.csv</code>.</p>
+<h2>Checks</h2>
+<ul>
+<li>0.05 deg aggregate rendered and compared with the source colour table</li>
+</ul>
+<h2>Gaps</h2>
+<ul>
+<li>U: Usability: modelled, interpolated or proxy values</li>
+<li>Notes: the rule reads classification as the subject</li>
+</ul>
+<h2>Licence and credit</h2>
+<p>Buchhorn, M. et al., Copernicus Global Land Service: Land Cover 100m, collection 3, epoch 2019, Zenodo doi:10.5281/zenodo.3939050, CC BY 4.0. Consequence: credit Copernicus Global Land Service.</p>
+<h2>Use in the atlas</h2>
+<p>Pairs with named landscapes: none. Every pair map shows co-location only, never a cause.</p>
+<h2>Not for</h2>
+<p>Navigation, legal or regulatory claims, site-level decisions, or any statement that one layer causes another.</p>
+<h2>Reproduce</h2>
+<p><code>04_scripts/geo/harmonise_025.py</code> (run with the QGIS Python: <code>python-qgis-ltr.bat harmonise_025.py &lt;status.json&gt; S17</code>).</p>
+<p class="k">Text © 2026 Panagiotis Kalantzis. The data keep the licences named above. Source: <code>06_GEO/datasheets/S17.md</code> (sha256 6419f64cd0ad4ece…).</p>
+</main></body></html>

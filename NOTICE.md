@@ -30,6 +30,10 @@ No connection with, sponsorship by or endorsement from The Sleipner Group or its
 
 The private model weights, prediction cache, simulator inputs and raw data are not part of this repository.
 
+## GEOLOGOGRAPHIA · Atlas (the site root)
+
+The entrance at the site root (`docs/index.html`, `app.css`, `js/`, `data/`, `datasheets/`, `passages/` and its fonts in `docs/fonts/`) is *GEOLOGOGRAPHIA · Atlas* © 2026 Panagiotis Kalantzis, a separate work built in its own repository. The MIT and CC BY-NC-ND licences of this repository do not cover it. Its credits and the licences of its components and data layers (including ODbL 1.0 and CC BY-SA 4.0 layers, each kept in its own file) are in `docs/NOTICES.txt` and in each layer's datasheet in `docs/datasheets/`.
+
 ## Other third-party material
 
 | Component | Author | Licence |
